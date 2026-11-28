@@ -28,14 +28,19 @@ Add `?theme=dark` or `?theme=light` to force a mode. A visitor's own Day or Nigh
 | `research/` | Three short sections: how the party plays, how the research is done, how the game is built, with the two charts. |
 | `devlog/` | The index, newest first, the email sign-up at its foot; one folder per post (`devlog/<slug>/index.html`). The five monthly recaps (July to November 2026) carry the same words as the game repository's drafts, `docs/devlog/recaps/`: a fix to one is made to both. |
 | `email/` | The email list's mail (Tooling 192): Kit's HTML template in the Book look, the confirm and welcome emails' words, and the sender steps (Kit's domain verification on Cloudflare DNS, DMARC, the hello@ forward). Not served (`_config.yml` excludes it); `python tools/preview-email.py` renders it for a look. |
-| `contact/` | The message form (the Worker's `/contact`). |
+| `contact/` | "Tell us how it went" (Site 9): the feedback and message form (the Worker's `/contact`). It asks what kind it is (a bug, an idea, thanks, something else), then a few optional run questions (did it run, what was played, how bad) and a field for the game's report code (`report_code`: plain text, one line, at most 1,000 characters; the game's Report a problem button puts it on the clipboard, UI 136). The build key mail points testers here. |
+| `privacy/` | What the list and the forms keep, why, for how long, and how to have it removed, with Kit's, Cloudflare's, GitHub's, Resend's and YouTube's parts named. Linked from every footer. Keep it true when a form, the Worker's tables or a service changes. |
+| `press/` | The press kit: the fact sheet, the video, screenshots (open each for its full size), the heroes, the studio and Shatterbound marks (`img/press/`, SVG and 1024 px PNG, copied from the game repository's `art/brand/mark/`), and contact. |
+| `404.html` | The page GitHub Pages shows for any address it doesn't have, in the Book look (not indexed). |
 | `css/site.css` | All styles, in the game's own look, the Wayfarers' Book: paper on a lilac sky by Day, blue paper on the night sky by Night, Caveat Brush lettering, stickers in each hero's colour, photos taped in, the gold brush for what to press. The colours are the game's tokens (`unity-b/Assets/UI/Theme/TrinityTokens.uss`). |
 | `tools/` | The generators below, and `share-card/` (`card.html`, the link cards' template, and `banner.html`, the YouTube banner's; not served). |
 | `js/site.js` | The light/dark switch, the header (solid on scroll, the phone menu), the film window, and the forms' checks. Nothing is sent or stored except what a form sends. |
 | `fonts/` | The game's UI fonts (Caveat Brush for names and titles, Source Sans 3 for reading), SIL Open Font License; licences beside them. |
 | `img/` | Stills, `share/` (every page's link card, 1200x630, drawn by the tools; see Link cards below), the two flow charts with a still of each for people who turn motion off, `party/` (the game's round portrait stickers, 256 px WebP), `portraits/` (Models 101's renders: the 4:5 cut-outs and the 16:9 banners, from `tools/make-portraits.py`), `fights/` (the game's fight cards, 16:9), `devlog/` (each post's pictures as WebP, a 720 px and an up-to-1200 px copy) and `book/` (the Book's own plates: paper, tape, brush strokes, stamps, clouds, from `unity-b/Assets/UI/Art/Book/`). |
 
-Every page carries the same header and footer: change one, change them all. Each page has its own link card
+Every page carries the same header and footer: change one, change them all. The address hello@ is written inside `<!--email_off-->` and
+`<!--/email_off-->` on every page: without them Cloudflare's Email Address Obfuscation rewrites each mail link into a
+`/cdn-cgi/l/email-protection` link (which answers 404 to anyone without its script) and adds its decoding script to the page. Each page has its own link card
 (`og:title`, `og:description`, `og:url`, and the card's picture; see Link cards below).
 
 ## Adding a devlog post
@@ -76,7 +81,7 @@ Every page carries the same header and footer: change one, change them all. Each
   (Kit sends its own confirm email). The Turnstile site key in `js/site.js` is public by design; the secret lives only in
   Cloudflare (`npx wrangler secret put TURNSTILE_SECRET`).
 - Locally: `cd worker`, `npm install` once (wrangler, pinned in `package.json`), put Cloudflare's published test secret in `.dev.vars` (`TURNSTILE_SECRET=1x0000000000000000000000000000000AA`),
-  `npx wrangler d1 execute projecttrinity-forms --local --file=./schema.sql`, `npx wrangler dev --local --port 8787 --ip 127.0.0.1`;
+  `npx wrangler d1 execute projecttrinity-forms --local --file=./schema.sql`, then `npx wrangler d1 migrations apply projecttrinity-forms --local` (the `migrations/` folder), `npx wrangler dev --local --port 8787 --ip 127.0.0.1`;
   on localhost the page uses the test site key and talks to port 8787.
 - `worker/` is not served (`_config.yml` excludes it).
 
@@ -108,6 +113,12 @@ with the same words as a plain-text part for mail apps that show no HTML; one li
   `npx wrangler deploy`, then the first batch imported.
 
 ## Not connected yet
+
+- **Site 9's Contact columns:** before the reshaped Contact page reaches `main`, from `worker/`:
+  `npx wrangler d1 migrations apply projecttrinity-forms --remote` (adds `kind`, `ran`, `played`, `severity` and
+  `report_code` to `messages`; `migrations/0001_feedback.sql`), then `npx wrangler deploy`, in that order: the new
+  Worker writes those columns, so it fails every message until the migration has run. Once both are done it takes the
+  old page's messages too, so the page itself can follow at any time.
 
 - The Contact form needs the Worker's `/contact` route live, so run these from `worker/` **before** the pages that use it
   reach `main`: `npx wrangler d1 execute projecttrinity-forms --remote --file=./schema.sql` (adds the `messages` table),
