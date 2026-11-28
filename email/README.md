@@ -7,6 +7,7 @@ What Kit sends for projecttrinity.dev, and how hello@projecttrinity.dev becomes 
 | `kit-template.html` | Kit's custom HTML template in the site's Wayfarers' Book look: paper on lilac by Day, blue paper by Night, Caveat Brush titles, Source Sans 3 to read, the gold brush under the name. One column, no images of its own, real text. |
 | `words.md` | The confirm email's and the welcome email's words, and where each goes in Kit. |
 | `welcome.txt` | The welcome email as its plain-text part should read. |
+| `build-2026-11-28.md` | The first broadcast to the list, with the build of November 28th: a short welcome, one film, one question. |
 | `../tools/preview-email.py` | Renders the template with both emails into `email/preview/` (git-ignored) for a look in a browser, light and dark. |
 | `../worker/tools/preview-key-mail.mjs` | Renders the build key mails (Tooling 205), which the Worker sends through Resend in this same look (`worker/src/keys.js`, a copy of this template's frame: a change to the look is made in both), into `email/preview/`. |
 

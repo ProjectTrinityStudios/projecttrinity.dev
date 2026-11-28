@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run it solo: a new build of Shatterbound | Project Trinity</title>
+  <meta name="description" content="A tank, healer and DPS dungeon crawler you can run solo and offline with an AI party. The build of November 28th: a sharper party, hits you can feel, a new Oracle, a harder Maera.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#c3b3ea">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12163a">
+  <link rel="canonical" href="https://projecttrinity.dev/devlog/new-build-2026-11-28/">
+
+  <!-- The link card: what a shared link shows -->
+  <meta property="og:type" content="article">
+  <meta name="author" content="Project Trinity Studios">
+  <meta property="og:site_name" content="Project Trinity Studios">
+  <meta property="og:title" content="Run it solo: a new build of Shatterbound">
+  <meta property="og:description" content="A tank, healer and DPS dungeon crawler you can run solo and offline with an AI party. What the new build adds, and what comes next.">
+  <meta property="og:url" content="https://projecttrinity.dev/devlog/new-build-2026-11-28/">
+  <meta property="og:image" content="https://projecttrinity.dev/img/share/devlog-new-build-2026-11-28-890c107374.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Tear&#x27;s Giant, a huge armoured brute with a hammer, fights the AI party on a blue stone floor, Bastion at its feet with his shield and skill effects flashing round them. Taped in beside the post&#x27;s title: Run it solo: a new build of Shatterbound.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://projecttrinity.dev/img/share/devlog-new-build-2026-11-28-890c107374.jpg">
+  <meta name="twitter:image:alt" content="The Tear&#x27;s Giant, a huge armoured brute with a hammer, fights the AI party on a blue stone floor, Bastion at its feet with his shield and skill effects flashing round them. Taped in beside the post&#x27;s title: Run it solo: a new build of Shatterbound.">
+  <meta property="article:published_time" content="2026-11-28">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Run it solo: a new build of Shatterbound",
+  "description": "A tank, healer and DPS dungeon crawler you can run solo and offline with an AI party. The build of November 28th: a sharper party, hits you can feel, a new Oracle, a harder Maera.",
+  "url": "https://projecttrinity.dev/devlog/new-build-2026-11-28/",
+  "mainEntityOfPage": "https://projecttrinity.dev/devlog/new-build-2026-11-28/",
+  "image": "https://projecttrinity.dev/img/share/devlog-new-build-2026-11-28-890c107374.jpg",
+  "datePublished": "2026-11-28",
+  "author": {
+    "@type": "Organization",
+    "name": "Project Trinity Studios",
+    "url": "https://projecttrinity.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Project Trinity Studios",
+    "url": "https://projecttrinity.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://projecttrinity.dev/apple-touch-icon.png"
+    }
+  },
+  "about": {
+    "@type": "VideoGame",
+    "name": "Project Trinity: Shatterbound",
+    "url": "https://projecttrinity.dev/"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Project Trinity devlog",
+    "url": "https://projecttrinity.dev/devlog/"
+  }
+}
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/CaveatBrush-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script>/* Day or Night as this visitor last picked it (kept in this browser only); else the system's */try{var t=localStorage.getItem("pt-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/css/site.css?v=6d3cf203">
+  <script src="/js/site.js?v=795e9eaf" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="site-header" data-header>
+    <div class="header-bar">
+      <a class="mark" href="/">
+        <span class="mark-glyph" aria-hidden="true"><img class="mark-ink" src="/img/brand/mark-ink.svg" width="32" height="32" alt=""><img class="mark-chalk" src="/img/brand/mark-chalk.svg" width="32" height="32" alt=""></span>
+        <span>Project Trinity</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+      <div class="header-menu" id="site-menu">
+        <nav aria-label="Site">
+          <ul>
+          <li><a href="/shatterbound/">Shatterbound</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a href="/devlog/" aria-current="location">Devlog</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-tools">
+          <a class="button button-gold header-cta" href="/request/">Request a build</a>
+          <a class="button header-list" href="/#join">Join the list</a>
+          <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            <span class="on-day">Day</span><span class="on-night">Night</span><span class="visually-hidden"> pages (switch to Night)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-top">
+    <div class="wrap post">
+    <article class="paper post-sheet" aria-labelledby="post-title">
+      <header class="post-head">
+        <p class="post-date"><a href="/devlog/">Devlog</a> <span aria-hidden="true">·</span> <time datetime="2026-11-28">November 28th, 2026</time></p>
+        <h1 id="post-title">Run it solo: a new build of Shatterbound</h1>
+      </header>
+
+      <div class="post-body">
+        <p>Project Trinity: Shatterbound is a dungeon crawler built on the MMO party: a tank, a healer and two DPS. You play one of them and an AI party plays the rest, so you can run it solo and offline, with nobody to wait for, and swap into any of them mid-fight.</p>
+
+        <figure class="post-photo post-clip">
+          <span class="photo"><video data-loop muted loop playsinline preload="none"
+            poster="/img/devlog/2026-11-28-ai-party-giant-1200.webp" width="1280" height="720"
+            aria-label="A short silent clip of the Tear's Giant, a huge armoured brute with a hammer, fighting the party on a blue stone floor under wall lamps. Bastion stands at its feet with his shield while bright skill effects and coloured danger zones flash around them, the four heroes' health bars on the left and the Giant's at the top.">
+            <source src="/video/2026-11-28-ai-party-giant.mp4" type="video/mp4">
+          </video></span>
+          <figcaption>The AI plays all four heroes here, Bastion too: the camera follows him and shows his screen, as it would yours, while he holds the Giant and blocks its blows and the rest of the party fights round him.</figcaption>
+        </figure>
+
+        <p>A new build, version 2026-11-28, is out for playtesters. Here's what it adds since the build of November 24th, and what comes next.</p>
+
+        <h2>A sharper party</h2>
+        <p>Bastion pulls a boss cleanly now, without walking it off, and his dodge waits for the skill he is casting. When you call Focus Adds, Oracle, Reaver and Asha share one target and hold it until it falls. You are also the General, giving the whole party orders as you play, and there are two new orders: Stack on Me, to gather the party on you, and Spread on Me, to spread them out.</p>
+
+        <figure class="post-photo post-clip">
+          <span class="photo tilt-right"><video data-loop muted loop playsinline preload="none"
+            poster="/img/devlog/2026-11-28-ai-party-giant-top-poster.webp" width="1280" height="720"
+            aria-label="A short silent clip looking straight down on the same Giant fight: the heroes are small figures on a wide blue floor, one at the Giant, one standing well back, two moving around it, with round danger zones appearing and fading.">
+            <source src="/video/2026-11-28-ai-party-giant-top.mp4" type="video/mp4">
+          </video></span>
+          <figcaption>The same fight from above: Bastion stays on the Giant, the Oracle keeps her distance near the bottom, and Reaver and Asha move round the red danger zones as they land.</figcaption>
+        </figure>
+
+        <p>Behind it is the gauntlet: a growing set of small test fights the party runs through, each checking one thing it has to get right, like getting out of a circle before it lands, reaching safety across the boss, or breaking a hold on an ally. It runs in a plain grey test view, not the game's look, so every choice can be seen.</p>
+
+        <figure class="post-photo post-clip">
+          <span class="photo"><video data-loop muted loop playsinline preload="none"
+            poster="/img/devlog/2026-11-28-gauntlet-zone-poster.webp" width="1280" height="524"
+            aria-label="A short silent clip of a plain grey test floor seen from above at an angle: four coloured capsules for the heroes, a large purple shape for the boss, and red striped circles on the floor. Purple circles appear under each hero, the capsules walk out, and a log down the left lists who got out and who was hit.">
+            <source src="/video/2026-11-28-gauntlet-zone.mp4" type="video/mp4">
+          </video></span>
+          <figcaption>This is the gauntlet's test view, not the game: each hero is a coloured capsule (blue Bastion, green Oracle, red Reaver, orange Asha) and the purple shape is the boss. A purple pool is warned under every hero a second and a half before it lands, and this time all four walk out in time. Other drops in the same run still caught someone, which is what the gauntlet is there to find.</figcaption>
+        </figure>
+
+        <h2>Hits you can feel</h2>
+        <p>A hit now lands where the blade or the shot actually meets the body, with its blood or sparks right there. Heavier hits hold the fight for a beat longer, and the bodies carry on smoothly after it. Shots kick as they leave the gun. Heroes and mobs lean away from a blow, and a boss caught Exposed shudders under the party's hits. Bastion, Reaver and Asha have new hit sounds.</p>
+
+        <h2>A new Oracle</h2>
+        <p>The healer is an astrologer now: a layered robe with pointed hems, a halo, and a braid that swings as she moves. Her Flicker Step blinks the full distance the way she faces.</p>
+        <figure class="post-photo">
+          <span class="photo"><img src="/img/devlog/2026-11-28-oracle-astrologer-1200.webp"
+            srcset="/img/devlog/2026-11-28-oracle-astrologer-720.webp 720w, /img/devlog/2026-11-28-oracle-astrologer-1200.webp 1200w"
+            sizes="(min-width: 840px) 540px, 100vw" width="1200" height="676" loading="lazy"
+            alt="The Oracle running across the training yard, seen from the side: a long cream and dark blue robe with ragged pointed hems flowing behind her, gold at her shoulders, a gold ornament in her braided hair, and a practice dummy in the background."></span>
+          <figcaption>The new Oracle in the training yard, her robe trailing as she runs.</figcaption>
+        </figure>
+
+        <h2>Maera, freed and harder</h2>
+        <p>Beat the Lamp Maera in the Tear and she is freed now, not killed. "Tell them I tried," she says, and leaves the fight. Her rituals play her own invocation, the anchor raised to the sky.</p>
+        <p>Her hardest tier, tier 3, is different. There, in the deep, she takes her Warden form, a body of living water with four tentacles that coil and unfurl, her anchor back in her hand, and the Warden is fought to the end. It is a real fight now: she has twice the health, walks to the middle at half health to raise her Riptide Veil, and rests between her big moves. Her crawlers sit on the vents and clog them until they're cleared.</p>
+
+        <h2>Graphics and settings</h2>
+        <p>DLSS and FSR 2 upscaling are in, on the cards that support them, along with anti-aliasing and shadow settings that change live. The first launch opens a short setup for the screen, brightness, subtitles and text size, and a performance overlay can be turned on in Settings. The loading screen has a little target practice to play while the dungeon loads, and the fight starts when you press to begin.</p>
+        <p>Asha's Glow Up is a dance floor now: she snaps a glowstick, and the floor lights up in pink and lime tiles. A hero who can't be hit, mid-dodge or arriving from a swap, leaves an afterimage in their own colour.</p>
+
+        <h2>What comes next</h2>
+        <p>The next few posts are about the party, one role at a time: the tank holding the boss, the healer choosing whom to heal and when to move, and the DPS with the General's orders. The game keeps being refined before new content, the AI first. Played a build? <a href="/contact/">Tell us how it went</a>: what ran, what you played, what happened.</p>
+        <p><a class="more" href="/research/">How the AI party works</a></p>
+        <p><a href="/request/">Request a build</a>, or <a href="/#join">join the email list</a> for a note when the next one is out.</p>
+      </div>
+
+      <p class="post-nav"><a class="more" href="/devlog/">All devlog posts</a></p>
+    </article>
+    </div>
+
+    <section class="wrap list-foot" aria-labelledby="list-title">
+      <div class="book book-single">
+        <div class="page">
+          <h2 id="list-title">Join the email list</h2>
+          <p class="page-lede">A note when there's a new devlog or a new build. Not often, and you can leave any time.</p>
+          <form class="ledger-form" aria-labelledby="list-title" data-endpoint="/subscribe" data-thanks="Almost done: check your inbox and confirm to join the list." method="post" novalidate>
+            <div class="field">
+              <label for="list-email">Email</label>
+              <input id="list-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="ticks">
+              <label class="tick"><input type="checkbox" name="age" required> <span>I'm 13 or older</span></label>
+            </div>
+            <div class="turnstile" data-turnstile></div>
+            <button class="seal" type="submit" disabled>Sign up</button>
+            <p class="form-note" role="status" aria-live="polite" data-form-note></p>
+            <noscript><p class="form-note is-error">This form needs JavaScript. Write to <!--email_off--><a href="mailto:hello@projecttrinity.dev">hello@projecttrinity.dev</a><!--/email_off--> instead.</p></noscript>
+          </form>
+          <p class="page-foot">Your email stays with the project. It's never sold or shared.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon-grid">
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/shatterbound/">Shatterbound</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a href="/devlog/">Devlog</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/request/">Request a build</a></li>
+          <li><a href="/#join">Join the email list</a></li>
+          <li><a href="/press/">Press kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="/contact/">Send a message</a></li>
+          <li><!--email_off--><a href="mailto:hello@projecttrinity.dev">hello@projecttrinity.dev</a><!--/email_off--></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Video</h2>
+        <p><a href="https://www.youtube.com/@ProjectTrinityStudios">YouTube: @ProjectTrinityStudios</a></p>
+      </div>
+      <div class="privacy">
+        <h2>Privacy</h2>
+        <p>This site sets no cookies and runs no trackers or ads. The gameplay video plays from YouTube's privacy-enhanced player, and only once you press play; from then, YouTube's own privacy terms apply to it. If you request a build or send a message, it goes to the project mailbox; your email joins the list only if you ask. All of it is for people 13 or older.</p>
+        <p><a href="/privacy/">What the forms keep, and how to have it removed</a></p>
+      </div>
+    </div>
+    <p class="colophon-foot">Disclosure: AI tools and AI-generated assets were used in making this game.</p>
+    <p class="colophon-foot">© 2026 Project Trinity Studios. Project Trinity: Shatterbound is in alpha.</p>
+  </footer>
+
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-tank" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></symbol>
+    <symbol id="i-healer" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+    <symbol id="i-dps" viewBox="0 0 24 24"><path d="M21 3v4L10 18l-4-4L17 3Z"/><path d="M4 13l7 7-1.4 1.4-7-7Z"/><path d="M6.5 18.9 3.9 21.5 2.5 20.1 5.1 17.5Z"/></symbol>
+  </svg>
+</body>
+</html>

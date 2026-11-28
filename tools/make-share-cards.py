@@ -43,7 +43,8 @@ def posts():
         title = meta(html, "og:title")
         m = MONTH.match(title)
         eyebrow, words = (m.group(1), m.group(2)[0].upper() + m.group(2)[1:]) if m else ("", title)
-        lead = next((s for s in re.findall(r'<img\s[^>]*?src="([^"]+)"', html, re.S)
+        # The first picture in the page's order: an image, or a film's poster when the post opens on a film.
+        lead = next((s for s in re.findall(r'<(?:img\s[^>]*?src|video\s[^>]*?poster)="([^"]+)"', html, re.S)
                      if "/brand/" not in s and "/party/" not in s), None)
         if not lead:
             raise SystemExit(f"devlog/{slug}: no picture for its card")
