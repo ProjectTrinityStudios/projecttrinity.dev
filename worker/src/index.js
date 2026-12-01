@@ -1,7 +1,7 @@
 // The site's one server piece, on his own Cloudflare account, at https://api.projecttrinity.dev
 //   POST /request    a build request: checked by Turnstile, kept in D1, mailed to the project mailbox,
 //                    and added to the email list only if the requester ticked that box
-//   POST /subscribe  the email list: checked by Turnstile, handed to Kit's form (Kit sends its own confirm email)
+//   POST /subscribe  the email list: checked by Turnstile, added to Kit and its form, on the list at once
 //   POST /contact    a message from the Contact page ("Tell us how it went"): checked by Turnstile, kept in D1, mailed to
 //                    the project mailbox, with its kind, the run questions' answers and the game's report code
 //   GET|POST /approve  his Approve link from a request mail: shows the request; its button mails the requester a build key (keys.js)
@@ -85,7 +85,10 @@ export default {
              AND status IN ('repeat', 'repeat-unsent') AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 day'))
            RETURNING id`
         ).bind(email, platform, note, joinList ? 1 : 0, email).first();
-        if (!row) return reply(200, { ok: true });
+        if (!row) {
+          if (joinList) await addToKit(env, email);
+          return reply(200, { ok: true });
+        }
         const sent = await remindKey(env, row.id, email, platform, held);
         let approve = "";
         try {
@@ -98,11 +101,15 @@ export default {
         return reply(200, { ok: true });
       }
 
-      // One request per email per day is plenty; a repeat is thanked but not stored or mailed again.
+      // One request per email per day is plenty; a repeat is thanked but not stored or mailed again. One that ticks the
+      // list this time still joins it.
       const recent = await env.DB.prepare(
         "SELECT id FROM build_requests WHERE email = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 day') LIMIT 1"
       ).bind(email).first();
-      if (recent) return reply(200, { ok: true });
+      if (recent) {
+        if (joinList) await addToKit(env, email);
+        return reply(200, { ok: true });
+      }
 
       const row = await env.DB.prepare(
         "INSERT INTO build_requests (email, platform, note, join_list) VALUES (?, ?, ?, ?) RETURNING id"
@@ -168,7 +175,8 @@ async function checkTurnstile(env, token, ip) {
 }
 
 // Kit's v4 API (its public form endpoint quarantines posts from servers as bots). The key is the
-// KIT_API_KEY secret in Cloudflare. Step 1 creates the subscriber, step 2 adds them to the site's form.
+// KIT_API_KEY secret in Cloudflare. Step 1 creates the subscriber, active at once (the list asks for no confirmation;
+// Kit never changes the state of an address it already has), step 2 adds them to the site's form.
 async function addToKit(env, email) {
   if (!env.KIT_FORM_ID || !env.KIT_API_KEY) {
     console.log("kit not set up", !!env.KIT_FORM_ID, !!env.KIT_API_KEY);
@@ -178,7 +186,7 @@ async function addToKit(env, email) {
   const made = await fetch("https://api.kit.com/v4/subscribers", {
     method: "POST",
     headers,
-    body: JSON.stringify({ email_address: email, state: env.KIT_NEW_STATE || "inactive" }),
+    body: JSON.stringify({ email_address: email, state: "active" }),
   });
   const madeText = await made.text().catch(() => "");
   console.log("kit subscriber", made.status, madeText.slice(0, 300));

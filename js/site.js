@@ -4,7 +4,7 @@
 // 2. The header: clear over a picture, solid once the page scrolls; a menu on a phone.
 // 3. The film: loads YouTube's privacy-enhanced player only when play is pressed.
 // 4. The boxes: checked here, then sent to the site's form handler (with Cloudflare's Turnstile spam check).
-// 5. The welcome note after confirming the email list.
+// 5. The welcome note after joining the email list.
 // 6. The portraits (painted or render), the hero scrolls and the skill clips.
 
 (function () {
@@ -311,6 +311,12 @@
         if (out.ok) {
           form.reset();
           say(form.getAttribute("data-thanks"), false);
+          if (form.getAttribute("data-endpoint") === "/subscribe") {
+            // The button takes focus back first, so closing the note returns the reader to the form.
+            button.disabled = false;
+            button.focus({ preventScroll: true });
+            showWelcome();
+          }
         } else if (out.error === "rate") {
           // the draft stays in the box
           say(RATE, true);
@@ -330,13 +336,30 @@
     if (button) button.disabled = false;
   });
 
-  // 5. The welcome note: Kit sends people here (?subscribed=1) after they confirm the email list.
-  var welcome = document.getElementById("welcome");
-  var params = query;
-  if (welcome && params.get("subscribed") === "1") {
-    params.delete("subscribed");
-    var rest = params.toString();
+  // 5. The welcome note: shown as soon as the email list's form goes through, on whichever page holds the form, and
+  // on a link that carries ?subscribed=1. It is built the first time it is needed.
+  function showWelcome() {
+    var note = document.getElementById("welcome");
+    if (!note) {
+      note = document.createElement("dialog");
+      note.className = "welcome";
+      note.id = "welcome";
+      note.setAttribute("aria-labelledby", "welcome-title");
+      note.innerHTML =
+        '<div class="welcome-page">' +
+        '<h2 id="welcome-title">You\'re on the list</h2>' +
+        "<p>Thanks for subscribing to the Project Trinity devlog. You'll get a note when there's a new devlog or a new build. Not often, and you can leave any time.</p>" +
+        '<form method="dialog"><button class="seal" type="submit" autofocus>Back to the page</button></form>' +
+        "</div>";
+      document.body.appendChild(note);
+    }
+    if (typeof note.showModal === "function" && !note.open) note.showModal();
+  }
+
+  if (query.get("subscribed") === "1") {
+    query.delete("subscribed");
+    var rest = query.toString();
     window.history.replaceState(null, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
-    if (typeof welcome.showModal === "function") welcome.showModal();
+    showWelcome();
   }
 })();

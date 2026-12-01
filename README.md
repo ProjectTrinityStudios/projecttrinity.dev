@@ -27,14 +27,14 @@ Add `?theme=dark` or `?theme=light` to force a mode. A visitor's own Day or Nigh
 | `shatterbound/` | The heroes by role (Tank, Healer, DPS), each a sticker holding down a scroll that opens on a click (key skills, clips), with a question-mark slot in each role; the bosses, each walkthrough folded behind a click; Don Fortuna is a "coming" card. One page per character, `shatterbound/<id>/` (every skill, the clips, the job in each fight; a boss's page is its fight). All of it is written by `tools/make-characters.py`: edit the words there and rerun it, never the pages. |
 | `research/` | Three short sections: how the party plays, how the research is done, how the game is built, with the two charts. |
 | `devlog/` | The index, newest first, the email sign-up at its foot; one folder per post (`devlog/<slug>/index.html`). The five monthly recaps (July to November 2026) carry the same words as the game repository's drafts, `docs/devlog/recaps/`: a fix to one is made to both. |
-| `email/` | The email list's mail (Tooling 192): Kit's HTML template in the Book look, the confirm and welcome emails' words, and the sender steps (Kit's domain verification on Cloudflare DNS, DMARC, the hello@ forward). Not served (`_config.yml` excludes it); `python tools/preview-email.py` renders it for a look. |
+| `email/` | The email list's mail (Tooling 192): Kit's HTML template in the Book look, the welcome email's words, and the sender steps (Kit's domain verification on Cloudflare DNS, DMARC, the hello@ forward). Not served (`_config.yml` excludes it); `python tools/preview-email.py` renders it for a look. |
 | `contact/` | "Tell us how it went" (Site 9): the feedback and message form (the Worker's `/contact`). It asks what kind it is (a bug, an idea, thanks, something else), then a few optional run questions (did it run, what was played, how bad) and a field for the game's report code (`report_code`: plain text, one line, at most 1,000 characters; the game's Report a problem button puts it on the clipboard, UI 136). The build key mail points testers here. |
 | `privacy/` | What the list and the forms keep, why, for how long, and how to have it removed, with Kit's, Cloudflare's, GitHub's, Resend's and YouTube's parts named. Linked from every footer. Keep it true when a form, the Worker's tables or a service changes. |
 | `press/` | The press kit: the fact sheet, the video, screenshots (open each for its full size), the heroes, the studio and Shatterbound marks (`img/press/`, SVG and 1024 px PNG, copied from the game repository's `art/brand/mark/`), and contact. |
 | `404.html` | The page GitHub Pages shows for any address it doesn't have, in the Book look (not indexed). |
 | `css/site.css` | All styles, in the game's own look, the Wayfarers' Book: paper on a lilac sky by Day, blue paper on the night sky by Night, Caveat Brush lettering, stickers in each hero's colour, photos taped in, the gold brush for what to press. The colours are the game's tokens (`unity-b/Assets/UI/Theme/TrinityTokens.uss`). |
 | `tools/` | The generators below, and `share-card/` (`card.html`, the link cards' template, and `banner.html`, the YouTube banner's; not served). |
-| `js/site.js` | The light/dark switch, the header (solid on scroll, the phone menu), the film window, and the forms' checks. Nothing is sent or stored except what a form sends. |
+| `js/site.js` | The light/dark switch, the header (solid on scroll, the phone menu), the film window, the forms' checks, and the welcome note shown as soon as an email list form goes through (also on `?subscribed=1`). Nothing is sent or stored except what a form sends. |
 | `fonts/` | The game's UI fonts (Caveat Brush for names and titles, Source Sans 3 for reading), SIL Open Font License; licences beside them. |
 | `img/` | Stills, `share/` (every page's link card, 1200x630, drawn by the tools; see Link cards below), the two flow charts with a still of each for people who turn motion off, `party/` (the game's round portrait stickers, 256 px WebP), `portraits/` (Models 101's renders: the 4:5 cut-outs and the 16:9 banners, from `tools/make-portraits.py`), `fights/` (the game's fight cards, 16:9), `devlog/` (each post's pictures as WebP, a 720 px and an up-to-1200 px copy) and `book/` (the Book's own plates: paper, tape, brush strokes, stamps, clouds, from `unity-b/Assets/UI/Art/Book/`). |
 
@@ -78,7 +78,7 @@ Every page carries the same header and footer: change one, change them all. The 
 - The video is a button until someone presses it; then YouTube's privacy-enhanced player (youtube-nocookie.com) opens in a window over the page.
 - The forms post to `https://api.projecttrinity.dev`, the Worker in `worker/` on his Cloudflare account: Turnstile checks
   it's a person, a build request or a Contact message is kept in D1 and mailed to the project mailbox, and the email list goes to Kit's form
-  (Kit sends its own confirm email). The Turnstile site key in `js/site.js` is public by design; the secret lives only in
+  (no confirmation: the address is on the list at once, and the welcome email is a sequence in Kit). The Turnstile site key in `js/site.js` is public by design; the secret lives only in
   Cloudflare (`npx wrangler secret put TURNSTILE_SECRET`).
 - Locally: `cd worker`, `npm install` once (wrangler, pinned in `package.json`), put Cloudflare's published test secret in `.dev.vars` (`TURNSTILE_SECRET=1x0000000000000000000000000000000AA`),
   `npx wrangler d1 execute projecttrinity-forms --local --file=./schema.sql`, then `npx wrangler d1 migrations apply projecttrinity-forms --local` (the `migrations/` folder), `npx wrangler dev --local --port 8787 --ip 127.0.0.1`;
@@ -111,18 +111,6 @@ with the same words as a plain-text part for mail apps that show no HTML; one li
 - Switching it on (his steps, also in the game repository's `docs/how-to/itch-io-builds.md`): the Resend account and the
   domain verified (Sign in to Cloudflare), `npx wrangler secret put RESEND_API_KEY`, the schema run with `--remote`,
   `npx wrangler deploy`, then the first batch imported.
-
-## Not connected yet
-
-- **Site 9's Contact columns:** before the reshaped Contact page reaches `main`, from `worker/`:
-  `npx wrangler d1 migrations apply projecttrinity-forms --remote` (adds `kind`, `ran`, `played`, `severity` and
-  `report_code` to `messages`; `migrations/0001_feedback.sql`), then `npx wrangler deploy`, in that order: the new
-  Worker writes those columns, so it fails every message until the migration has run. Once both are done it takes the
-  old page's messages too, so the page itself can follow at any time.
-
-- The Contact form needs the Worker's `/contact` route live, so run these from `worker/` **before** the pages that use it
-  reach `main`: `npx wrangler d1 execute projecttrinity-forms --remote --file=./schema.sql` (adds the `messages` table),
-  then `npx wrangler deploy`.
 
 ## The tools
 

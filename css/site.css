@@ -1511,7 +1511,7 @@ p { margin: 0; }
   .button, .seal { border: 2px solid ButtonText; }
 }
 
-/* ---- The welcome note after confirming the email list (?subscribed=1) ---- */
+/* ---- The welcome note after joining the email list ---- */
 .welcome {
   border: 0;
   padding: 0;

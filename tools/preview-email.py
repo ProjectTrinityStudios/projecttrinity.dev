@@ -1,8 +1,8 @@
-"""Render the Kit email template with sample emails, for screenshots before it goes into Kit.
+"""Render the Kit email template with a sample email, for screenshots before it goes into Kit.
 
     python tools/preview-email.py [out-folder]
 
-Writes <out>/welcome.html and <out>/confirm.html; open them in a browser in light and dark mode for Day and Night (the
+Writes <out>/welcome.html; open it in a browser in light and dark mode for Day and Night (the
 template follows prefers-color-scheme, as Apple Mail and Outlook on Mac do). The out folder defaults to email/preview/,
 which is git-ignored. Kit's own variables are filled with harmless stand-ins; Kit fills the real ones when it sends.
 """
@@ -23,14 +23,6 @@ SAMPLES = {
 <p>One question: which hero would you play first, Bastion the tank, Oracle the healer, or Reaver or Asha on damage? Just reply. Every reply is read.</p>
 <p>Project Trinity Studios</p>
 <p>P.S. If this landed in Promotions or Updates, drag it to your Primary inbox so the next one finds you.</p>
-""",
-    # The confirm email, with the button Kit adds.
-    "confirm": """
-<p>Hi,</p>
-<p>Someone asked to join the Project Trinity: Shatterbound email list with this address. If that was you, press the button and you're on it.</p>
-<p><a class="btn" href="#">Confirm and join</a></p>
-<p>If it wasn't you, ignore this email and nothing happens. You won't hear from the list again.</p>
-<p>Project Trinity Studios</p>
 """,
 }
 
