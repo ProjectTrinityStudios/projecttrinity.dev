@@ -85,7 +85,10 @@ export default {
              AND status IN ('repeat', 'repeat-unsent') AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 day'))
            RETURNING id`
         ).bind(email, platform, note, joinList ? 1 : 0, email).first();
-        if (!row) return reply(200, { ok: true });
+        if (!row) {
+          if (joinList) await addToKit(env, email);
+          return reply(200, { ok: true });
+        }
         const sent = await remindKey(env, row.id, email, platform, held);
         let approve = "";
         try {
@@ -98,11 +101,15 @@ export default {
         return reply(200, { ok: true });
       }
 
-      // One request per email per day is plenty; a repeat is thanked but not stored or mailed again.
+      // One request per email per day is plenty; a repeat is thanked but not stored or mailed again. One that ticks the
+      // list this time still joins it.
       const recent = await env.DB.prepare(
         "SELECT id FROM build_requests WHERE email = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 day') LIMIT 1"
       ).bind(email).first();
-      if (recent) return reply(200, { ok: true });
+      if (recent) {
+        if (joinList) await addToKit(env, email);
+        return reply(200, { ok: true });
+      }
 
       const row = await env.DB.prepare(
         "INSERT INTO build_requests (email, platform, note, join_list) VALUES (?, ?, ?, ?) RETURNING id"
