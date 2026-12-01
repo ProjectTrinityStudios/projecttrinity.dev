@@ -58,7 +58,7 @@ root SPF, and Tooling 189's Resend records (`send` MX and TXT, `resend._domainke
    list at once.
 5. The welcome email: Send, Sequences, New sequence `Welcome`, one email sent immediately, words from `words.md`,
    template Project Trinity. Then Automate, Visual Automations: when someone subscribes to the site's form, add them to
-   Welcome. Publish it.
+   Welcome. Publish it. A sequence already in Kit holds the words that go out; `words.md` is the earlier draft.
 
 ### 3. Test before the next broadcast
 

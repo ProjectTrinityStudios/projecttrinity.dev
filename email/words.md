@@ -1,9 +1,10 @@
 # The list's welcome email
 
 The list asks for no confirmation: someone who joins from the site is on it at once, and Kit sends them one email, the
-welcome (the first email of a sequence that starts when someone joins the site's form). These are its words, in the
-studio's voice and the game's player voice: plain, warm, short, no em dash. Paste them into Kit's editor as text; the
-template (`kit-template.html`) gives them the Book look.
+welcome (the first email of a sequence that starts when someone joins the site's form). The sequence in Kit holds the
+words that go out; the ones below are the earlier draft (Tooling 192), in the studio's voice and the game's player
+voice: plain, warm, short, no em dash. Words go into Kit's editor as text; the template (`kit-template.html`) gives them
+the Book look.
 
 Short, personal-sounding text with few links and no big images is what keeps a mail looking like a letter rather than
 an advert. The email below has two links.
