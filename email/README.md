@@ -5,10 +5,10 @@ What Kit sends for projecttrinity.dev, and how hello@projecttrinity.dev becomes 
 | File | What |
 |---|---|
 | `kit-template.html` | Kit's custom HTML template in the site's Wayfarers' Book look: paper on lilac by Day, blue paper by Night, Caveat Brush titles, Source Sans 3 to read, the gold brush under the name. One column, no images of its own, real text. |
-| `words.md` | The confirm email's and the welcome email's words, and where each goes in Kit. |
+| `words.md` | The welcome email's words, and where they go in Kit. |
 | `welcome.txt` | The welcome email as its plain-text part should read. |
 | `build-2026-11-28.md` | The first broadcast to the list, with the build of November 28th: a short welcome, one film, one question. |
-| `../tools/preview-email.py` | Renders the template with both emails into `email/preview/` (git-ignored) for a look in a browser, light and dark. |
+| `../tools/preview-email.py` | Renders the template with the welcome email into `email/preview/` (git-ignored) for a look in a browser, light and dark. |
 | `../worker/tools/preview-key-mail.mjs` | Renders the build key mails (Tooling 205), which the Worker sends through Resend in this same look (`worker/src/keys.js`, a copy of this template's frame: a change to the look is made in both), into `email/preview/`. |
 
 The template follows the reader's dark mode where the mail app lets it (Apple Mail, Outlook on Mac and iOS). Gmail's
@@ -47,22 +47,22 @@ None of these names clash with what is there or coming: Cloudflare Email Routing
 root SPF, and Tooling 189's Resend records (`send` MX and TXT, `resend._domainkey`). Kit's SPF lives on its own
 `ckespa` name, so the root SPF needs no change.
 
-### 2. Kit: the template and the two emails
+### 2. Kit: the template and the welcome email
 
 1. Kit, Send, Email Templates, **+ New Email Template**, **Create HTML Template**. Name it `Project Trinity`. Paste all
    of `kit-template.html`. Save, then **Preview Layout**.
 2. Settings (gear) under Account, Email, the physical address: fill it (the template prints it through `{{ address }}`;
    the law asks for one in every mail). Kit lets a sender use Kit's own address if he'd rather not show one.
 3. On Email Templates, the three dots on Project Trinity, **Set as default**.
-4. The confirm email: Grow, Landing Pages & Forms, the site's form, Settings, Incentive: paste the subject, body and
-   button text from `words.md`. If that screen offers a template choice, pick Project Trinity.
+4. The list asks for no confirmation: double opt-in stays off, so no confirm email goes out and a new address is on the
+   list at once.
 5. The welcome email: Send, Sequences, New sequence `Welcome`, one email sent immediately, words from `words.md`,
    template Project Trinity. Then Automate, Visual Automations: when someone subscribes to the site's form, add them to
    Welcome. Publish it.
 
 ### 3. Test before the next broadcast
 
-1. Join the list from the site with a Gmail address and an Outlook or Hotmail address. Confirm both.
+1. Join the list from the site with a Gmail address and an Outlook or Hotmail address. Both are on the list at once.
 2. **In Gmail**, open the welcome email, the three dots, **Show original**. The top table should read SPF PASS,
    DKIM PASS and DMARC PASS, and the DKIM line should name `projecttrinity.dev` (not kit.com or convertkit.com).
    Note which tab it landed in.
