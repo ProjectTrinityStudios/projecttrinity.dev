@@ -2,7 +2,7 @@
 
 Run from the site's folder after adding or changing a page:  python tools/make-sitemap.py
 
-It finds every served page (index.html files outside worker/ and tools/), takes its address from its own
+It finds every served page (index.html files outside excluded folders), takes its address from its own
 canonical link and its last change from Git (today, for a page not yet committed), and writes sitemap.xml.
 It also checks each page and stops with a list if one is missing any of:
   a <title>, a description, a canonical that matches where the page lives, its link card (og:title,
@@ -18,7 +18,7 @@ import sys
 
 SITE = "https://projecttrinity.dev"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = {"worker", "tools", "node_modules", ".git"}
+SKIP = {"worker", "tools", "email", "drafts", "node_modules", ".git"}
 
 
 def pages():
