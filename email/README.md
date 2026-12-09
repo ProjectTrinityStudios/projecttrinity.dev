@@ -8,6 +8,7 @@ What Kit sends for projecttrinity.dev, and how hello@projecttrinity.dev becomes 
 | `words.md` | The welcome email's words, and where they go in Kit. |
 | `welcome.txt` | The welcome email as its plain-text part should read. |
 | `build-2026-11-28.md` | The first broadcast to the list, with the build of November 28th: a short welcome, one film, one question. |
+| `devlog-2026-12-09.md` | The broadcast for the post of December 9th: the recap, one picture, one question. |
 | `../tools/preview-email.py` | Renders the template with the welcome email into `email/preview/` (git-ignored) for a look in a browser, light and dark. |
 | `../worker/tools/preview-key-mail.mjs` | Renders the build key mails (Tooling 205), which the Worker sends through Resend in this same look (`worker/src/keys.js`, a copy of this template's frame: a change to the look is made in both), into `email/preview/`. |
 
