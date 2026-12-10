@@ -1774,7 +1774,7 @@ p { margin: 0; }
   align-items: center;
   column-gap: 1.1rem;
   width: fit-content;
-  max-width: min(100%, 36rem);
+  max-width: min(100%, 41rem);
   margin-top: 1.4rem;
   color: var(--film-text);
 }
