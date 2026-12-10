@@ -17,10 +17,10 @@ import sharecard
 ROOT = sharecard.ROOT
 
 SITE_CARD = dict(
-    kind="site", image="/img/old-hunger-1920.jpg", faces=["bastion", "oracle", "reaver", "asha"],
+    kind="site", image="/img/old-hunger-1920.jpg", faces=["bastion", "jester", "oracle", "reaver", "asha"],
     heading="Swap heroes mid-fight", line="A dungeon crawler built like an MMO raid.")
 SITE_ALT = ("The title Project Trinity, with Shatterbound on a name slip beneath it, over Old Hunger, a huge armoured grub "
-            "on a dark dungeon floor. A paper strip below shows the four heroes' stickers and reads Swap heroes mid-fight: "
+            "on a dark dungeon floor. A paper strip below shows the five heroes' stickers and reads Swap heroes mid-fight: "
             "a dungeon crawler built like an MMO raid.")
 SITE_PAGES = ["index.html", "research/index.html", "devlog/index.html", "contact/index.html", "request/index.html",
               "privacy/index.html", "press/index.html", "404.html"]
