@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 from PIL import Image
 
-IDS = ["bastion", "oracle", "reaver", "asha", "patchwork", "giant", "old-hunger", "maera"]
+IDS = ["bastion", "jester", "oracle", "reaver", "asha", "patchwork", "giant", "old-hunger", "maera"]
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "img" / "portraits"
 

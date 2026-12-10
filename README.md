@@ -64,7 +64,7 @@ Every page carries the same header and footer: change one, change them all. The 
   `"render"` would put the 4:5 cut-outs on every sticker and the 16:9 renders on the boss walkthroughs, and `?portraits=render`
   previews that.
 - The renders are made by `python tools/make-portraits.py <game repo>/art/portraits` (needs the LFS files). Ids: `bastion`,
-  `oracle`, `reaver`, `asha`, `giant`, `patchwork`, `old-hunger`, `maera`.
+  `jester`, `oracle`, `reaver`, `asha`, `giant`, `patchwork`, `old-hunger`, `maera`.
 - Each character page's link card is drawn from its 16:9 render, with its name on a paper tag (see Link cards below).
 - **The role tags** are the game's own: its role glyph (the HUD's `ui-glyph-role-*`) in ink on the Book's round blank stamp, as the
   HUD shows a role (`img/book/role-*.webp`; the glyph alone, `glyph-*.webp`, is the role pill's icon).

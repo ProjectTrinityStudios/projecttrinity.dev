@@ -41,6 +41,45 @@ HEROES = [
         ],
     ),
     dict(
+        id="jester", name="Jester", group="tank", role="Tank", stamp="tank", pron=("he", "him", "his"),
+        resource="Applause",
+        resource_about="Jester earns Applause for every attack he counters, the most for a perfect counter, and a little for any hit he simply takes. Break Character spends all of it, and he earns none while Last Laugh lasts.",
+        line="The counter-based tank. No shield, only timing: each of his tricks answers an enemy's swing, then hits back.",
+        painted_alt="Jester's portrait: a grinning clown with a white face, a red nose and pink cheeks, a pink ruff and a jester's hat of pink, yellow and blue.",
+        render_alt="Jester: a round little clown with a white grinning face, a pink ruff and a jester's hat of yellow, blue and pink, in a butter-yellow smock with big blue buttons and curled purple shoes.",
+        banner_alt="Jester in a dark stone room, a round little clown in a butter-yellow smock and a pink ruff, grinning under his yellow, blue and pink jester's hat.",
+        key=["Pratfall", "All Eyes On Me", "Break Character"],
+        kit=[
+            ("Cane Tap", "Primary", "Jester sweeps his cane at the enemies in front of him.", None),
+            ("Pratfall", "Secondary", "Jester slips under an attack. Counter it and he takes far less of the hit, then springs back up with Pop-Up, striking the enemies in front of him, harder after a perfect counter.", None),
+            ("All Eyes On Me", "", "Jester taunts the enemy he aims at and draws the attention of the enemies near it. If the taunt lands, he can counter the next attack on him and answers with Take a Bow, a bow to the crowd that damages nearby enemies and keeps their eyes on him.", None),
+            ("Center Stage", "", "Jester taunts every enemy near him.", None),
+            ("Accordion Answer", "", "Jester folds under an attack. Counter it and he takes much less of the hit, then answers with Spring-Loaded Reply, striking the enemies in a straight line, harder after a perfect counter.", None),
+            ("Pancake Turnover", "", "Jester flattens himself under an attack. It has the tightest timing of his tricks, and a perfect counter takes the whole hit. He answers with Flip-Up, flipping toward where he aims and striking the enemies around the spot, much harder after a perfect counter.", None),
+            ("Corkscrew Comeback", "", "Jester twists up, then spins through the enemies near him. Counter an attack as he twists and he takes less of it and spins harder. A dodge cancels it.", None),
+            ("Break Character", "", "Jester spends all his Applause on Last Laugh: the grin drops, his cane turns out to hide a katana, and he hits harder. More Applause makes it last longer, and starting at full Applause earns a Standing Ovation.", None),
+        ],
+        forms=dict(
+            title="In Last Laugh",
+            note="Each button becomes a katana skill. All but Katana Flurry parry: pressed just before an enemy's attack lands, they turn the whole attack aside.",
+            kit=[
+                ("Katana Flurry", "Primary", "Jester strikes the enemies in front of him three times with his katana.", None),
+                ("Katana Riposte", "Secondary", "Jester parries as he cuts through the enemies in front of him.", None),
+                ("Katana Challenge", "", "Jester parries as he challenges the enemy he aims at, taunting it and drawing the attention of the others nearby.", None),
+                ("Encore", "", "Jester parries as he slashes around him, taunting the enemies near him.", None),
+                ("Katana Lunge", "", "Jester parries as he thrusts through the enemies in a straight line, drawing their attention.", None),
+                ("Katana Execution", "", "Jester parries, then leaps toward where he aims and strikes the enemies around his landing.", None),
+                ("Unwind", "", "Jester parries as he sweeps his katana through the enemies near him.", None),
+                ("Bow Out", "", "Jester ends Last Laugh early. After a Standing Ovation, he leaves with the Grand Finale, a heavy strike on the enemies near him, which also fires by itself when Last Laugh runs out.", None),
+            ],
+        ),
+        # His fight lines where the tank's general line speaks of a shield or of Bastion's own skill.
+        jobs={
+            "patchwork": "Step out of the Tank Buster's cone; no counter answers it.",
+            "old-hunger": "Hold him away from the bile. Jester can't clear the pools, so walk Old Hunger off them.",
+        },
+    ),
+    dict(
         id="oracle", name="Oracle", group="healer", role="Healer", stamp="healer", pron=("she", "her", "her"),
         resource="Mana",
         resource_about="Oracle regains Mana only by landing Glimmer and Purifying Lance.",
@@ -504,7 +543,7 @@ def shatterbound():
     <header class="wrap page-head">
       <p class="eyebrow">The game</p>
       <h1><span class="title-mark title-star">Shatterbound</span></h1>
-      <p class="lede">Four heroes and bosses built like raid fights. Play alone, or with a friend on one split screen, and the party AI plays whichever heroes you don't. Swap into any hero mid-fight.</p>
+      <p class="lede">Five heroes and bosses built like raid fights. Play alone, or with a friend on one split screen, and the party AI plays whichever heroes you don't. Swap into any hero mid-fight.</p>
     </header>
 
     <section class="wrap section" aria-labelledby="heroes-title">
@@ -541,9 +580,9 @@ def shatterbound():
         description="The heroes of Project Trinity: Shatterbound by role, Tank, Healer and DPS, with their key skills, and how each boss fight works.",
         url=f"{SITE}/shatterbound/",
         og_title="Shatterbound: the heroes and the bosses",
-        og_description="Bastion, Oracle, Reaver and Asha, and the bosses they fight: Patchwork, the Giant, Old Hunger and Maera.",
+        og_description="Bastion, Jester, Oracle, Reaver and Asha, and the bosses they fight: Patchwork, the Giant, Old Hunger and Maera.",
         image=CARDS["shatterbound"],
-        image_alt="The heroes' painted stickers, Bastion, Oracle, Reaver and Asha, above the bosses', Patchwork, the Giant, Old Hunger and Maera, under the words The heroes and the bosses.",
+        image_alt="The heroes' painted stickers, Bastion, Jester, Oracle, Reaver and Asha, above the bosses', Patchwork, the Giant, Old Hunger and Maera, under the words The heroes and the bosses.",
         current=' aria-current="page"',
     ), body)
 
@@ -563,9 +602,19 @@ def others_row(current_id, people):
 def hero_page(h):
     he, him, his = h["pron"]
     kit = "\n".join("          " + skill_li(*k) for k in h["kit"])
+    forms = ""
+    if h.get("forms"):
+        f = h["forms"]
+        rows = "\n".join("          " + skill_li(*k) for k in f["kit"])
+        forms = f"""
+        <h3 class="kit-forms-title">{e(f['title'])}</h3>
+        <p class="kit-forms-note">{e(f['note'])}</p>
+        <ul class="skills kit" aria-label="{e(h['name'])}'s skills {e(f['title'].lower())}">
+{rows}
+        </ul>"""
     job_key = h["group"]
     fights = "\n".join(
-        f"""          <li><a href="/shatterbound/{b['id']}/">{e(b['name'])}</a> <span>{b['jobs'][job_key]}</span></li>"""
+        f"""          <li><a href="/shatterbound/{b['id']}/">{e(b['name'])}</a> <span>{h.get('jobs', {}).get(b['id'], b['jobs'][job_key])}</span></li>"""
         for b in BOSSES
     )
     body = f"""
@@ -595,7 +644,7 @@ def hero_page(h):
       <div class="char-sheet">
         <ul class="skills kit" aria-label="{e(h['name'])}'s skills">
 {kit}
-        </ul>
+        </ul>{forms}
       </div>
     </section>
 
