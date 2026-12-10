@@ -55,7 +55,7 @@ HEROES = [
             ("All Eyes On Me", "", "Jester taunts the enemy he aims at and draws the attention of the enemies near it. If the taunt lands, he can counter the next attack on him and answers with Take a Bow, a bow to the crowd that damages nearby enemies and keeps their eyes on him.", None),
             ("Center Stage", "", "Jester taunts every enemy near him.", None),
             ("Accordion Answer", "", "Jester folds under an attack. Counter it and he takes much less of the hit, then answers with Spring-Loaded Reply, striking the enemies in a straight line, harder after a perfect counter.", None),
-            ("Pancake Turnover", "", "Jester flattens himself under an attack. It has the tightest timing of his tricks, and a perfect counter takes the whole hit. He answers with Flip-Up, flipping toward where he aims and striking the enemies around the spot, much harder after a perfect counter.", None),
+            ("Pancake Turnover", "", "Jester flattens himself under an attack, and a perfect counter takes the whole hit. He answers with Flip-Up, flipping toward where he aims and striking the enemies around the spot, much harder after a perfect counter.", None),
             ("Corkscrew Comeback", "", "Jester twists up, then spins through the enemies near him. Counter an attack as he twists and he takes less of it and spins harder. A dodge cancels it.", None),
             ("Break Character", "", "Jester spends all his Applause on Last Laugh: the grin drops, his cane turns out to hide a katana, and he hits harder. More Applause makes it last longer, and starting at full Applause earns a Standing Ovation.", None),
         ],
