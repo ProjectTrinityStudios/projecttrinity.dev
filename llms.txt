@@ -4,7 +4,7 @@
 
 - Genre: a hub-based dungeon crawler with MMO-style boss fights.
 - Play: alone, or with a friend on one split screen. Online co-op is a goal, not yet in the game.
-- The heroes: Bastion (Tank), Jester (counter-based Tank), Oracle (Healer), Reaver (melee DPS) and Asha (ranged DPS); a party is four of them. Five more heroes are in construction, making ten: a battle medic and a preventive shield healer, a socialite who fights with a great sword (melee DPS), an elderly wizard (a mage) and his granddaughter, a tarot fighter (melee and ranged DPS). More dungeons are planned.
+- The heroes: Bastion (Tank), Jester (counter-based Tank), Oracle (Healer), Reaver (melee DPS) and Asha (ranged DPS); a party is four of them. Five more heroes are planned and in construction, ideas that may change and not yet in the game: a battle medic and a preventive shield healer, a socialite leaning toward a great sword (melee DPS), an elderly wizard (a mage, ranged) and his granddaughter, a tarot fighter (DPS, melee and ranged). More dungeons are planned.
 - The bosses: Patchwork (Patchwork's Hunt), the Giant (the Giant's Gate), Old Hunger (the Feeding Pit), Maera (the Lightless Shoal) and Don Fortuna (the High Table).
 - Made in Unity, with every dungeon and set piece made in Blender. The animations, music and sound effects are licensed packs. AI tools and AI-generated assets were used in making the game.
 - Project Trinity is also the name of the research behind the game: the AI party itself, how it plays, and how the research is done (fights simulated in the cloud).
@@ -13,7 +13,7 @@
 ## The game
 
 - [Project Trinity: Shatterbound](https://projecttrinity.dev/): the front page, the game in three lines, the party, the bosses and the newest post
-- [The heroes and the bosses](https://projecttrinity.dev/shatterbound/): the heroes by role with their key skills, the heroes in construction, and how each boss fight works
+- [The heroes and the bosses](https://projecttrinity.dev/shatterbound/): the heroes by role with their key skills, the heroes planned and in construction, and how each boss fight works
 - [Bastion, the Tank](https://projecttrinity.dev/shatterbound/bastion/)
 - [Jester, the Tank](https://projecttrinity.dev/shatterbound/jester/)
 - [Oracle, the Healer](https://projecttrinity.dev/shatterbound/oracle/)

@@ -631,7 +631,7 @@ def shatterbound():
       <div class="section-head">
         <h2 id="heroes-title"><span class="title-mark">The heroes</span></h2>
       </div>
-      <p class="section-lede">Each hero holds down a scroll. Open it for their key skills, or go on to their own page. The question marks are the heroes still in construction: open theirs for who they are and the role they'll play.</p>
+      <p class="section-lede">Each hero holds down a scroll. Open it for their key skills, or go on to their own page. The question marks are heroes still in construction, ideas that may change: open theirs for who they are and the role they're planned for.</p>
       <div class="roles">
 {chr(10).join(groups)}
       </div>
@@ -650,10 +650,10 @@ def shatterbound():
 """
     page("shatterbound/index.html", dict(
         title="Shatterbound: the heroes and the bosses | Project Trinity",
-        description="The heroes of Project Trinity: Shatterbound by role, Tank, Healer and DPS, with their key skills, the heroes still in construction, and how each boss fight works.",
+        description="The heroes of Project Trinity: Shatterbound by role, Tank, Healer and DPS, with their key skills, the heroes planned and still in construction, and how each boss fight works.",
         url=f"{SITE}/shatterbound/",
         og_title="Shatterbound: the heroes and the bosses",
-        og_description="Bastion, Jester, Oracle, Reaver and Asha, five more heroes in construction, and the bosses they fight: Patchwork, the Giant, Old Hunger, Maera and Don Fortuna.",
+        og_description="Bastion, Jester, Oracle, Reaver and Asha, five more heroes planned and in construction, and the bosses they fight: Patchwork, the Giant, Old Hunger, Maera and Don Fortuna.",
         image=CARDS["shatterbound"],
         image_alt="The heroes' painted stickers, Bastion, Jester, Oracle, Reaver and Asha, above the bosses', Patchwork, the Giant, Old Hunger, Maera and Don Fortuna, under the words The heroes and the bosses.",
         current=' aria-current="page"',
