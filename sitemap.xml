@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://projecttrinity.dev/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://projecttrinity.dev/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://projecttrinity.dev/contact/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://projecttrinity.dev/devlog/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://projecttrinity.dev/devlog/august-2026-a-menu-a-dial-and-a-first-look-at-fortuna/</loc><lastmod>2026-12-09</lastmod></url>
@@ -15,14 +15,15 @@
   <url><loc>https://projecttrinity.dev/privacy/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://projecttrinity.dev/request/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://projecttrinity.dev/research/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/asha/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/bastion/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/giant/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/jester/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/maera/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/old-hunger/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/oracle/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/patchwork/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://projecttrinity.dev/shatterbound/reaver/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/asha/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/bastion/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/fortuna/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/giant/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/jester/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/maera/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/old-hunger/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/oracle/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/patchwork/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://projecttrinity.dev/shatterbound/reaver/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>
