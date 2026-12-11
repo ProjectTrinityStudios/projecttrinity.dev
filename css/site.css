@@ -775,8 +775,6 @@ p { margin: 0; }
 
 .boss-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .boss-strip a { --hero: var(--cold); }
-.boss-strip a.is-coming { --hero: var(--ink-soft); }
-.boss-strip .coming-plate { width: clamp(88px, 11vw, 128px); }
 .party-strip strong.slip { max-width: 100%; }
 
 /* the small line at the front page's foot */
@@ -1170,17 +1168,6 @@ p { margin: 0; }
 .boss-card h3 { font-size: clamp(2.3rem, 3.6vw, 2.9rem); line-height: 1; }
 .boss-place { margin: 0.3rem 0 0.7rem; font-family: var(--font-hand); font-size: 1.3rem; color: var(--ink-soft); }
 .boss-card .about { max-width: var(--measure); }
-.boss-card.is-coming { --hero: var(--ink-soft); border-top-color: var(--ink-soft); }
-.coming-plate {
-  aspect-ratio: 1;
-  width: 92%;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 3px dashed var(--ink-soft);
-  opacity: 0.8;
-}
-.coming-mark { width: 44%; color: var(--ink-soft); }
 .tag-coming {
   display: inline-block;
   margin-left: 0.5rem;
@@ -1494,7 +1481,7 @@ p { margin: 0; }
   .jobs { grid-template-columns: 1fr; }
   .walk, .skills { grid-column: 1 / -1; }
   .cine-picture img, .cine-video { object-position: 66% 42%; }
-  .boss-strip li:last-child,
+  .boss-strip:not(.char-others) li:last-child,
   .party-strip.is-five li:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
   .post-row { grid-template-columns: 1fr; }
   .charts { grid-template-columns: 1fr; }
@@ -1553,8 +1540,7 @@ p { margin: 0; }
 .party-strip a:hover .sticker { transform: rotate(0deg) scale(1.04); }
 .party-strip .sticker { width: clamp(150px, 19vw, 232px); transition: transform 160ms ease; }
 .party-strip.is-five .sticker { width: clamp(120px, 14vw, 200px); }
-.boss-strip .sticker,
-.boss-strip .coming-plate { width: clamp(140px, 15.5vw, 188px); }
+.boss-strip .sticker { width: clamp(140px, 15.5vw, 188px); }
 .party-strip strong.slip { font-size: 1.9rem; margin-top: -1.3rem; }
 .boss-strip strong.slip { font-size: 1.6rem; }
 .party-strip a > span:last-child { font-size: 1.05rem; }
@@ -1569,7 +1555,6 @@ p { margin: 0; }
 .boss-card { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 48px); align-items: start; }
 .portrait { aspect-ratio: auto; }
 .portrait .sticker { width: 100%; padding: 9px; box-shadow: 0 0 0 6px var(--hero, var(--focus)), 4px 8px 14px rgba(30, 20, 60, 0.4); }
-.portrait .coming-plate { width: 100%; }
 .hero-card h3, .boss-card h3 { font-size: clamp(2.8rem, 4.6vw, 3.6rem); }
 .hero-card .one-line { font-size: 1.15rem; max-width: var(--measure); }
 .hero-card .portrait { grid-row: span 2; }
@@ -1586,7 +1571,7 @@ p { margin: 0; }
   .party-strip .sticker { width: min(38vw, 170px); }
   .party-strip.is-five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .party-strip.is-five .sticker { width: min(38vw, 170px); }
-  .boss-strip .sticker, .boss-strip .coming-plate { width: min(34vw, 150px); }
+  .boss-strip .sticker { width: min(34vw, 150px); }
   .party-strip strong.slip { font-size: 1.5rem; margin-top: -1rem; }
 }
 
@@ -1678,7 +1663,6 @@ p { margin: 0; }
 }
 .site-header.is-clear:not(.is-solid):not(.is-open) .mark-glyph .mark-ink { display: none; }
 .site-header.is-clear:not(.is-solid):not(.is-open) .mark-glyph .mark-chalk { display: block; }
-.coming-plate img.coming-mark { width: 50%; height: auto; opacity: 0.8; }
 
 /* ---- The title (front page; his pick A): Project Trinity, with Shatterbound on a name slip beneath ------------------- */
 .cine h1.game-title {
@@ -1950,7 +1934,7 @@ p { margin: 0; }
   .scroll::details-content, .scroll .sticker, .scroll-pull::before { transition: none; }
 }
 
-/* a hero not yet shown: a plain question mark on a sealed scroll */
+/* a hero in construction: a plain question mark with its role's stamp, on a scroll that opens on who they are */
 .sticker-unknown {
   display: grid;
   place-items: center;
@@ -1963,8 +1947,10 @@ p { margin: 0; }
   line-height: 1;
   color: var(--ink);
 }
-.is-sealed .scroll-tab { min-height: 0; padding: calc(var(--roll) + 18px) 0 0; }
-.is-sealed { opacity: 0.85; display: grid; justify-items: center; }
+.is-planned .tag-coming { margin: 0.25rem 0 0.1rem; font-size: 1.05rem; }
+.planned-kind { margin: 0; font-family: var(--font-hand); font-size: 1.45rem; line-height: 1.1; color: var(--ink); }
+.planned-note { margin: 0; font-size: 0.95rem; font-style: italic; color: var(--ink-soft); }
+.section-lede.party-more { margin: 1.4rem 0 0; }
 
 .skills .skill-tag,
 .skill-tag {
@@ -2073,11 +2059,9 @@ p { margin: 0; }
 .walk-open .banner { max-width: 760px; margin: 0.3rem 0 0.4rem 0.6rem; }
 .walk-open .shard-list { max-width: var(--measure); font-size: 1.06rem; }
 .jobs-title { font-size: 1.9rem; margin-bottom: 0.5rem; }
-.char-others,
-.boss-strip.char-others { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 820px; }
+/* the rest of the party, or the other bosses: four in one row */
+.char-others { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1000px; }
 .char-others .sticker { width: clamp(110px, 14vw, 170px); }
-/* the rest of the party: four heroes in one row */
-.char-others:not(.boss-strip) { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1000px; }
 @media (max-width: 760px) {
   .char-head { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .char-portrait { width: min(70%, 280px); }
@@ -2087,8 +2071,7 @@ p { margin: 0; }
   .photo::before { left: -10px; }
   .photo::after { right: -10px; }
   main { overflow-x: clip; }
-  .char-others .sticker { width: min(26vw, 120px); }
-  .char-others:not(.boss-strip) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .char-others:not(.boss-strip) .sticker { width: min(34vw, 140px); }
+  .char-others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .char-others .sticker { width: min(34vw, 140px); }
 }
 .role .role-glyph { width: 15px; height: 15px; }

@@ -233,6 +233,58 @@ BOSSES = [
             dps="Kill the enemies going for the Lamp, and kill Spume Crawlers close to it.",
         ),
     ),
+    # No render of her exists yet (art/portraits/), so her pictures are the game's own: the Book's sticker, her fight
+    # card for the page's banner and its link card, and her Boss Rush still in the walkthrough.
+    dict(
+        id="fortuna", name="Don Fortuna", place="The High Table", render=False,
+        about="Luck is the law of Vesper, and Don Fortuna sits at the head of the High Table. In her casino the House cheats: four Fortune Engines keep her draws loaded. Break one, and that draw plays fair.",
+        painted_alt="Don Fortuna's portrait: a stern face under swept-back silver hair, gold earrings and a black bow tie, against dusky red.",
+        card_alt="Don Fortuna in the party's Boss Rush fight: she points her cane over Bastion on the red and black wheel of her casino floor, two of the party behind them.",
+        banner_alt="Don Fortuna in her round casino hall, tall in a long dark coat trimmed in gold, her cane over one shoulder, on a floor of red and black wheel slices.",
+        walk="""<li><b>Brass Knuckles</b>, the <b>Cane Combo</b> and <b>The Bum's Rush</b>: punches and cane strikes in front of her, and a two-fisted shove down a lane.</li>
+<li><b>Loaded Dice</b> lands on the Tank. While the Dice Engine stands, the House can call <b>Double or Nothing</b>, a second roll straight after.</li>
+<li><b>The Wheel</b>: “Test your luck.” Slices of the whole floor strike. While the Wheel Engine stands, far more of them are deadly.</li>
+<li><b>The Fortune Engines</b> rise from the floor with her draws. Call <b>Focus Adds</b> and break them: each broken Engine makes its draw fair.</li>
+<li><b>Gloves Off</b> at 70% and 35%: “All right. Gloves off.” Then a <b>Card Table</b> rises: get the whole party behind it before <b>The House Collects</b>. <b>Bank Shot</b> sends bullets round the room, one more for each Engine still standing, and <b>Cut In</b> leaps at whoever runs.</li>
+<li><b>Dead Man's Hand</b>: “You're coming with me.” She lifts a hero and drains them. Hit her hard to make her let go, or she throws them into the party.</li>
+<li>“Boys. We have guests.” <b>Enforcers</b> come through the doors for the Tank, and the <b>Pit Boss</b> keeps his distance and heals her. In the last hand, the clock on the wall runs down to <b>The House Always Wins</b>.</li>""",
+        jobs=dict(
+            tank="Hold her facing and take Loaded Dice. Save a cooldown for Double or Nothing.",
+            healer="Keep the hero in Dead Man's Hand alive while the party hits her to break the grip.",
+            dps="On Focus Adds, break the Engines as they rise. Keep the Enforcers off the Tank and the Pit Boss off her.",
+        ),
+    ),
+]
+
+# ---- The heroes in construction: the rest of the planned ten, by role ---------------------------------------------------
+# Who they are comes from the game's own pages (docs/story.md, Sheets/ideas/characters.md, tarot-granddaughter.md): ideas,
+# not yet in the game, with no name or picture of their own yet.
+PLANNED = [
+    dict(
+        id="cyberpunk-healer", name="The Cyberpunk Healer", group="healer", role="Healer", stamp="healer",
+        kind="A battle medic", world="Nova Meridian",
+        line="A healer from Asha's cyberpunk city: a battle medic whose fighting, or whose nanobots, keep the party standing. Pictured for now as a robot mechanic.",
+    ),
+    dict(
+        id="shield-healer", name="The Shield Healer", group="healer", role="Healer", stamp="healer",
+        kind="A preventive healer", world="Reelside",
+        line="A healer from Jester's cartoon world who stops the hit before it lands, with shields you can't miss. Where Oracle mends what's already hurt, this one gets there first.",
+    ),
+    dict(
+        id="socialite", name="The Socialite", group="dps", role="Melee DPS", stamp="melee",
+        kind="A big-weapon fighter", world="Vesper",
+        line="A Vesper socialite who was chasing Reaver when both of them were pulled out of their world. She fights with whatever she grabs, and leans toward a great sword.",
+    ),
+    dict(
+        id="wizard", name="The Wizard", group="dps", role="Ranged DPS", stamp="ranged",
+        kind="A mage", world="Aetheria",
+        line="An elderly wizard from the land of wizards, who has dreamed his whole life of being a great one. His powers are still modest; he hasn't given up.",
+    ),
+    dict(
+        id="granddaughter", name="The Granddaughter", group="dps", role="Melee and ranged DPS", stamp="dps",
+        kind="A tarot fighter", world="Aetheria",
+        line="The wizard's granddaughter, fourteen and deadpan. Her punches and kicks ready a tarot card, then she turns it into ranged magic. She believes the cards tell what will happen, and is learning to make them say what she wants.",
+    ),
 ]
 
 # ---- The shared page parts --------------------------------------------------------------------------------------------
@@ -356,10 +408,17 @@ def stamp_img(kind, cls="stamp"):
     return f'<img class="{cls}" src="/img/book/role-{ROLE_TAG[kind]}.webp" width="192" height="192" alt="">'
 
 
-def sticker(pid, painted_alt, render_alt, stamp=None, eager=False, sizes="(max-width: 760px) 60vw, 260px"):
+def sticker(pid, painted_alt, render_alt, stamp=None, eager=False, sizes="(max-width: 760px) 60vw, 260px", render=True):
     """The swap (Tooling 182): the painted sticker and the render cut-out side by side in the page; the site's one
-    portrait setting (js/site.js, PORTRAITS) shows one and the other is never fetched (display none, loading lazy)."""
+    portrait setting (js/site.js, PORTRAITS) shows one and the other is never fetched (display none, loading lazy).
+    A character with no render keeps its painted sticker in both settings."""
     load = 'loading="eager"' if eager else 'loading="lazy"'
+    if not render:
+        return (
+            f'<span class="sticker"><img src="/img/party/{pid}.webp" width="256" height="256" {load} alt="{e(painted_alt)}">'
+            + (stamp_img(stamp) if stamp else "")
+            + "</span>"
+        )
     return (
         f'<span class="sticker" data-portrait="{pid}">'
         f'<img class="pt-painted" src="/img/party/{pid}.webp" width="256" height="256" {load} alt="{e(painted_alt)}">'
@@ -464,11 +523,25 @@ def hero_scroll(h):
           </li>"""
 
 
-UNKNOWN = """          <li class="hero-slot is-unknown">
-            <div class="scroll is-sealed">
-              <span class="sticker sticker-unknown" role="img" aria-label="A hero not yet shown"><span aria-hidden="true">?</span></span>
-              <span class="scroll-tab" aria-hidden="true"></span>
-            </div>
+def planned_scroll(p):
+    """A hero in construction: the question-mark sticker with its role's stamp, a scroll that opens on who they are."""
+    return f"""          <li class="hero-slot is-planned">
+            <details class="scroll" id="{p['id']}">
+              <summary>
+                <span class="sticker sticker-unknown" role="img" aria-label="No picture yet: {e(p['name'])} is in construction"><span aria-hidden="true">?</span>{stamp_img(p['stamp'])}</span>
+                <span class="scroll-tab">
+                  <span class="scroll-name">{e(p['name'])}</span>
+                  <span class="scroll-sub">{e(p['role'])} <span aria-hidden="true">·</span> {e(p['world'])}</span>
+                  <span class="tag-coming">In construction</span>
+                  <span class="scroll-pull"><span class="on-shut">Who they are</span><span class="on-open">Roll it up</span></span>
+                </span>
+              </summary>
+              <div class="scroll-body">
+                <p class="planned-kind">{e(p['kind'])}</p>
+                <p class="one-line">{e(p['line'])}</p>
+                <p class="planned-note">Not in the game yet: an idea, and it may change.</p>
+              </div>
+            </details>
           </li>"""
 
 
@@ -486,6 +559,13 @@ def boss_jobs(b, level=5):
 
 def banner(b, sizes="(min-width: 1100px) 860px, 100vw"):
     pid = b["id"]
+    if not b.get("render", True):
+        return (
+            f'<span class="photo banner" data-banner="{pid}">'
+            f'<img src="/img/fights/{pid}-party-800.jpg" srcset="/img/fights/{pid}-party-800.jpg 800w, /img/fights/{pid}-party-1280.jpg 1280w" '
+            f'sizes="{sizes}" width="1280" height="720" loading="lazy" alt="{e(b["card_alt"])}">'
+            f"</span>"
+        )
     return (
         f'<span class="photo banner" data-banner="{pid}">'
         f'<img class="pt-painted" src="/img/fights/{pid}-800.jpg" srcset="/img/fights/{pid}-800.jpg 800w, /img/fights/{pid}-1280.jpg 1280w" '
@@ -499,7 +579,7 @@ def banner(b, sizes="(min-width: 1100px) 860px, 100vw"):
 def boss_card(b):
     return f"""        <article class="boss-card" id="{b['id']}" aria-labelledby="{b['id']}-name">
           <figure class="portrait">
-            {sticker(b['id'], b['painted_alt'], b['render_alt'])}
+            {sticker(b['id'], b['painted_alt'], b.get('render_alt', ''), render=b.get('render', True))}
           </figure>
           <div>
             <h3 id="{b['id']}-name"><a href="/shatterbound/{b['id']}/">{e(b['name'])}</a></h3>
@@ -529,7 +609,8 @@ def shatterbound():
     groups = []
     for gid, label, stamps in GROUPS:
         heroes = [h for h in HEROES if h["group"] == gid]
-        slots = "\n".join(hero_scroll(h) for h in heroes) + "\n" + UNKNOWN
+        planned = [p for p in PLANNED if p["group"] == gid]
+        slots = "\n".join([hero_scroll(h) for h in heroes] + [planned_scroll(p) for p in planned])
         st = "".join(stamp_img(s, "group-stamp") for s in stamps)
         groups.append(f"""        <section class="role-group role-{gid}" aria-labelledby="group-{gid}">
           <h3 class="role-title" id="group-{gid}">{st}<span>{label}</span></h3>
@@ -543,14 +624,14 @@ def shatterbound():
     <header class="wrap page-head">
       <p class="eyebrow">The game</p>
       <h1><span class="title-mark title-star">Shatterbound</span></h1>
-      <p class="lede">Five heroes and bosses built like raid fights. Play alone, or with a friend on one split screen, and the party AI plays whichever heroes you don't. Swap into any hero mid-fight.</p>
+      <p class="lede">Five heroes, five more in construction, and bosses built like raid fights. Play alone, or with a friend on one split screen, and the party AI plays whichever heroes you don't. Swap into any hero mid-fight.</p>
     </header>
 
     <section class="wrap section" aria-labelledby="heroes-title">
       <div class="section-head">
         <h2 id="heroes-title"><span class="title-mark">The heroes</span></h2>
       </div>
-      <p class="section-lede">Each hero holds down a scroll. Open it for their key skills, or go on to their own page.</p>
+      <p class="section-lede">Each hero holds down a scroll. Open it for their key skills, or go on to their own page. The question marks are heroes still in construction, ideas that may change: open theirs for who they are and the role they're planned for.</p>
       <div class="roles">
 {chr(10).join(groups)}
       </div>
@@ -563,26 +644,18 @@ def shatterbound():
       <p class="section-lede">In the order you meet them. Each fight is folded away until you open it.</p>
       <div class="bosses">
 {bosses}
-        <article class="boss-card is-coming" id="don-fortuna" aria-labelledby="don-fortuna-name">
-          <div class="portrait" aria-hidden="true"><span class="coming-plate"><img class="coming-mark mark-ink" src="/img/brand/shatterbound/mark-ink.svg" width="64" height="64" alt=""><img class="coming-mark mark-chalk" src="/img/brand/shatterbound/mark-chalk.svg" width="64" height="64" alt=""></span></div>
-          <div>
-            <h3 id="don-fortuna-name">Don Fortuna <span class="tag-coming">Coming</span></h3>
-            <p class="boss-place">The High Table</p>
-            <p class="about">Don Fortuna runs the High Table, a casino where the House rigs every draw while its engines stand. Break an engine, and that draw plays fair.</p>
-          </div>
-        </article>
       </div>
     </section>
   </main>
 """
     page("shatterbound/index.html", dict(
         title="Shatterbound: the heroes and the bosses | Project Trinity",
-        description="The heroes of Project Trinity: Shatterbound by role, Tank, Healer and DPS, with their key skills, and how each boss fight works.",
+        description="The heroes of Project Trinity: Shatterbound by role, Tank, Healer and DPS, with their key skills, the heroes planned and still in construction, and how each boss fight works.",
         url=f"{SITE}/shatterbound/",
         og_title="Shatterbound: the heroes and the bosses",
-        og_description="Bastion, Jester, Oracle, Reaver and Asha, and the bosses they fight: Patchwork, the Giant, Old Hunger and Maera.",
+        og_description="Bastion, Jester, Oracle, Reaver and Asha, five more heroes planned and in construction, and the bosses they fight: Patchwork, the Giant, Old Hunger, Maera and Don Fortuna.",
         image=CARDS["shatterbound"],
-        image_alt="The heroes' painted stickers, Bastion, Jester, Oracle, Reaver and Asha, above the bosses', Patchwork, the Giant, Old Hunger and Maera, under the words The heroes and the bosses.",
+        image_alt="The heroes' painted stickers, Bastion, Jester, Oracle, Reaver and Asha, above the bosses', Patchwork, the Giant, Old Hunger, Maera and Don Fortuna, under the words The heroes and the bosses.",
         current=' aria-current="page"',
     ), body)
 
@@ -594,7 +667,7 @@ def others_row(current_id, people):
         if p["id"] == current_id:
             continue
         items.append(f'<li><a href="/shatterbound/{p["id"]}/" data-hero="{p["id"]}">'
-                     f'{sticker(p["id"], p["painted_alt"], p["render_alt"], sizes="120px")}'
+                     f'{sticker(p["id"], p["painted_alt"], p.get("render_alt", ""), sizes="120px", render=p.get("render", True))}'
                      f'<strong class="slip">{e(p["name"])}</strong></a></li>')
     return "\n          ".join(items)
 
@@ -684,15 +757,16 @@ def hero_page(h):
 
 def boss_page(b):
     jobs = boss_jobs(b, level=4)
+    top = (f"/img/portraits/{b['id']}-16x9" if b.get("render", True) else f"/img/fights/{b['id']}")
     body = f"""
   <main id="main" class="page-top">
     <div class="wrap char-banner">
-      <span class="photo banner"><img src="/img/portraits/{b['id']}-16x9-800.jpg" srcset="/img/portraits/{b['id']}-16x9-800.jpg 800w, /img/portraits/{b['id']}-16x9-1280.jpg 1280w" sizes="(min-width: 1100px) 1000px, 100vw" width="1280" height="720" fetchpriority="high" alt="{e(b['banner_alt'])}"></span>
+      <span class="photo banner"><img src="{top}-800.jpg" srcset="{top}-800.jpg 800w, {top}-1280.jpg 1280w" sizes="(min-width: 1100px) 1000px, 100vw" width="1280" height="720" fetchpriority="high" alt="{e(b['banner_alt'])}"></span>
     </div>
 
     <header class="wrap char-head">
       <figure class="char-portrait is-boss">
-        {sticker(b['id'], b['painted_alt'], b['render_alt'], eager=True, sizes="(max-width: 760px) 70vw, 340px")}
+        {sticker(b['id'], b['painted_alt'], b.get('render_alt', ''), eager=True, sizes="(max-width: 760px) 70vw, 340px", render=b.get('render', True))}
       </figure>
       <div class="char-words">
         <p class="eyebrow"><a href="/shatterbound/#{b['id']}">The bosses</a> <span aria-hidden="true">/</span> {e(b['place'])}</p>
@@ -761,7 +835,8 @@ def card_specs():
         cards[h["id"]] = dict(kind="character", image=f"/img/portraits/{h['id']}-16x9-1280.jpg", shift=CARD_SHIFT.get(h["id"], 0),
                               stamp=f"/img/book/role-{ROLE_STAMP[h['group']]}.webp", eyebrow=h["role"], name=h["name"], line=h["line"])
     for b in BOSSES:
-        cards[b["id"]] = dict(kind="character", image=f"/img/portraits/{b['id']}-16x9-1280.jpg", shift=CARD_SHIFT.get(b["id"], 0),
+        image = f"/img/portraits/{b['id']}-16x9-1280.jpg" if b.get("render", True) else f"/img/fights/{b['id']}-1280.jpg"
+        cards[b["id"]] = dict(kind="character", image=image, shift=CARD_SHIFT.get(b["id"], 0),
                               eyebrow=b["place"], name=b["name"])
     return cards
 
