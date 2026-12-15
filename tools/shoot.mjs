@@ -38,11 +38,14 @@ try {
   await send('Page.enable');
   await send('Page.navigate', { url });
   await sleep(3000);
-  // Scroll the whole page once so lazy pictures load, then back to the top.
-  const height = await run('document.documentElement.scrollHeight');
-  for (let y = 0; y < height; y += 600) { await run(`window.scrollTo(0, ${y})`); await sleep(150); }
-  await run('window.scrollTo(0, 0)');
+  // Scroll to the bottom so lazy pictures load, reading the height at each step: the page can grow as they arrive.
+  const pageHeight = () => run('document.documentElement.scrollHeight');
+  for (let y = 0; y < await pageHeight(); y += 600) { await run(`window.scrollTo({ top: ${y}, behavior: 'instant' })`); await sleep(150); }
+  for (let i = 0; i < 50 && !await run('[...document.images].every(i => i.complete)'); i++) await sleep(200);
+  await run("window.scrollTo({ top: 0, behavior: 'instant' })");
   await sleep(1500);
+  // Measured last, once everything has loaded, so the shot reaches the footer.
+  const height = await pageHeight();
   const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 } });
   writeFileSync(out, Buffer.from(shot.data, 'base64'));
   ws.close();
