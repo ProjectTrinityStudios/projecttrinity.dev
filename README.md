@@ -128,6 +128,9 @@ with the same words as a plain-text part for mail apps that show no HTML; one li
   its title, description, canonical, link card, alt text on an image, one `<h1>` or structured data. Run it after adding
   or changing a page.
 - `python tools/stamp-assets.py`: last, after any of the above or any CSS or JS change.
+- `node tools/shoot.mjs <url> <out.png> [width]`: a full-page screenshot through Chrome's DevTools protocol, at 390
+  (a phone, the default) or 1440 (desktop). A plain headless `--screenshot` cannot make a window narrower than about
+  500 px, so it is the way to a true phone shot. `CHROME=<path>` if Chrome is not found.
 
 ## Search and AI search (Tooling 187)
 
