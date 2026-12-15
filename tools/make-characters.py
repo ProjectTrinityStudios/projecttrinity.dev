@@ -261,9 +261,9 @@ BOSSES = [
 # not yet in the game, with no name or picture of their own yet.
 PLANNED = [
     dict(
-        id="cyberpunk-healer", name="The Cyberpunk Healer", group="healer", role="Healer", stamp="healer",
+        id="nova-meridian-healer", name="The Nova Meridian Healer", group="healer", role="Healer", stamp="healer",
         kind="A battle medic", world="Nova Meridian",
-        line="A healer from Asha's cyberpunk city: a battle medic whose fighting, or whose nanobots, keep the party standing. Pictured for now as a robot mechanic.",
+        line="A healer from Asha's world, a bright future of sleek gadgets where everyone can't wait for next year's model: a battle medic whose friendly machines mend the party mid-fight. Pictured for now as a robot mechanic.",
     ),
     dict(
         id="shield-healer", name="The Shield Healer", group="healer", role="Healer", stamp="healer",
