@@ -3,6 +3,7 @@
 //   node tools/shoot.mjs <url> <out.png> [width]
 // Width defaults to 390 (a phone, drawn as a mobile viewport); 1440 is the desktop width. A plain headless
 // --screenshot cannot make a window narrower than about 500 px, so phone shots go through here.
+// Exits 1 and names each file that did not load: a shot with a missing picture, font or script is taken again.
 // CHROME sets the browser's path; PORT the debugging port (default 9333).
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -29,13 +30,19 @@ try {
   const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
   await new Promise((ok, fail) => { ws.onopen = ok; ws.onerror = fail; });
   let next = 0; const waiting = {};
-  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && waiting[m.id]) { waiting[m.id](m.result); delete waiting[m.id]; } };
+  const asked = {}, failed = [];  // every request of the page, and the ones that did not arrive
+  ws.onmessage = e => { const m = JSON.parse(e.data);
+    if (m.method === 'Network.requestWillBeSent') asked[m.params.requestId] = m.params.request.url;
+    if (m.method === 'Network.loadingFailed' && !m.params.canceled) failed.push(`${m.params.errorText} ${asked[m.params.requestId]}`);
+    if (m.method === 'Network.responseReceived' && m.params.response.status >= 400) failed.push(`${m.params.response.status} ${m.params.response.url}`);
+    if (m.id && waiting[m.id]) { waiting[m.id](m.result); delete waiting[m.id]; } };
   const send = (method, params = {}) => new Promise(r => { const id = ++next; waiting[id] = r; ws.send(JSON.stringify({ id, method, params })); });
   const run = async expression => (await send('Runtime.evaluate', { expression, returnByValue: true })).result.value;
 
   const mobile = width <= 600;
   await send('Emulation.setDeviceMetricsOverride', { width, height: mobile ? 844 : 900, deviceScaleFactor: 1, mobile });
   await send('Page.enable');
+  await send('Network.enable');
   await send('Page.navigate', { url });
   await sleep(3000);
   // Scroll to the bottom so lazy pictures load, reading the height at each step: the page can grow as they arrive.
@@ -50,6 +57,7 @@ try {
   writeFileSync(out, Buffer.from(shot.data, 'base64'));
   ws.close();
   console.log(`${out}: ${width} x ${height}`);
+  if (failed.length) { console.error(`${failed.length} request(s) failed, so the shot is not the whole page; take it again:\n  ${failed.join('\n  ')}`); process.exitCode = 1; }
 } finally {
   browser.kill();
   await sleep(300);
