@@ -27,7 +27,7 @@ Add `?theme=dark` or `?theme=light` to force a mode. A visitor's own Day or Nigh
 | `shatterbound/` | The heroes by role (Tank, Healer, DPS), each a sticker holding down a scroll that opens on a click (key skills, clips), and the heroes in construction (the rest of the planned ten, `PLANNED`) as question-mark stickers in their role, each a scroll that opens on who they are; the bosses, each walkthrough folded behind a click. Don Fortuna has no render yet, so her pictures are the game's own (`render=False`): her Book sticker, her fight card (`img/fights/fortuna-*.jpg`, the banner and link card) and her Boss Rush still (`img/fights/fortuna-party-*.jpg`, the walkthrough). One page per character, `shatterbound/<id>/` (every skill, the clips, the job in each fight; a boss's page is its fight). All of it is written by `tools/make-characters.py`: edit the words there and rerun it, never the pages. |
 | `research/` | Three short sections: how the party plays, how the research is done, how the game is built, with the two charts. |
 | `devlog/` | The index, newest first, the email sign-up at its foot; one folder per post (`devlog/<slug>/index.html`). The five monthly recaps (July to November 2026) carry the same words as the game repository's drafts, `docs/devlog/recaps/`: a fix to one is made to both. |
-| `drafts/` | Withdrawn posts and their assets, preserving their original relative paths for reposting. Excluded from GitHub Pages and the sitemap. Move the files back to their original paths, update the post date and slug if needed, and follow the devlog publishing steps when its build is out. |
+| `drafts/` | Not there while no post is withdrawn. Withdrawn posts and their assets, preserving their original relative paths for reposting. Excluded from GitHub Pages and the sitemap. Move the files back to their original paths, update the post date and slug if needed, and follow the devlog publishing steps when its build is out. |
 | `email/` | The email list's mail (Tooling 192): Kit's HTML template in the Book look, the welcome email's words, and the sender steps (Kit's domain verification on Cloudflare DNS, DMARC, the hello@ forward). Not served (`_config.yml` excludes it); `python tools/preview-email.py` renders it for a look. |
 | `contact/` | "Tell us how it went" (Site 9): the feedback and message form (the Worker's `/contact`). It asks what kind it is (a bug, an idea, thanks, something else), then a few optional run questions (did it run, what was played, how bad) and a field for the game's report code (`report_code`: plain text, one line, at most 1,000 characters; the game's Report a problem button puts it on the clipboard, UI 136). The build key mail points testers here. |
 | `privacy/` | What the list and the forms keep, why, for how long, and how to have it removed, with Kit's, Cloudflare's, GitHub's, Resend's and YouTube's parts named. Linked from every footer. Keep it true when a form, the Worker's tables or a service changes. |
@@ -128,6 +128,10 @@ with the same words as a plain-text part for mail apps that show no HTML; one li
   its title, description, canonical, link card, alt text on an image, one `<h1>` or structured data. Run it after adding
   or changing a page.
 - `python tools/stamp-assets.py`: last, after any of the above or any CSS or JS change.
+- `node tools/shoot.mjs <url> <out.png> [width]`: a full-page screenshot through Chrome's DevTools protocol, at 390
+  (a phone, the default) or 1440 (desktop). A plain headless `--screenshot` cannot make a window narrower than about
+  500 px, so it is the way to a true phone shot. `CHROME=<path>` if Chrome is not found.
+  It exits 1 and names each file that did not load (Python's simple server can refuse a burst): take that shot again.
 
 ## Search and AI search (Tooling 187)
 
