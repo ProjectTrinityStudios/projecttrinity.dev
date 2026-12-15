@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The healer's seat: how the Oracle keeps everyone upright | Project Trinity</title>
+  <meta name="description" content="How a healer keeps a party alive in Project Trinity: Shatterbound, from the player's seat and from the AI's: the Oracle, her mana, the Giant's aftershock and a very needy lamp.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#c3b3ea">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12163a">
+  <link rel="canonical" href="https://projecttrinity.dev/devlog/healer-2026-12-23/">
+
+  <!-- The link card: what a shared link shows -->
+  <meta property="og:type" content="article">
+  <meta name="author" content="Project Trinity Studios">
+  <meta property="og:site_name" content="Project Trinity Studios">
+  <meta property="og:title" content="The healer's seat: how the Oracle keeps everyone upright">
+  <meta property="og:description" content="Who needs it most, and can she afford it? The Oracle's job from your seat, and what her AI chooses a tenth of a second at a time.">
+  <meta property="og:url" content="https://projecttrinity.dev/devlog/healer-2026-12-23/">
+  <meta property="og:image" content="https://projecttrinity.dev/img/share/devlog-healer-2026-12-23-8c1704d6dd.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Oracle, a healer in a long cream coat, seen from behind with one arm raised, as the whole stone floor turns into a bright purple grid. Ahead of her, Bastion, Reaver and Asha fight the Giant, tall and thorny and green. Taped in beside the post&#x27;s title: The healer&#x27;s seat: how the Oracle keeps everyone upright.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://projecttrinity.dev/img/share/devlog-healer-2026-12-23-8c1704d6dd.jpg">
+  <meta name="twitter:image:alt" content="The Oracle, a healer in a long cream coat, seen from behind with one arm raised, as the whole stone floor turns into a bright purple grid. Ahead of her, Bastion, Reaver and Asha fight the Giant, tall and thorny and green. Taped in beside the post&#x27;s title: The healer&#x27;s seat: how the Oracle keeps everyone upright.">
+  <meta property="article:published_time" content="2026-12-23">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The healer's seat: how the Oracle keeps everyone upright",
+  "description": "How a healer keeps a party alive in Project Trinity: Shatterbound, from the player's seat and from the AI's: the Oracle, her mana, the Giant's aftershock and a very needy lamp.",
+  "url": "https://projecttrinity.dev/devlog/healer-2026-12-23/",
+  "mainEntityOfPage": "https://projecttrinity.dev/devlog/healer-2026-12-23/",
+  "image": "https://projecttrinity.dev/img/share/devlog-healer-2026-12-23-8c1704d6dd.jpg",
+  "datePublished": "2026-12-23",
+  "author": {
+    "@type": "Organization",
+    "name": "Project Trinity Studios",
+    "url": "https://projecttrinity.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Project Trinity Studios",
+    "url": "https://projecttrinity.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://projecttrinity.dev/apple-touch-icon.png"
+    }
+  },
+  "about": {
+    "@type": "VideoGame",
+    "name": "Project Trinity: Shatterbound",
+    "url": "https://projecttrinity.dev/"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Project Trinity devlog",
+    "url": "https://projecttrinity.dev/devlog/"
+  }
+}
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/CaveatBrush-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script>/* Day or Night as this visitor last picked it (kept in this browser only); else the system's */try{var t=localStorage.getItem("pt-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/css/site.css?v=a0370d1f">
+  <script src="/js/site.js?v=c82fcfc2" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="site-header" data-header>
+    <div class="header-bar">
+      <a class="mark" href="/">
+        <span class="mark-glyph" aria-hidden="true"><img class="mark-ink" src="/img/brand/mark-ink.svg" width="32" height="32" alt=""><img class="mark-chalk" src="/img/brand/mark-chalk.svg" width="32" height="32" alt=""></span>
+        <span>Project Trinity</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+      <div class="header-menu" id="site-menu">
+        <nav aria-label="Site">
+          <ul>
+          <li><a href="/shatterbound/">Shatterbound</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a href="/devlog/" aria-current="location">Devlog</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-tools">
+          <a class="button button-gold header-cta" href="/request/">Request a build</a>
+          <a class="button header-list" href="/#join">Join the list</a>
+          <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            <span class="on-day">Day</span><span class="on-night">Night</span><span class="visually-hidden"> pages (switch to Night)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-top">
+    <div class="wrap post">
+    <article class="paper post-sheet" aria-labelledby="post-title">
+      <header class="post-head">
+        <p class="post-date"><a href="/devlog/">Devlog</a> <span aria-hidden="true">·</span> <time datetime="2026-12-23">December 23rd, 2026</time></p>
+        <h1 id="post-title">The healer's seat: how the Oracle keeps everyone upright</h1>
+      </header>
+
+      <div class="post-body">
+        <p>Project Trinity: Shatterbound is a dungeon crawler built on the MMO party: a tank, a healer and two DPS, with an AI party playing the heroes you aren't. This post is about the healer, the one person in the party who notices when you stand in things.</p>
+
+        <figure class="post-photo post-clip">
+          <span class="photo"><video data-loop muted loop playsinline preload="none"
+            poster="/img/devlog/2026-12-23-oracle-heals-giant-poster.webp" width="1280" height="720"
+            aria-label="A short silent clip from behind the Oracle, a healer in a long cream coat, in a dark stone hall. Ahead of her, Bastion, Reaver and Asha fight the Giant, a tall thorny green figure. The whole floor turns purple, Asha's and Reaver's health bars drop, and the Oracle throws bolts of light until both are full again, her blue mana bar emptying and refilling at the bottom of the screen.">
+            <source src="/video/2026-12-23-oracle-heals-giant.mp4" type="video/mp4">
+          </video></span>
+          <figcaption>The AI plays all four heroes, and the screen is the one you'd see in the Oracle's seat. Just after 3 seconds the whole floor turns purple. Keep one eye on the blue bar at the bottom: that's her mana, and it's about to be a problem.</figcaption>
+        </figure>
+
+        <h2>What a healer is for</h2>
+        <p>The tank gets hit on purpose. The DPS get hit by accident. The healer's job is to make both look like a plan. It's mostly two questions, asked over and over: who needs it most, and can I afford it?</p>
+
+        <h2>From the player's seat</h2>
+        <p>Swap into the Oracle and you have 100 mana, and it doesn't come back by itself. Mending Bolt costs 15. Pick a friend, fire, and it follows them, through walls if it has to, and heals 224. That's six good deeds, and then you're broke.</p>
+        <p>To earn it back, you hit something. Each bolt of Glimmer that lands pays 5 mana, and Purifying Lance pays 30 every five seconds. So the Oracle is a healer who funds the clinic by shooting the boss.</p>
+        <p>For bigger messes, Circle of Renewal heals everyone standing in it for six seconds, Aegis Chorus heals the whole party and toughens them up if you can stand still for two seconds of singing, and Intervention is a beam that heals every friend in its path and burns every enemy. And Flicker Step blinks her eight metres, for when the fight comes to her.</p>
+
+        <h2>From the AI's side</h2>
+        <p>When you're not in the Oracle, the AI is, and it decides what she does ten times a second. On the Dial's Balanced setting she also keeps 25 mana tucked away that she won't touch unless somebody is nearly down.</p>
+        <p>The Giant has a move made to test her: the aftershock. He slams the floor four times, once for each hero, and then the whole room goes off. Nobody can walk out of it. Here's that moment from the film, counted from when the floor turns purple:</p>
+        <ul class="shard-list">
+          <li><strong>0.1 s.</strong> Big hit coming, and she has 30 mana. A heal would dip into the savings. So she throws a Purifying Lance at the Giant instead.</li>
+          <li><strong>0.5 s.</strong> The Lance lands. Payday! A Mending Bolt goes to Asha.</li>
+          <li><strong>1.2 s.</strong> Another to Reaver. Everyone will be full when it hits.</li>
+          <li><strong>1.7 s.</strong> She rolls, right through the blast.</li>
+          <li><strong>2.0 s.</strong> It goes off. Asha loses 265 health and Reaver 240. The Oracle loses none.</li>
+          <li><strong>3.0 s.</strong> She has 40 mana, two hurt friends, and enough for exactly one. Asha has the smaller share of her health left, so Asha gets it.</li>
+          <li><strong>4.7 s.</strong> A few bolts of light at the Giant later, she can afford Reaver.</li>
+          <li><strong>6.9 s.</strong> One more Lance, one more heal each, and everyone's full. Nobody says thank you.</li>
+        </ul>
+
+        <p>The whole fight took 1 minute and 49 seconds. The Giant came after her by name five times and never landed a hit. He did 2,285 damage to the rest of the party.</p>
+        <p>The party did 6,523 to itself. The Giant lives in Nocturne, where visitors fight under a bargain: hit 25% harder, and 5% of every hit comes back to you three seconds later. Bastion and the Oracle are from there, so they're exempt. Reaver and Asha did not read the fine print. Of the 57 Mending Bolts she landed, 54 went to those two.</p>
+
+        <h2>Her most needy patient is a lamp</h2>
+        <p>On the Lightless Shoal, the great Lamp has gone dark, and the party has to bring it back. The Lamp starts at a fifth of its health, sea creatures keep biting it, and if it dies, everyone loses. So the Oracle has a fifth patient, and it's furniture.</p>
+
+        <figure class="post-photo post-clip">
+          <span class="photo"><video data-loop muted loop playsinline preload="none"
+            poster="/img/devlog/2026-12-23-oracle-heals-lamp-poster.webp" width="1280" height="720"
+            aria-label="A short silent clip from behind the Oracle on a dark, rainy shore. She throws bolts of light at a tall lamp, turns to fire at Maera, who fights Bastion in a ring of warm light with dark waves round it, then goes back to the lamp while small sea creatures crowd its base. A bar on the right, marked Heal the lamp, slowly fills.">
+            <source src="/video/2026-12-23-oracle-heals-lamp.mp4" type="video/mp4">
+          </video></span>
+          <figcaption>The bar on the right is the Lamp's health. When the Lamp calls for healing, it goes to the front of the queue.</figcaption>
+        </figure>
+
+        <p>Her AI opens with five Mending Bolts in three seconds, all for the Lamp, and spends everything but the savings. Then it's back to shooting for pocket money. Over the whole fight, 4 minutes and 7 seconds, she gave the Lamp 9,984 health, nearly twice what she gave all four heroes put together, herself included.</p>
+
+        <h2>What she still gets wrong</h2>
+        <p>She fusses. A Mending Bolt heals 224, and she'll happily spend one on a paper cut: against the Giant, one fixed 15 points of damage. Across that fight, 40% of her Mending Bolt healing landed on health that was already full. In the Lamp's fight she once healed somebody for zero. It was a lovely gesture.</p>
+
+        <h2>What comes next</h2>
+        <p>Next up, the DPS: Reaver and Asha get to tell their side of it. Played a build? <a href="/contact/">Tell us how it went</a>: which role did you play?</p>
+        <p><a class="more" href="/shatterbound/oracle/">Meet the Oracle</a></p>
+        <p><a href="/request/">Request a build</a>, or <a href="/#join">join the email list</a> for a note when the next one is out.</p>
+      </div>
+
+      <p class="post-nav"><a class="more" href="/devlog/">All devlog posts</a></p>
+    </article>
+    </div>
+
+    <section class="wrap list-foot" aria-labelledby="list-title">
+      <div class="book book-single">
+        <div class="page">
+          <h2 id="list-title">Join the email list</h2>
+          <p class="page-lede">A note when there's a new devlog or a new build. Not often, and you can leave any time.</p>
+          <form class="ledger-form" aria-labelledby="list-title" data-endpoint="/subscribe" data-thanks="Thanks! You're on the list." method="post" novalidate>
+            <div class="field">
+              <label for="list-email">Email</label>
+              <input id="list-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="ticks">
+              <label class="tick"><input type="checkbox" name="age" required> <span>I'm 13 or older</span></label>
+            </div>
+            <div class="turnstile" data-turnstile></div>
+            <button class="seal" type="submit" disabled>Sign up</button>
+            <p class="form-note" role="status" aria-live="polite" data-form-note></p>
+            <noscript><p class="form-note is-error">This form needs JavaScript. Write to <!--email_off--><a href="mailto:hello@projecttrinity.dev">hello@projecttrinity.dev</a><!--/email_off--> instead.</p></noscript>
+          </form>
+          <p class="page-foot">Your email stays with the project. It's never sold or shared.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon-grid">
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/shatterbound/">Shatterbound</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a href="/devlog/">Devlog</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/request/">Request a build</a></li>
+          <li><a href="/#join">Join the email list</a></li>
+          <li><a href="/press/">Press kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="/contact/">Send a message</a></li>
+          <li><!--email_off--><a href="mailto:hello@projecttrinity.dev">hello@projecttrinity.dev</a><!--/email_off--></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Video</h2>
+        <p><a href="https://www.youtube.com/@ProjectTrinityStudios">YouTube: @ProjectTrinityStudios</a></p>
+      </div>
+      <div class="privacy">
+        <h2>Privacy</h2>
+        <p>This site sets no cookies and runs no trackers or ads. The gameplay video plays from YouTube's privacy-enhanced player, and only once you press play; from then, YouTube's own privacy terms apply to it. If you request a build or send a message, it goes to the project mailbox; your email joins the list only if you ask. All of it is for people 13 or older.</p>
+        <p><a href="/privacy/">What the forms keep, and how to have it removed</a></p>
+      </div>
+    </div>
+    <p class="colophon-foot">Disclosure: AI tools and AI-generated assets were used in making this game.</p>
+    <p class="colophon-foot">© 2026 Project Trinity Studios. Project Trinity: Shatterbound is in alpha.</p>
+  </footer>
+
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-tank" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></symbol>
+    <symbol id="i-healer" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+    <symbol id="i-dps" viewBox="0 0 24 24"><path d="M21 3v4L10 18l-4-4L17 3Z"/><path d="M4 13l7 7-1.4 1.4-7-7Z"/><path d="M6.5 18.9 3.9 21.5 2.5 20.1 5.1 17.5Z"/></symbol>
+  </svg>
+</body>
+</html>
