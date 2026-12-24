@@ -31,6 +31,7 @@
     color: #2b2452; text-shadow: none; transform: rotate(-2deg); white-space: nowrap; }
   .t-game::before { content: ""; position: absolute; inset: 0; z-index: -1;
     background: url("/img/book/slip-mid.webp") center / 100% 100% no-repeat; filter: drop-shadow(1px 3px 3px rgba(0, 0, 0, 0.35)); }
+  .title-drawn { width: 960px; height: auto; margin: 6px 0 0 -14px; }
   .where { position: absolute; right: 30px; bottom: 82px; font-family: var(--font-hand); font-size: 46px; line-height: 1; color: var(--focus); }
   /* the four heroes on a taped strip, as on the front page */
   .strip { position: relative; flex: none; display: grid; grid-template-columns: repeat(2, auto); gap: 20px 24px; padding: 24px 28px 28px; margin-right: 24px;
@@ -51,7 +52,7 @@
     <img class="mark" src="/img/brand/mark-chalk.svg" alt="">
     <div class="words">
       <div class="studio">Project Trinity Studios</div>
-      <h1 class="title"><span class="title-mark title-star">Project Trinity</span><span class="t-game">Shatterbound</span></h1>
+      <img class="title-drawn" id="mark" alt=""><h1 class="title" id="type"><span class="title-mark title-star">Project Trinity</span><span class="t-game" id="game"></span></h1>
       <div class="where">projecttrinity.dev</div>
     </div>
     <div class="strip">
@@ -65,6 +66,9 @@
 <script>
   // ?c={"safe": true} draws the safe area's outline, for checking only
   var c = JSON.parse(new URLSearchParams(location.search).get("c") || "{}");
+  // the game's title: its drawn mark while there is one for this name, type otherwise
+  if (c.mark) { document.getElementById("mark").src = c.mark; document.getElementById("type").remove(); }
+  else { document.getElementById("game").textContent = c.game; document.getElementById("mark").remove(); }
   if (c.safe) document.getElementById("safe").classList.add("show");
 </script>
 </body>

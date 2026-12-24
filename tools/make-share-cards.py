@@ -3,7 +3,7 @@
 Request a build pages share, and one card per devlog post, its lead picture taped in beside its title.
 
 Draws each card through tools/sharecard.py (only what changed) and writes every page's og:image and twitter:image tags,
-with the card's size and alt text, and the structured data's image. The character pages' and /shatterbound/'s cards are
+with the card's size and alt text, and the structured data's image. The character pages' and /game/'s cards are
 tools/make-characters.py's.
 
 Usage: python tools/make-share-cards.py   (then python tools/stamp-assets.py)
@@ -13,13 +13,16 @@ from html import unescape
 from pathlib import Path
 
 import sharecard
+from game_name import FULL, GAME, TITLE_MARK
 
 ROOT = sharecard.ROOT
 
 SITE_CARD = dict(
     kind="site", image="/img/old-hunger-1920.jpg", faces=["bastion", "jester", "oracle", "reaver", "asha"],
     heading="Swap heroes mid-fight", line="A dungeon crawler built like an MMO raid.")
-SITE_ALT = ("The title Project Trinity, with Shatterbound on a name slip beneath it, over Old Hunger, a huge armoured grub "
+TITLE_ALT = (f"The title {FULL} in cream and gold lettering, its first letters drifting apart," if TITLE_MARK else
+             f"The title Project Trinity, with {GAME} on a name slip beneath it,")
+SITE_ALT = (f"{TITLE_ALT} over Old Hunger, a huge armoured grub "
             "on a dark dungeon floor. A paper strip below shows the five heroes' stickers and reads Swap heroes mid-fight: "
             "a dungeon crawler built like an MMO raid.")
 SITE_PAGES = ["index.html", "research/index.html", "devlog/index.html", "contact/index.html", "request/index.html",

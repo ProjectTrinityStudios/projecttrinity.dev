@@ -1,6 +1,6 @@
-# Project Trinity: Shatterbound
+# Project Trinity: Scatterheart
 
-> Project Trinity: Shatterbound is a dungeon crawler built around the Holy Trinity of MMO raiding: a tank, a healer and DPS. The player swaps into any hero of a four-hero party mid-fight, and the AI plays the rest, playing to win like a raid team chasing day-one clears. It is made by Project Trinity Studios and is in alpha, with builds for Windows, Mac and Linux.
+> Project Trinity: Scatterheart is a dungeon crawler built around the Holy Trinity of MMO raiding: a tank, a healer and DPS. The player swaps into any hero of a four-hero party mid-fight, and the AI plays the rest, playing to win like a raid team chasing day-one clears. It is made by Project Trinity Studios and is in alpha, with builds for Windows, Mac and Linux.
 
 - Genre: a hub-based dungeon crawler with MMO-style boss fights.
 - Play: alone, with a friend on one split screen, or with up to four players over a home network. Online co-op is a goal, not yet in the game.
@@ -12,18 +12,18 @@
 
 ## The game
 
-- [Project Trinity: Shatterbound](https://projecttrinity.dev/): the front page, the game in three lines, the party, the bosses and the newest post
-- [The heroes and the bosses](https://projecttrinity.dev/shatterbound/): the heroes by role with their key skills, the heroes planned and in construction, and how each boss fight works
-- [Bastion, the Tank](https://projecttrinity.dev/shatterbound/bastion/)
-- [Jester, the Tank](https://projecttrinity.dev/shatterbound/jester/)
-- [Oracle, the Healer](https://projecttrinity.dev/shatterbound/oracle/)
-- [Reaver, the Melee DPS](https://projecttrinity.dev/shatterbound/reaver/)
-- [Asha, the Ranged DPS](https://projecttrinity.dev/shatterbound/asha/)
-- [Patchwork](https://projecttrinity.dev/shatterbound/patchwork/)
-- [The Giant](https://projecttrinity.dev/shatterbound/giant/)
-- [Old Hunger](https://projecttrinity.dev/shatterbound/old-hunger/)
-- [Maera](https://projecttrinity.dev/shatterbound/maera/)
-- [Don Fortuna](https://projecttrinity.dev/shatterbound/fortuna/)
+- [Project Trinity: Scatterheart](https://projecttrinity.dev/): the front page, the game in three lines, the party, the bosses and the newest post
+- [The heroes and the bosses](https://projecttrinity.dev/game/): the heroes by role with their key skills, the heroes planned and in construction, and how each boss fight works
+- [Bastion, the Tank](https://projecttrinity.dev/game/bastion/)
+- [Jester, the Tank](https://projecttrinity.dev/game/jester/)
+- [Oracle, the Healer](https://projecttrinity.dev/game/oracle/)
+- [Reaver, the Melee DPS](https://projecttrinity.dev/game/reaver/)
+- [Asha, the Ranged DPS](https://projecttrinity.dev/game/asha/)
+- [Patchwork](https://projecttrinity.dev/game/patchwork/)
+- [The Giant](https://projecttrinity.dev/game/giant/)
+- [Old Hunger](https://projecttrinity.dev/game/old-hunger/)
+- [Maera](https://projecttrinity.dev/game/maera/)
+- [Don Fortuna](https://projecttrinity.dev/game/fortuna/)
 
 ## The research
 
