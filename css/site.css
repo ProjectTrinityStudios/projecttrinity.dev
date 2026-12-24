@@ -1441,7 +1441,7 @@ p { margin: 0; }
 }
 
 /* the header folds into a menu, wide enough that the bar's links, the two buttons and Day/Night never crowd */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .menu-button { display: none; }
   .js .menu-button { display: inline-flex; }
   /* the first row keeps the closed header's height, so opening the menu moves nothing (Tooling 186) */
