@@ -190,6 +190,9 @@ def check():
             bad.append(f"{path}: an old name in the file's own name")
         if path in KEEPS:
             continue
+        if f"/{path}" == MARK_FILE and not TITLE_MARK:
+            bad.append(f"{path}: lettered for {CONFIG['title_mark']['name']}; put the new title mark here and its name in tools/game.json, or delete it")
+            continue
         if full.suffix in TEXT:
             text = full.read_text(encoding="utf-8")
             spans = [m.span() for m in [BODY.search(text)] if m] if is_post(path) else []
