@@ -2075,3 +2075,11 @@ p { margin: 0; }
   .char-others .sticker { width: min(34vw, 140px); }
 }
 .role .role-glyph { width: 15px; height: 15px; }
+
+/* ---- FAQ: each question on the sheet, a dashed rule between ---- */
+.faq { scroll-margin-top: 90px; }
+.faq + .faq { margin-top: 1.6rem; padding-top: 1.5rem; border-top: 1.5px dashed var(--rule); }
+.faq h3 { margin-bottom: 0.6rem; }
+.faq p { font-size: 1.15rem; }
+.faq p + p { margin-top: 0.8rem; }
+.faq .post-photo { margin: 2rem 0 1.4rem; }

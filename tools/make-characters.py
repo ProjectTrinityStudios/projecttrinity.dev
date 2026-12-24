@@ -336,6 +336,7 @@ HEAD = """<!doctype html>
           <li><a href="/shatterbound/"{current}>Shatterbound</a></li>
           <li><a href="/research/">Research</a></li>
           <li><a href="/devlog/">Devlog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
           <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
@@ -361,6 +362,7 @@ FOOT = """
           <li><a href="/shatterbound/">Shatterbound</a></li>
           <li><a href="/research/">Research</a></li>
           <li><a href="/devlog/">Devlog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/request/">Request a build</a></li>
           <li><a href="/#join">Join the email list</a></li>
