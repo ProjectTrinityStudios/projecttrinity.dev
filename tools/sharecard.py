@@ -76,13 +76,17 @@ def _hash(spec):
 class _Server:
     def __enter__(self):
         handler = functools.partial(_Quiet, directory=str(ROOT))
-        self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        self.httpd = _Many(("127.0.0.1", 0), handler)
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         return self
 
     def __exit__(self, *a):
         self.httpd.shutdown()
+
+
+class _Many(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # several browsers ask at once; the default of 5 turns some away, and a picture goes missing
 
 
 class _Quiet(http.server.SimpleHTTPRequestHandler):
@@ -96,7 +100,15 @@ NAMED = {"game": GAME, "full": FULL, "mark": TITLE_MARK}
 
 
 def _shoot(browser, url, png, w=W, h=H):
-    with tempfile.TemporaryDirectory() as profile:
+    for _ in range(3):  # a busy machine can make Chrome leave without a picture and without an error
+        _shoot_once(browser, url, png, w, h)
+        if Path(png).exists():
+            return
+    raise SystemExit(f"{browser} drew nothing, three times over: {url[:120]}")
+
+
+def _shoot_once(browser, url, png, w, h):
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                         f"--user-data-dir={profile}", f"--window-size={w},{h}", "--virtual-time-budget=10000",
                         f"--screenshot={png}", url], check=True, capture_output=True, timeout=120)

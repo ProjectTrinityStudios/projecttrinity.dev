@@ -4,7 +4,8 @@
 // Width defaults to 390 (a phone, drawn as a mobile viewport); 1440 is the desktop width. A plain headless
 // --screenshot cannot make a window narrower than about 500 px, so phone shots go through here.
 // Exits 1 and names each file that did not load: a shot with a missing picture, font or script is taken again.
-// CHROME sets the browser's path; PORT the debugging port (default 9333).
+// CHROME sets the browser's path; PORT the debugging port (by default one of its own, so
+// several shots can be taken at once without photographing each other's pages).
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,7 +14,7 @@ import { join } from 'node:path';
 const [url, out, widthArg = '390'] = process.argv.slice(2);
 if (!url || !out) { console.error('usage: node tools/shoot.mjs <url> <out.png> [width]'); process.exit(2); }
 const width = Number(widthArg);
-const port = Number(process.env.PORT || 9333);
+const port = Number(process.env.PORT || 20000 + process.pid % 20000);
 const chrome = process.env.CHROME || (process.platform === 'win32'
   ? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
   : process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome');
