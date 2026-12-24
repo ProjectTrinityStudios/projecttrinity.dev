@@ -19,6 +19,7 @@ import subprocess
 import sys
 from html import escape, unescape
 from pathlib import Path
+from urllib.parse import urljoin
 
 from PIL import Image
 
@@ -26,14 +27,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://projecttrinity.dev"
 CONFIG = json.loads((ROOT / "tools" / "game.json").read_text(encoding="utf-8"))
 NAMES = CONFIG["names"]
-GAME, FORMER = NAMES[0], NAMES[1:]
+GAME = NAMES[0]
+FORMER = [n for n in dict.fromkeys(NAMES) if n != GAME]  # going back to an earlier name is a change like any other
 FULL = f"Project Trinity: {GAME}"
 MOVED = CONFIG["moved"]
 KEEPS = CONFIG["keeps_an_old_name"]
 MARK_FILE = CONFIG["title_mark"]["file"]
 TITLE_MARK = MARK_FILE if CONFIG["title_mark"]["name"] == GAME else None
 
-TEXT = {".html", ".css", ".js", ".mjs", ".json", ".py", ".md", ".txt", ".xml", ".svg", ".toml", ".sql", ".yml"}
 NOT_SERVED = ("worker/", "tools/", "email/", "drafts/")
 BODY = re.compile(r'<div class="post-body">.*?</article>', re.S)
 NOTE = re.compile(r' <span class="name-now">[^<]*</span>')
@@ -41,11 +42,29 @@ HERO = re.compile(r"(<!--game-title-->).*?(<!--/game-title-->)", re.S)
 
 
 def loose(name):
-    """The name however it is written: any case, its words apart, joined, hyphened or underscored."""
-    return r"[\s_-]*".join(re.escape(w) for w in name.split())
+    """The name however it is written: any case, and split, hyphened or underscored anywhere."""
+    return r"[\s_-]*".join(re.escape(c) for c in name if not c.isspace())
 
 
-OLD = re.compile("|".join(loose(n) for n in sorted(FORMER, key=len, reverse=True)) or r"(?!)", re.I)
+# Every name, longest first, so that a name inside another one (today's inside an old one, or the other way) is read whole.
+ANY = re.compile("|".join(f"({loose(n)})" for n in sorted([GAME, *FORMER], key=len, reverse=True)), re.I)
+IS_OLD = [n != GAME for n in sorted([GAME, *FORMER], key=len, reverse=True)]
+PLAIN = re.compile("|".join(re.escape(n) for n in sorted([GAME, *FORMER], key=len, reverse=True)))
+SHOUTED = re.compile("|".join(re.escape(n.upper()) for n in sorted([GAME, *FORMER], key=len, reverse=True)))
+
+
+def old_names(text):
+    """Every old name in a text, as matches."""
+    return [m for m in ANY.finditer(text) if IS_OLD[m.lastindex - 1]]
+
+
+def text_of(path):
+    """A file's text, or None for a picture, film or font."""
+    try:
+        text = (ROOT / path).read_bytes().decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    return None if "\0" in text else text
 
 
 def files():
@@ -68,9 +87,7 @@ def old_file(address):
 def rename(text):
     for old in sorted(MOVED, key=len, reverse=True):
         text = text.replace(old, MOVED[old])
-    for name in FORMER:
-        text = text.replace(name, GAME).replace(name.upper(), GAME.upper())
-    return text
+    return SHOUTED.sub(GAME.upper(), PLAIN.sub(GAME, text))
 
 
 def past(body):
@@ -79,9 +96,9 @@ def past(body):
         body = body.replace(f'"{old}', f'"{MOVED[old]}')
     body = NOTE.sub("", body)
     for part in re.finditer(r"(?<=>)[^<>]+(?=<)", body):
-        found = OLD.search(part.group(0))
+        found = old_names(part.group(0))
         if found:
-            at = part.start() + found.end()
+            at = part.start() + found[0].end()
             return body[:at] + f' <span class="name-now">(the game is now called {escape(GAME)})</span>' + body[at:]
     return body
 
@@ -151,11 +168,13 @@ def old_addresses():
 
 def write():
     for path in files():
-        if Path(path).suffix not in TEXT or path in KEEPS or f"/{path}" == MARK_FILE:
+        if path in KEEPS or f"/{path}" == MARK_FILE:
             continue
         if path in {old_file(o) for o in MOVED}:
             continue
-        raw = (ROOT / path).read_bytes().decode("utf-8")
+        raw = text_of(path)
+        if raw is None:
+            continue
         new = written(path, raw)
         if path == "index.html":
             new = hero(new)
@@ -186,17 +205,17 @@ def check():
     old_files = {old_file(o): o for o in MOVED}
     for path in listed:
         full = ROOT / path
-        if OLD.search(path) and path not in old_files:
+        if old_names(path) and path not in old_files:
             bad.append(f"{path}: an old name in the file's own name")
         if path in KEEPS:
             continue
         if f"/{path}" == MARK_FILE and not TITLE_MARK:
             bad.append(f"{path}: lettered for {CONFIG['title_mark']['name']}; put the new title mark here and its name in tools/game.json, or delete it")
             continue
-        if full.suffix in TEXT:
-            text = full.read_text(encoding="utf-8")
+        text = text_of(path)
+        if text is not None:
             spans = [m.span() for m in [BODY.search(text)] if m] if is_post(path) else []
-            for m in OLD.finditer(text):
+            for m in old_names(text):
                 if not any(a <= m.start() < b for a, b in spans):
                     bad.append(f"{path}:{line_of(text, m.start())}: {m.group(0)}")
             for a, b in spans:
@@ -231,19 +250,25 @@ def drawn_name(path):
 def dead_links(listed):
     """Links and pictures on the site's own pages that lead nowhere, a missing #part included."""
     have, bad, parts = set(listed), [], {}
+    folders = {"/".join(p.split("/")[:n]) for p in listed for n in range(1, p.count("/") + 1)}
+    for path in listed:  # an address of the site written in full, wherever it is: pages, mails, scripts, llms.txt
+        for ref in re.findall(re.escape(SITE) + r"(/[^\s\"'`<>()\[\]{}\\,|*]*)", text_of(path) or ""):
+            where = unescape(ref).partition("#")[0].partition("?")[0].rstrip(".;:")
+            if old_file(where) not in have and where.strip("/") not in folders:
+                bad.append(f"{path}: {SITE}{where} is not there")
     for path in listed:
         if not path.endswith(".html") or path.startswith(NOT_SERVED):
             continue
         text = (ROOT / path).read_text(encoding="utf-8")
         refs = re.findall(r'\b(?:href|src|poster)="([^"]+)"', text)
-        refs += re.findall(r'\bcontent="(%s/[^"]*)"' % re.escape(SITE), text)
-        refs += re.findall(r'"(?:url|image|item)": "(%s/[^"]*)"' % re.escape(SITE), "".join(re.findall(r'ld\+json">(.*?)</script>', text, re.S)))
         for group in re.findall(r'\bsrcset="([^"]+)"', text):
             refs += [c.split()[0] for c in group.split(",")]
         for ref in map(unescape, refs):
             ref = ref.removeprefix(SITE) if ref.startswith(SITE + "/") else ref
-            if not ref.startswith(("/", "#")) or ref.startswith("//"):
+            if re.match(r"[a-z][a-z0-9+.-]*:|//", ref, re.I):
                 continue
+            if not ref.startswith(("/", "#")):
+                ref = urljoin("/" + path, ref)
             where, _, part = ref.partition("#")
             where = where.partition("?")[0]
             target = old_file(where) if where else path

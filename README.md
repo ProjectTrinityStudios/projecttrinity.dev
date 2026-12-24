@@ -66,8 +66,8 @@ it before every pull request.
   `tools/game.json`. With any other name the front page, its link card and the banner set the title in type until a new
   mark is put in its place, and the check fails while the old mark's file is still there.
 - **Addresses carry no name**: the game's pages are `/game/...`, so a change of name moves nothing. Every address that did
-  carry one still answers (`moved` in `tools/game.json`): a page sends the reader on, with the part of the page they asked
-  for and the new page's link preview; a picture is a copy of the new one. Never delete one.
+  carry one still answers (`moved` in `tools/game.json`): a page sends the reader on and shows the new page's link
+  preview (a `#hero` or `?ref=` in the address is kept by its script, so not for a reader with JavaScript off); a picture is a copy of the new one. Never delete one.
 - A picture with the name painted into it by hand is the one thing the check cannot read. There is none today: keep it so
   (the Research charts say "the game").
 
