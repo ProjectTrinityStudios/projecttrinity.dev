@@ -33,6 +33,7 @@
     background: url("/img/book/slip-mid.webp") center / 100% 100% no-repeat; filter: drop-shadow(1px 3px 3px rgba(0, 0, 0, 0.35)); }
   .title-drawn { width: 960px; height: auto; margin: 6px 0 0 -14px; }
   .where { position: absolute; right: 30px; bottom: 82px; font-family: var(--font-hand); font-size: 46px; line-height: 1; color: var(--focus); }
+  .words:has(.title-drawn) .where { bottom: 14px; }  /* clear of the drawn title, which is taller than the type */
   /* the four heroes on a taped strip, as on the front page */
   .strip { position: relative; flex: none; display: grid; grid-template-columns: repeat(2, auto); gap: 20px 24px; padding: 24px 28px 28px; margin-right: 24px;
     background: #f7ecd6 url("/img/book/paper-day.webp") 0 0 / 1024px 1024px; border-radius: 6px;
