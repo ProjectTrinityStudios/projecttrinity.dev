@@ -1,0 +1,46 @@
+{
+  "about": "The game's name, in one place. To change it: put the new name first in names, run python tools/game_name.py, and read what it prints. The README's 'The game's name' says the rest.",
+  "names": ["Scatterheart", "Shatterbound"],
+  "title_mark": {
+    "about": "The game's own title lettering. It is used only while its name is the first one above; with any other name the pages set the title in type.",
+    "name": "Scatterheart",
+    "file": "/img/brand/game/title.svg"
+  },
+  "keeps_an_old_name": {
+    "tools/game.json": "this list",
+    "email/build-2026-11-28.md": "the words of a mail already sent"
+  },
+  "outside_this_repository": [
+    "The Worker: the build key mails (worker/src/keys.js) say the new name only once it is deployed.",
+    "Kit: the Welcome sequence and the email template are pasted in by hand (email/words.md, email/kit-template.html).",
+    "YouTube: the channel banner (img/brand/youtube-banner.png), the channel's words and the gameplay video's title.",
+    "itch.io: the game's page and the build's name."
+  ],
+  "moved": {
+    "/shatterbound/": "/game/",
+    "/shatterbound/bastion/": "/game/bastion/",
+    "/shatterbound/jester/": "/game/jester/",
+    "/shatterbound/oracle/": "/game/oracle/",
+    "/shatterbound/reaver/": "/game/reaver/",
+    "/shatterbound/asha/": "/game/asha/",
+    "/shatterbound/patchwork/": "/game/patchwork/",
+    "/shatterbound/giant/": "/game/giant/",
+    "/shatterbound/old-hunger/": "/game/old-hunger/",
+    "/shatterbound/maera/": "/game/maera/",
+    "/shatterbound/fortuna/": "/game/fortuna/",
+    "/img/brand/shatterbound/apple-touch-icon.png": "/img/brand/game/apple-touch-icon.png",
+    "/img/brand/shatterbound/favicon.ico": "/img/brand/game/favicon.ico",
+    "/img/brand/shatterbound/favicon.svg": "/img/brand/game/favicon.svg",
+    "/img/brand/shatterbound/icon-512.png": "/img/brand/game/icon-512.png",
+    "/img/brand/shatterbound/mark-chalk.svg": "/img/brand/game/mark-chalk.svg",
+    "/img/brand/shatterbound/mark-ink.svg": "/img/brand/game/mark-ink.svg",
+    "/img/press/shatterbound-mark-book.svg": "/img/press/game-mark-book.svg",
+    "/img/press/shatterbound-mark-book-1024.png": "/img/press/game-mark-book-1024.png",
+    "/img/press/shatterbound-mark-chalk.svg": "/img/press/game-mark-chalk.svg",
+    "/img/press/shatterbound-mark-chalk-1024.png": "/img/press/game-mark-chalk-1024.png",
+    "/img/press/shatterbound-mark-ink.svg": "/img/press/game-mark-ink.svg",
+    "/img/press/shatterbound-mark-ink-1024.png": "/img/press/game-mark-ink-1024.png",
+    "/img/press/shatterbound-mark-sticker.svg": "/img/press/game-mark-sticker.svg",
+    "/img/press/shatterbound-mark-sticker-1024.png": "/img/press/game-mark-sticker-1024.png"
+  }
+}

@@ -6,7 +6,7 @@ local server in headless Chrome or Edge and saved as a JPEG under img/share/. Th
 (`<slug>-<hash>.jpg`): change a card's words or picture and it gets a new name, so chat apps and social sites, which
 keep a preview by its image's address, fetch the new one. A card whose inputs have not changed is not redrawn.
 
-Used by tools/make-characters.py (the character pages and /shatterbound/) and tools/make-share-cards.py (the front
+Used by tools/make-characters.py (the character pages and /game/) and tools/make-share-cards.py (the front
 page, the other pages and every devlog post). Set CHROME to the browser's path if it is not found.
 """
 import functools
@@ -21,10 +21,14 @@ import subprocess
 import tempfile
 import threading
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from pathlib import Path
 
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
+
+from game_name import FULL, GAME, TITLE_MARK
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://projecttrinity.dev"
@@ -72,7 +76,7 @@ def _hash(spec):
 class _Server:
     def __enter__(self):
         handler = functools.partial(_Quiet, directory=str(ROOT))
-        self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        self.httpd = _Many(("127.0.0.1", 0), handler)
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         return self
@@ -81,13 +85,30 @@ class _Server:
         self.httpd.shutdown()
 
 
+class _Many(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # several browsers ask at once; the default of 5 turns some away, and a picture goes missing
+
+
 class _Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
 
+# What every drawing says of the game: its name, and its title mark while that is drawn for this name. Each picture also
+# keeps the name inside its file (a JPEG or PNG comment), which is how game_name.py --check knows what it says.
+NAMED = {"game": GAME, "full": FULL, "mark": TITLE_MARK}
+
+
 def _shoot(browser, url, png, w=W, h=H):
-    with tempfile.TemporaryDirectory() as profile:
+    for _ in range(3):  # a busy machine can make Chrome leave without a picture and without an error
+        _shoot_once(browser, url, png, w, h)
+        if Path(png).exists():
+            return
+    raise SystemExit(f"{browser} drew nothing, three times over: {url[:120]}")
+
+
+def _shoot_once(browser, url, png, w, h):
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                         f"--user-data-dir={profile}", f"--window-size={w},{h}", "--virtual-time-budget=10000",
                         f"--screenshot={png}", url], check=True, capture_output=True, timeout=120)
@@ -97,20 +118,23 @@ def draw(template, spec, dest, w, h):
     """Draws one page of tools/share-card/ (template, a file name there) at w x h into dest (PNG or JPEG by suffix)."""
     with _Server() as srv, tempfile.TemporaryDirectory() as tmp:
         png = Path(tmp) / "shot.png"
-        q = urllib.parse.quote(json.dumps(spec))
+        q = urllib.parse.quote(json.dumps({**NAMED, **spec}))
         _shoot(_browser(), f"{srv.base}/tools/share-card/{template}?c={q}", png, w, h)
         img = Image.open(png).convert("RGB").crop((0, 0, w, h))
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.suffix == ".png":
-            img.save(dest, "PNG", optimize=True)
+            said = PngInfo()
+            said.add_text("comment", GAME)
+            img.save(dest, "PNG", optimize=True, pnginfo=said)
         else:
-            img.save(dest, "JPEG", quality=90, optimize=True, progressive=True)
+            img.save(dest, "JPEG", quality=90, optimize=True, progressive=True, comment=GAME)
     print("drew", dest.as_posix())
 
 
 def render(cards):
     """cards: {slug: spec}. Draws each card that is new or changed; returns {slug: absolute image URL}."""
     OUT.mkdir(parents=True, exist_ok=True)
+    cards = {slug: {**NAMED, **spec} for slug, spec in cards.items()}
     urls, todo = {}, []
     for slug, spec in cards.items():
         name = f"{slug}-{_hash(spec)}.jpg"
@@ -123,7 +147,8 @@ def render(cards):
     if todo:
         browser = _browser()
         with _Server() as srv, tempfile.TemporaryDirectory() as tmp:
-            for slug, spec, dest in todo:
+            def one(item):
+                slug, spec, dest = item
                 png = Path(tmp) / f"{slug}.png"
                 q = urllib.parse.quote(json.dumps(spec))
                 _shoot(browser, f"{srv.base}/tools/share-card/card.html?c={q}", png)
@@ -131,9 +156,12 @@ def render(cards):
                 if img.size != (W, H):
                     img = img.crop((0, 0, W, H))
                 buf = io.BytesIO()
-                img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
+                img.save(buf, "JPEG", quality=86, optimize=True, progressive=True, comment=GAME)
                 dest.write_bytes(buf.getvalue())
                 print("drew", dest.as_posix())
+
+            with ThreadPoolExecutor(4) as four:  # four browsers at once: a change of name redraws every card
+                list(four.map(one, todo))
     return urls
 
 

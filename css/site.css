@@ -1070,7 +1070,7 @@ p { margin: 0; }
 .form-note { font-size: 0.98rem; color: var(--ink); min-height: 1.5em; }
 .form-note.is-error { color: var(--stamp); font-weight: 600; }
 
-/* ---- Shatterbound: the heroes ------------------------------------------- */
+/* ---- The game: the heroes ------------------------------------------- */
 .heroes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1154,7 +1154,7 @@ p { margin: 0; }
 }
 .skills span { display: block; color: var(--ink-soft); }
 
-/* ---- Shatterbound: the bosses -------------------------------------------- */
+/* ---- The game: the bosses -------------------------------------------- */
 .bosses { display: grid; gap: clamp(20px, 3vw, 30px); }
 .boss-card {
   --hero: var(--cold);
@@ -1302,7 +1302,8 @@ p { margin: 0; }
 .post-photo { margin: 0.8rem 0; }
 .post-photo.post-figure { margin: clamp(26px, 4vw, 40px) 0 0; }
 .post-photo .photo { width: fit-content; max-width: 100%; margin-inline: auto; }
-.post-photo .photo > img {
+.post-photo .photo > img,
+.post-photo .photo > picture > img {
   display: block;
   width: auto; height: auto;
   max-width: 100%; max-height: 540px;
@@ -1441,7 +1442,7 @@ p { margin: 0; }
 }
 
 /* the header folds into a menu, wide enough that the bar's links, the two buttons and Day/Night never crowd */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .menu-button { display: none; }
   .js .menu-button { display: inline-flex; }
   /* the first row keeps the closed header's height, so opening the menu moves nothing (Tooling 186) */
@@ -1651,7 +1652,7 @@ p { margin: 0; }
 /* ---- The mark (Tooling 180) -----------------------------------------------------------------------------------------
    D, the formation (the boss with the Tank, Healer and two DPS where the AI stands them): the ink cut on the paper header,
    the chalk cut by Night and over the film. The tab carries A (favicon.ico and favicon.svg at the root; the game's pages
-   carry the Shatterbound cut, with the crack through the boss, from img/brand/shatterbound/). */
+   carry the game's cut, with the crack through the boss, from img/brand/game/). */
 .mark-glyph { display: inline-flex; align-items: center; flex: none; }
 .mark-glyph img { width: 32px; height: 32px; }
 .mark-chalk { display: none; }
@@ -1664,7 +1665,10 @@ p { margin: 0; }
 .site-header.is-clear:not(.is-solid):not(.is-open) .mark-glyph .mark-ink { display: none; }
 .site-header.is-clear:not(.is-solid):not(.is-open) .mark-glyph .mark-chalk { display: block; }
 
-/* ---- The title (front page; his pick A): Project Trinity, with Shatterbound on a name slip beneath ------------------- */
+/* ---- The title (front page): the game's title mark, img/brand/game/title.svg (tools/game_name.py sets it); in type,
+   Project Trinity with the game's name on a name slip beneath, while no mark is drawn for the name ---------------------- */
+.cine h1.game-title-mark { display: block; width: min(100%, 50rem); }
+.game-title-mark a, .game-title-mark img { display: block; width: 100%; height: auto; }
 .cine h1.game-title {
   display: flex;
   flex-direction: column;
@@ -1747,7 +1751,7 @@ p { margin: 0; }
 .cine-actions > .button-slip { margin-top: calc(1.6rem * 1.15 + 0.5rem); }
 @media (forced-colors: active) { .join-row input { border: 2px solid CanvasText; } }
 
-/* ---- Swap heroes mid-fight: under the Shatterbound slip, on the picture with no backing, like the words below it
+/* ---- Swap heroes mid-fight: under the title, on the picture with no backing, like the words below it
    (his word, Tooling 202) ----------------------------------------------------------------------------------------------- */
 .swap-note { grid-column: 2; grid-row: 1 / span 4; align-self: end; }
 .swap-note {
@@ -1801,7 +1805,7 @@ p { margin: 0; }
   .join-row .button { flex: 1 1 100%; }
 }
 
-/* ---- Shatterbound: the heroes by role, each a sticker holding down a scroll ----------------------------------------- */
+/* ---- The game: the heroes by role, each a sticker holding down a scroll ----------------------------------------- */
 :root { interpolate-size: allow-keywords; }
 .roles {
   display: grid;
@@ -2075,3 +2079,11 @@ p { margin: 0; }
   .char-others .sticker { width: min(34vw, 140px); }
 }
 .role .role-glyph { width: 15px; height: 15px; }
+
+/* ---- FAQ: each question on the sheet, a dashed rule between ---- */
+.faq { scroll-margin-top: 90px; }
+.faq + .faq { margin-top: 1.6rem; padding-top: 1.5rem; border-top: 1.5px dashed var(--rule); }
+.faq h3 { margin-bottom: 0.6rem; }
+.faq p { font-size: 1.15rem; }
+.faq p + p { margin-top: 0.8rem; }
+.faq .post-photo { margin: 2rem 0 1.4rem; }

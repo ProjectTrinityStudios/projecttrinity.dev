@@ -17,9 +17,9 @@ SAMPLES = {
     # The welcome email as Kit's editor writes it from email/words.md.
     "welcome": """
 <h2>Welcome to the party</h2>
-<p>Thanks for joining. Project Trinity: Shatterbound is a dungeon crawler built around the tank, healer and DPS of MMO raiding: four heroes, MMO-style bosses with telegraphed mechanics, and an AI party that plays the members you aren't. You can swap into any of them mid-fight.</p>
+<p>Thanks for joining. Project Trinity: Scatterheart is a dungeon crawler built around the tank, healer and DPS of MMO raiding: four heroes, MMO-style bosses with telegraphed mechanics, and an AI party that plays the members you aren't. You can swap into any of them mid-fight.</p>
 <p>Here's what to expect: a note when there's a new devlog post or a new build to try. Not often, and every email has a way out at the bottom.</p>
-<p>While you wait, the newest post is <a href="https://projecttrinity.dev/devlog/i-miss-playing-with-my-friends/">Meet Project Trinity: Shatterbound</a>, and the heroes and bosses are on <a href="https://projecttrinity.dev/shatterbound/">the Shatterbound page</a>.</p>
+<p>While you wait, the newest post is <a href="https://projecttrinity.dev/devlog/i-miss-playing-with-my-friends/">Meet Project Trinity: Scatterheart</a>, and the heroes and bosses are on <a href="https://projecttrinity.dev/game/">the Scatterheart page</a>.</p>
 <p>One question: which hero would you play first, Bastion the tank, Oracle the healer, or Reaver or Asha on damage? Just reply. Every reply is read.</p>
 <p>Project Trinity Studios</p>
 <p>P.S. If this landed in Promotions or Updates, drag it to your Primary inbox so the next one finds you.</p>

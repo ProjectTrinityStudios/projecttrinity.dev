@@ -40,6 +40,7 @@
     padding: 4px 46px 8px; color: #2b2452; text-shadow: none; transform: rotate(-2deg); }
   .k-site .t-game::before { content: ""; position: absolute; inset: 0; z-index: -1;
     background: url("/img/book/slip-mid.webp") center / 100% 100% no-repeat; filter: drop-shadow(1px 3px 3px rgba(0, 0, 0, 0.35)); }
+  .k-site .title-drawn { position: absolute; left: 44px; top: 142px; width: 900px; height: auto; }
   .strip { position: absolute; left: 64px; bottom: 58px; display: grid; grid-template-columns: auto auto;
     grid-template-areas: "faces title" "faces line"; align-items: center; column-gap: 22px; padding: 16px 26px 18px 22px;
     color: #2b2452; background: #f7ecd6 url("/img/book/paper-day.webp") 0 0 / 1024px 1024px; border-radius: 4px;
@@ -80,7 +81,7 @@
   .k-post h1 .title-mark { padding-bottom: 0.22em; }
   .k-post h1.long { font-size: 56px; }
 
-  /* ---- the party card (/shatterbound/): the heroes' and the bosses' painted stickers ---- */
+  /* ---- the party card (/game/): the heroes' and the bosses' painted stickers ---- */
   .k-party h1 { position: absolute; left: 0; right: 0; top: 112px; margin: 0; text-align: center; font-family: var(--font-hand);
     font-weight: 400; font-size: 76px; line-height: 1; color: var(--film-text); }
   .rows { position: absolute; left: 0; right: 0; top: 236px; display: grid; gap: 26px; justify-items: center; }
@@ -109,7 +110,8 @@
   if (c.kind === "site") {
     html = '<img class="bleed" src="' + c.image + '" alt=""><div class="shade"></div>' +
       brand("/img/brand/mark-chalk.svg", "Project Trinity Studios") +
-      '<h1 class="title"><span class="title-mark title-star">Project Trinity</span><span class="t-game">Shatterbound</span></h1>' +
+      (c.mark ? '<img class="title-drawn" src="' + c.mark + '" alt="">' :
+        '<h1 class="title"><span class="title-mark title-star">Project Trinity</span><span class="t-game">' + esc(c.game) + '</span></h1>') +
       '<div class="strip"><ul class="faces">' + c.faces.map(function (f) {
         return '<li style="--hero: var(--' + f + ')"><img src="/img/party/' + f + '.webp" alt=""></li>';
       }).join("") + '</ul><h2>' + esc(c.heading) + '</h2><p>' + esc(c.line) + '</p></div>' +
@@ -118,12 +120,12 @@
     var shift = c.shift || 0;
     html = '<img class="bleed' + (shift ? " shifted" : "") + '" src="' + c.image + '" alt="" style="left: ' + shift + 'px">' +
       '<div class="shade"></div>' +
-      brand("/img/brand/shatterbound/mark-chalk.svg", "Project Trinity: Shatterbound") +
+      brand("/img/brand/game/mark-chalk.svg", c.full) +
       '<div class="tag"><div class="eyebrow-row">' + (c.stamp ? '<img src="' + c.stamp + '" alt="">' : "") + esc(c.eyebrow) + '</div>' +
       '<h1>' + esc(c.name) + '</h1>' + (c.line ? '<p>' + esc(c.line) + '</p>' : "") + '</div>' +
       '<div class="where">projecttrinity.dev</div>';
   } else if (c.kind === "post") {
-    html = brand("/img/brand/mark-chalk.svg", "Project Trinity: Shatterbound") +
+    html = brand("/img/brand/mark-chalk.svg", c.full) +
       '<div class="words"><div class="eyebrow-row"><span class="slip">Devlog</span>' + esc(c.eyebrow || "") + '</div>' +
       '<h1 class="' + (c.title.length > 38 ? "long" : "") + '"><span class="title-mark">' + esc(c.title) + '</span></h1></div>' +
       '<span class="photo"><img src="' + c.image + '" alt=""></span>' +
@@ -134,7 +136,7 @@
         return '<li style="--hero: var(--' + p[0] + ', #6f7cff)"><img src="/img/party/' + p[0] + '.webp" alt=""><span class="slip">' + esc(p[1]) + '</span></li>';
       }).join("") + '</ul>';
     };
-    html = brand("/img/brand/shatterbound/mark-chalk.svg", "Project Trinity: Shatterbound") +
+    html = brand("/img/brand/game/mark-chalk.svg", c.full) +
       '<h1><span class="title-mark">' + esc(c.heading) + '</span></h1>' +
       '<div class="rows">' + row(c.heroes, "heroes") + row(c.bosses, "bosses") + '</div>' +
       '<div class="where">projecttrinity.dev</div>';
