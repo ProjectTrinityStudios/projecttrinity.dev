@@ -21,18 +21,18 @@
 // The note each platform's key mail carries. Edit here when a player changes.
 export const PLATFORM_NOTES = {
   windows: [
-    "On Windows: download the Windows build from the page, unzip it, and run Trinity.exe.",
+    "On Windows: download the Windows build from the page, unzip it, and run Scatterheart.exe.",
     "If Windows SmartScreen stops it, choose More info, then Run anyway.",
   ],
   mac: [
     "On a Mac: the Mac build runs on Intel and Apple Silicon Macs with macOS 12 or newer.",
     "Downloaded in a browser, macOS will say the app is damaged or cannot be verified. After unzipping, run this once in Terminal:",
-    "    xattr -dr com.apple.quarantine /path/to/Trinity.app",
+    "    xattr -dr com.apple.quarantine /path/to/Scatterheart.app",
     "or open it once from System Settings, Privacy & Security, Open Anyway. The itch.io app avoids this.",
   ],
   linux: [
-    "On Linux: unpack the build and run Trinity.x86_64. If it will not start, run this once in its folder:",
-    "    chmod +x Trinity.x86_64",
+    "On Linux: unpack the build and run Scatterheart.x86_64. If it will not start, run this once in its folder:",
+    "    chmod +x Scatterheart.x86_64",
   ],
 };
 
