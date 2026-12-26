@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes /shatterbound/ and one page per character (/shatterbound/<id>/) from the words below (Tooling 183).
+"""Writes /game/ and one page per character (/game/<id>/) from the words below (Tooling 183).
 
-One source for every hero's and boss's words: the scroll on /shatterbound/ and the character's own page are both written
+One source for every hero's and boss's words: the scroll on /game/ and the character's own page are both written
 from here, so a fix is made once. The skill names and lines are the game's own player-facing words
 (unity-b/Assets/Story/Tables/Words_en.asset, the `skill.*.about` rows), with the numbers left out as the site always has.
 The header and footer below are the same as every other page's: change one, change them all.
@@ -13,6 +13,7 @@ from html import escape, unescape
 from pathlib import Path
 
 import sharecard
+from game_name import FULL, GAME
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://projecttrinity.dev"
@@ -261,9 +262,9 @@ BOSSES = [
 # not yet in the game, with no name or picture of their own yet.
 PLANNED = [
     dict(
-        id="nova-meridian-healer", name="The Nova Meridian Healer", group="healer", role="Healer", stamp="healer",
+        id="cyberpunk-healer", name="The Cyberpunk Healer", group="healer", role="Healer", stamp="healer",
         kind="A battle medic", world="Nova Meridian",
-        line="A healer from Asha's world, a bright future of sleek gadgets where everyone can't wait for next year's model: a battle medic whose friendly machines mend the party mid-fight. Pictured for now as a robot mechanic.",
+        line="A healer from Asha's cyberpunk city: a battle medic whose fighting, or whose nanobots, keep the party standing. Pictured for now as a robot mechanic.",
     ),
     dict(
         id="shield-healer", name="The Shield Healer", group="healer", role="Healer", stamp="healer",
@@ -309,9 +310,9 @@ HEAD = """<!doctype html>
   <meta property="og:url" content="{url}">
 {card_tags}
 {structured}
-  <link rel="icon" href="/img/brand/shatterbound/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/img/brand/shatterbound/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/img/brand/shatterbound/apple-touch-icon.png">
+  <link rel="icon" href="/img/brand/game/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/img/brand/game/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/brand/game/apple-touch-icon.png">
   <link rel="preload" href="/fonts/CaveatBrush-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <script>/* Day or Night as this visitor last picked it (kept in this browser only); else the system's */try{{var t=localStorage.getItem("pt-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
   <link rel="stylesheet" href="/css/site.css">
@@ -333,9 +334,10 @@ HEAD = """<!doctype html>
       <div class="header-menu" id="site-menu">
         <nav aria-label="Site">
           <ul>
-          <li><a href="/shatterbound/"{current}>Shatterbound</a></li>
+          <li><a href="/game/"{current}>{game}</a></li>
           <li><a href="/research/">Research</a></li>
           <li><a href="/devlog/">Devlog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
           <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
@@ -358,9 +360,10 @@ FOOT = """
       <div>
         <h2>Pages</h2>
         <ul>
-          <li><a href="/shatterbound/">Shatterbound</a></li>
+          <li><a href="/game/">{game}</a></li>
           <li><a href="/research/">Research</a></li>
           <li><a href="/devlog/">Devlog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/request/">Request a build</a></li>
           <li><a href="/#join">Join the email list</a></li>
@@ -385,7 +388,7 @@ FOOT = """
       </div>
     </div>
     <p class="colophon-foot">Disclosure: AI tools and AI-generated assets were used in making this game.</p>
-    <p class="colophon-foot">© 2026 Project Trinity Studios. Project Trinity: Shatterbound is in alpha.</p>
+    <p class="colophon-foot">© 2026 Project Trinity Studios. Project Trinity: {game} is in alpha.</p>
   </footer>
 
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
@@ -456,10 +459,10 @@ ICONS = ""
 
 def structured(head_args):
     """The page's structured data (JSON-LD) for search engines and AI search (Tooling 187): what the page is, that
-    it is about the game, and where it sits on the site (Home, Shatterbound, the character)."""
+    it is about the game, and where it sits on the site (Home, the game, the character)."""
     url, name = head_args["url"], unescape(head_args["og_title"])
-    crumbs = [("Project Trinity", f"{SITE}/"), ("Shatterbound", f"{SITE}/shatterbound/")]
-    if url != f"{SITE}/shatterbound/":
+    crumbs = [("Project Trinity", f"{SITE}/"), (GAME, f"{SITE}/game/")]
+    if url != f"{SITE}/game/":
         crumbs.append((name, url))
     data = {
         "@context": "https://schema.org",
@@ -471,7 +474,7 @@ def structured(head_args):
                 "url": url,
                 "image": head_args["image"],
                 "isPartOf": {"@type": "WebSite", "name": "Project Trinity", "url": f"{SITE}/"},
-                "about": {"@type": "VideoGame", "name": "Project Trinity: Shatterbound", "url": f"{SITE}/"},
+                "about": {"@type": "VideoGame", "name": FULL, "url": f"{SITE}/"},
                 "publisher": {"@type": "Organization", "name": "Project Trinity Studios", "url": f"{SITE}/"},
             },
             {
@@ -487,16 +490,16 @@ def structured(head_args):
 
 
 def page(path, head_args, body):
-    foot = FOOT.replace("{icons}", ICONS)
+    foot = FOOT.replace("{icons}", ICONS).replace("{game}", e(GAME))
     card_tags = sharecard.tags(head_args["image"], head_args["image_alt"])
-    html = HEAD.format(structured=structured(head_args), card_tags=card_tags, **head_args) + body + foot
+    html = HEAD.format(game=e(GAME), structured=structured(head_args), card_tags=card_tags, **head_args) + body + foot
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8", newline="\n")
     print("wrote", path)
 
 
-# ---- /shatterbound/ ---------------------------------------------------------------------------------------------------
+# ---- /game/ ---------------------------------------------------------------------------------------------------
 def hero_scroll(h):
     he, him, his = h["pron"]
     skills = "\n".join(
@@ -517,7 +520,7 @@ def hero_scroll(h):
                 <ul class="skills" aria-label="{e(h['name'])}'s key skills">
 {skills}
                 </ul>
-                <a class="more" href="/shatterbound/{h['id']}/">All of {e(h['name'])}'s skills, and {his} job in each fight</a>
+                <a class="more" href="/game/{h['id']}/">All of {e(h['name'])}'s skills, and {his} job in each fight</a>
               </div>
             </details>
           </li>"""
@@ -582,7 +585,7 @@ def boss_card(b):
             {sticker(b['id'], b['painted_alt'], b.get('render_alt', ''), render=b.get('render', True))}
           </figure>
           <div>
-            <h3 id="{b['id']}-name"><a href="/shatterbound/{b['id']}/">{e(b['name'])}</a></h3>
+            <h3 id="{b['id']}-name"><a href="/game/{b['id']}/">{e(b['name'])}</a></h3>
             <p class="boss-place">{e(b['place'])}</p>
             <p class="about">{e(b['about'])}</p>
           </div>
@@ -599,13 +602,13 @@ def boss_card(b):
 {boss_jobs(b)}
                   </div>
                 </div>
-                <a class="more" href="/shatterbound/{b['id']}/">{e(b['name'])}'s own page</a>
+                <a class="more" href="/game/{b['id']}/">{e(b['name'])}'s own page</a>
               </div>
           </details>
         </article>"""
 
 
-def shatterbound():
+def game_page():
     groups = []
     for gid, label, stamps in GROUPS:
         heroes = [h for h in HEROES if h["group"] == gid]
@@ -623,7 +626,7 @@ def shatterbound():
   <main id="main" class="page-top">
     <header class="wrap page-head">
       <p class="eyebrow">The game</p>
-      <h1><span class="title-mark title-star">Shatterbound</span></h1>
+      <h1><span class="title-mark title-star">{e(GAME)}</span></h1>
       <p class="lede">Five heroes, five more in construction, and bosses built like raid fights. Play alone, or with a friend on one split screen, and the party AI plays whichever heroes you don't. Swap into any hero mid-fight.</p>
     </header>
 
@@ -648,25 +651,25 @@ def shatterbound():
     </section>
   </main>
 """
-    page("shatterbound/index.html", dict(
-        title="Shatterbound: the heroes and the bosses | Project Trinity",
-        description="The heroes of Project Trinity: Shatterbound by role, Tank, Healer and DPS, with their key skills, the heroes planned and still in construction, and how each boss fight works.",
-        url=f"{SITE}/shatterbound/",
-        og_title="Shatterbound: the heroes and the bosses",
+    page("game/index.html", dict(
+        title=f"{e(GAME)}: the heroes and the bosses | Project Trinity",
+        description=f"The heroes of {e(FULL)} by role, Tank, Healer and DPS, with their key skills, the heroes planned and still in construction, and how each boss fight works.",
+        url=f"{SITE}/game/",
+        og_title=f"{e(GAME)}: the heroes and the bosses",
         og_description="Bastion, Jester, Oracle, Reaver and Asha, five more heroes planned and in construction, and the bosses they fight: Patchwork, the Giant, Old Hunger, Maera and Don Fortuna.",
-        image=CARDS["shatterbound"],
+        image=CARDS["game"],
         image_alt="The heroes' painted stickers, Bastion, Jester, Oracle, Reaver and Asha, above the bosses', Patchwork, the Giant, Old Hunger, Maera and Don Fortuna, under the words The heroes and the bosses.",
         current=' aria-current="page"',
     ), body)
 
 
-# ---- /shatterbound/<hero>/ ------------------------------------------------------------------------------------------
+# ---- /game/<hero>/ ------------------------------------------------------------------------------------------
 def others_row(current_id, people):
     items = []
     for p in people:
         if p["id"] == current_id:
             continue
-        items.append(f'<li><a href="/shatterbound/{p["id"]}/" data-hero="{p["id"]}">'
+        items.append(f'<li><a href="/game/{p["id"]}/" data-hero="{p["id"]}">'
                      f'{sticker(p["id"], p["painted_alt"], p.get("render_alt", ""), sizes="120px", render=p.get("render", True))}'
                      f'<strong class="slip">{e(p["name"])}</strong></a></li>')
     return "\n          ".join(items)
@@ -687,7 +690,7 @@ def hero_page(h):
         </ul>"""
     job_key = h["group"]
     fights = "\n".join(
-        f"""          <li><a href="/shatterbound/{b['id']}/">{e(b['name'])}</a> <span>{h.get('jobs', {}).get(b['id'], b['jobs'][job_key])}</span></li>"""
+        f"""          <li><a href="/game/{b['id']}/">{e(b['name'])}</a> <span>{h.get('jobs', {}).get(b['id'], b['jobs'][job_key])}</span></li>"""
         for b in BOSSES
     )
     body = f"""
@@ -701,7 +704,7 @@ def hero_page(h):
         {sticker(h['id'], h['painted_alt'], h['render_alt'], h['stamp'], eager=True, sizes="(max-width: 760px) 70vw, 340px")}
       </figure>
       <div class="char-words">
-        <p class="eyebrow"><a href="/shatterbound/#{h['id']}">The heroes</a> <span aria-hidden="true">/</span> {e(h['role'])}</p>
+        <p class="eyebrow"><a href="/game/#{h['id']}">The heroes</a> <span aria-hidden="true">/</span> {e(h['role'])}</p>
         <h1><span class="title-mark">{e(h['name'])}</span></h1>
         <p class="role-line">{role_pill(h)} <span class="resource">Resource: {e(h['resource'])}</span></p>
         <p class="lede">{e(h['line'])}</p>
@@ -735,7 +738,7 @@ def hero_page(h):
     <nav class="wrap section" aria-labelledby="others-title">
       <div class="section-head">
         <h2 id="others-title"><span class="title-mark">The rest of the party</span></h2>
-        <a class="more" href="/shatterbound/">All the heroes and bosses</a>
+        <a class="more" href="/game/">All the heroes and bosses</a>
       </div>
       <ul class="party-strip char-others">
           {others_row(h['id'], HEROES)}
@@ -743,10 +746,10 @@ def hero_page(h):
     </nav>
   </main>
 """
-    page(f"shatterbound/{h['id']}/index.html", dict(
-        title=f"{h['name']}, the {h['role']} | Shatterbound | Project Trinity",
-        description=f"{h['name']}, the {h['role']} of Project Trinity: Shatterbound. {h['line']}",
-        url=f"{SITE}/shatterbound/{h['id']}/",
+    page(f"game/{h['id']}/index.html", dict(
+        title=f"{h['name']}, the {h['role']} | {e(GAME)} | Project Trinity",
+        description=f"{h['name']}, the {h['role']} of {e(FULL)}. {h['line']}",
+        url=f"{SITE}/game/{h['id']}/",
         og_title=f"{h['name']}, the {h['role']}",
         og_description=h["line"],
         image=CARDS[h["id"]],
@@ -769,7 +772,7 @@ def boss_page(b):
         {sticker(b['id'], b['painted_alt'], b.get('render_alt', ''), eager=True, sizes="(max-width: 760px) 70vw, 340px", render=b.get('render', True))}
       </figure>
       <div class="char-words">
-        <p class="eyebrow"><a href="/shatterbound/#{b['id']}">The bosses</a> <span aria-hidden="true">/</span> {e(b['place'])}</p>
+        <p class="eyebrow"><a href="/game/#{b['id']}">The bosses</a> <span aria-hidden="true">/</span> {e(b['place'])}</p>
         <h1><span class="title-mark">{e(b['name'])}</span></h1>
         <p class="lede">{e(b['about'])}</p>
       </div>
@@ -801,7 +804,7 @@ def boss_page(b):
     <nav class="wrap section" aria-labelledby="others-title">
       <div class="section-head">
         <h2 id="others-title"><span class="title-mark">The other bosses</span></h2>
-        <a class="more" href="/shatterbound/">All the heroes and bosses</a>
+        <a class="more" href="/game/">All the heroes and bosses</a>
       </div>
       <ul class="party-strip boss-strip char-others">
           {others_row(b['id'], BOSSES)}
@@ -809,10 +812,10 @@ def boss_page(b):
     </nav>
   </main>
 """
-    page(f"shatterbound/{b['id']}/index.html", dict(
-        title=f"{b['name']} | Shatterbound | Project Trinity",
-        description=f"{b['name']}, a boss of Project Trinity: Shatterbound ({b['place']}), and how the fight works.",
-        url=f"{SITE}/shatterbound/{b['id']}/",
+    page(f"game/{b['id']}/index.html", dict(
+        title=f"{b['name']} | {e(GAME)} | Project Trinity",
+        description=f"{b['name']}, a boss of {e(FULL)} ({b['place']}), and how the fight works.",
+        url=f"{SITE}/game/{b['id']}/",
         og_title=f"{b['name']}: how the fight works",
         og_description=b["about"],
         image=CARDS[b["id"]],
@@ -828,7 +831,7 @@ CARD_SHIFT = {"asha": 220, "oracle": 220, "reaver": 230, "maera": 120}
 
 
 def card_specs():
-    cards = {"shatterbound": dict(
+    cards = {"game": dict(
         kind="party", heading="The heroes and the bosses",
         heroes=[[h["id"], h["name"]] for h in HEROES], bosses=[[b["id"], b["name"]] for b in BOSSES])}
     for h in HEROES:
@@ -845,7 +848,7 @@ CARDS = {}
 
 if __name__ == "__main__":
     CARDS.update(sharecard.render(card_specs()))
-    shatterbound()
+    game_page()
     for h in HEROES:
         hero_page(h)
     for b in BOSSES:

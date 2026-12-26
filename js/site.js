@@ -125,7 +125,7 @@
     steer();
   });
 
-  // 6b. A link to a hero (/shatterbound/#bastion) opens that hero's scroll.
+  // 6b. A link to a hero (/game/#bastion) opens that hero's scroll.
   function openFromHash() {
     var id = window.location.hash.slice(1);
     var target = id && document.getElementById(id);
@@ -146,7 +146,7 @@
       var frame = document.createElement("iframe");
       frame.className = "film-frame";
       frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&playsinline=1";
-      frame.title = "Project Trinity: Shatterbound, gameplay video";
+      frame.title = "Project Trinity: Scatterheart, gameplay video";
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
       frame.referrerPolicy = "strict-origin-when-cross-origin";

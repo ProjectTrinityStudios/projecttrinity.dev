@@ -1,6 +1,6 @@
 # projecttrinity.dev
 
-The website for Project Trinity: Shatterbound and the Project Trinity research behind it. Plain HTML, CSS and a little
+The website for Project Trinity: Scatterheart and the Project Trinity research behind it. Plain HTML, CSS and a little
 JavaScript: no build step, no framework, no tracking, no cookies, no external scripts or fonts.
 
 ## Open it
@@ -19,19 +19,20 @@ Add `?theme=dark` or `?theme=light` to force a mode. A visitor's own Day or Nigh
 
 | Path | What |
 |---|---|
-| `index.html` | The front page, a short scroll: the cinematic first screen (the B-roll over the Old Hunger still, the title, Project Trinity with Shatterbound on a name slip beneath, a taped strip under it saying heroes swap mid-fight, and the email list as the main call with Watch the gameplay beside it), the game in three lines and how it's made, the party, the bosses, the newest post and the Research teaser. Request a build is only in the header, with Join the list beside it (on a phone, both in the menu, which opens over the page without moving the header's first row). |
+| `index.html` | The front page, a short scroll: the cinematic first screen (the B-roll over the Old Hunger still, the game's title mark, a taped strip under it saying heroes swap mid-fight, and the email list as the main call with Watch the gameplay beside it), the game in three lines and how it's made, the party, the bosses, the newest post and the Research teaser. Request a build is only in the header, with Join the list beside it (on a phone, both in the menu, which opens over the page without moving the header's first row). |
 | `request/` | The Request a build form (the header's button comes here), with the email list's own sign-up beside it. |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Search and AI search: every crawler welcome, the page list (written by `tools/make-sitemap.py`), and a plain account of the game and studio for AI readers (Tooling 187). |
 | `video/skills/` | Silent skill loops (960x540, a few seconds), cut from films that already existed on his desk, with a poster each; only skills with a film have one (none for Reaver yet). |
 | `video/` | A devlog clip (`healer-steps-out-s8-139.mp4`, side by side, and a `-stacked` copy, before above after, for phones; CSS shows one) and the first screen's silent B-roll loop (19.9 s; 1080p MP4 and WebM, a 720p MP4 for phones), cut from existing films. It plays muted, pauses off screen, and gives way to the still when motion is turned off. |
-| `shatterbound/` | The heroes by role (Tank, Healer, DPS), each a sticker holding down a scroll that opens on a click (key skills, clips), and the heroes in construction (the rest of the planned ten, `PLANNED`) as question-mark stickers in their role, each a scroll that opens on who they are; the bosses, each walkthrough folded behind a click. Don Fortuna has no render yet, so her pictures are the game's own (`render=False`): her Book sticker, her fight card (`img/fights/fortuna-*.jpg`, the banner and link card) and her Boss Rush still (`img/fights/fortuna-party-*.jpg`, the walkthrough). One page per character, `shatterbound/<id>/` (every skill, the clips, the job in each fight; a boss's page is its fight). All of it is written by `tools/make-characters.py`: edit the words there and rerun it, never the pages. |
+| `game/` | The heroes by role (Tank, Healer, DPS), each a sticker holding down a scroll that opens on a click (key skills, clips), and the heroes in construction (the rest of the planned ten, `PLANNED`) as question-mark stickers in their role, each a scroll that opens on who they are; the bosses, each walkthrough folded behind a click. Don Fortuna has no render yet, so her pictures are the game's own (`render=False`): her Book sticker, her fight card (`img/fights/fortuna-*.jpg`, the banner and link card) and her Boss Rush still (`img/fights/fortuna-party-*.jpg`, the walkthrough). One page per character, `game/<id>/` (every skill, the clips, the job in each fight; a boss's page is its fight). All of it is written by `tools/make-characters.py`: edit the words there and rerun it, never the pages. |
 | `research/` | Three short sections: how the party plays, how the research is done, how the game is built, with the two charts. |
 | `devlog/` | The index, newest first, the email sign-up at its foot; one folder per post (`devlog/<slug>/index.html`). The five monthly recaps (July to November 2026) carry the same words as the game repository's drafts, `docs/devlog/recaps/`: a fix to one is made to both. |
-| `drafts/` | Withdrawn posts and their assets, preserving their original relative paths for reposting. Excluded from GitHub Pages and the sitemap. Move the files back to their original paths, update the post date and slug if needed, and follow the devlog publishing steps when its build is out. |
+| `drafts/` | Not there while no post is withdrawn. Withdrawn posts and their assets, preserving their original relative paths for reposting. Excluded from GitHub Pages and the sitemap. Move the files back to their original paths, update the post date and slug if needed, and follow the devlog publishing steps when its build is out. |
 | `email/` | The email list's mail (Tooling 192): Kit's HTML template in the Book look, the welcome email's words, and the sender steps (Kit's domain verification on Cloudflare DNS, DMARC, the hello@ forward). Not served (`_config.yml` excludes it); `python tools/preview-email.py` renders it for a look. |
 | `contact/` | "Tell us how it went" (Site 9): the feedback and message form (the Worker's `/contact`). It asks what kind it is (a bug, an idea, thanks, something else), then a few optional run questions (did it run, what was played, how bad) and a field for the game's report code (`report_code`: plain text, one line, at most 1,000 characters; the game's Report a problem button puts it on the clipboard, UI 136). The build key mail points testers here. |
 | `privacy/` | What the list and the forms keep, why, for how long, and how to have it removed, with Kit's, Cloudflare's, GitHub's, Resend's and YouTube's parts named. Linked from every footer. Keep it true when a form, the Worker's tables or a service changes. |
-| `press/` | The press kit: the fact sheet, the video, screenshots (open each for its full size), the heroes, the studio and Shatterbound marks (`img/press/`, SVG and 1024 px PNG, copied from the game repository's `art/brand/mark/`), and contact. |
+| `faq/` | Frequently asked questions, in three sheets (how it plays, playing with others, getting it). Each answer is written twice, on the page and in the `FAQPage` block in its head: change both. `img/faq/auto-switches.webp` is the Party page of the game's Settings with the three Auto switches (`auto-switches-phone.webp` is the same still cut close to them, for a phone). |
+| `press/` | The press kit: the fact sheet, the video, screenshots (open each for its full size), the heroes, the studio's and the game's marks (`img/press/`, SVG and 1024 px PNG, copied from the game repository's `art/brand/mark/`), and contact. |
 | `404.html` | The page GitHub Pages shows for any address it doesn't have, in the Book look (not indexed). |
 | `css/site.css` | All styles, in the game's own look, the Wayfarers' Book: paper on a lilac sky by Day, blue paper on the night sky by Night, Caveat Brush lettering, stickers in each hero's colour, photos taped in, the gold brush for what to press. The colours are the game's tokens (`unity-b/Assets/UI/Theme/TrinityTokens.uss`). |
 | `tools/` | The generators below, and `share-card/` (`card.html`, the link cards' template, and `banner.html`, the YouTube banner's; not served). |
@@ -43,6 +44,32 @@ Every page carries the same header and footer: change one, change them all. The 
 `<!--/email_off-->` on every page: without them Cloudflare's Email Address Obfuscation rewrites each mail link into a
 `/cdn-cgi/l/email-protection` link (which answers 404 to anyone without its script) and adds its decoding script to the page. Each page has its own link card
 (`og:title`, `og:description`, `og:url`, and the card's picture; see Link cards below).
+
+## The game's name
+
+The name lives in one place, `names` in `tools/game.json`, newest first. To change it:
+
+1. Put the new name first in `names`.
+2. Run `python tools/game_name.py`. It writes the name into every page, mail and script, redraws the link cards and the
+   YouTube banner, sets the title, refreshes the old addresses, runs the sitemap and the stamps, and checks the result.
+3. Open the front page, a character page and a post, then do the few things it lists that live outside this repository.
+
+`python tools/game_name.py --check` changes nothing and fails with a list wherever an old name is left: in a page, its
+title, description, link preview or page data, in a mail or a script, in a file's name, or in a drawn picture (each link
+card and the banner keep the name they were drawn with inside the file). It also fails on a link that leads nowhere. Run
+it before every pull request.
+
+- **A devlog post's own text is the past** and keeps the name it was written with; its first use of an old name is followed
+  by "(the game is now called ...)", which the tool writes and keeps true. The post's title, preview and page data say
+  today's name.
+- **The title mark** (`img/brand/game/title.svg`, the game's own title lettering) is drawn for one name, `title_mark` in
+  `tools/game.json`. With any other name the front page, its link card and the banner set the title in type until a new
+  mark is put in its place, and the check fails while the old mark's file is still there.
+- **Addresses carry no name**: the game's pages are `/game/...`, so a change of name moves nothing. Every address that did
+  carry one still answers (`moved` in `tools/game.json`): a page sends the reader on and shows the new page's link
+  preview (a `#hero` or `?ref=` in the address is kept by its script, so not for a reader with JavaScript off); a picture is a copy of the new one. Never delete one.
+- A picture with the name painted into it by hand is the one thing the check cannot read. There is none today: keep it so
+  (the Research charts say "the game").
 
 ## Adding a devlog post
 
@@ -70,8 +97,8 @@ Every page carries the same header and footer: change one, change them all. The 
   HUD shows a role (`img/book/role-*.webp`; the glyph alone, `glyph-*.webp`, is the role pill's icon).
 - **The mark (Tooling 180):** D, the formation, sits in every page's header (`img/brand/mark-ink.svg` on the paper header,
   `mark-chalk.svg` over the film and by Night). The tab carries A: the studio's `favicon.ico`, `favicon.svg` (it turns light
-  in a dark browser) and `apple-touch-icon.png` at the root, and the Shatterbound cut (the crack through the boss) from
-  `img/brand/shatterbound/` on the game's own pages (`shatterbound/` and each character). The files come from the game repository's `art/brand/mark/` (`studio/` and `shatterbound/`).
+  in a dark browser) and `apple-touch-icon.png` at the root, and the game's cut (the crack through the boss) from
+  `img/brand/game/` on the game's own pages (`game/` and each character). The files come from the game repository's `art/brand/mark/` (the studio's folder and the game's).
 
 ## The boxes and the video
 
@@ -114,13 +141,13 @@ with the same words as a plain-text part for mail apps that show no HTML; one li
 
 ## The tools
 
-- `python tools/make-characters.py`: writes `shatterbound/` and every character page from the words in it. It also draws their link cards, so it needs Chrome or Edge (`CHROME=<path>` if not found).
+- `python tools/make-characters.py`: writes `game/` and every character page from the words in it. It also draws their link cards, so it needs Chrome or Edge (`CHROME=<path>` if not found).
 - `python tools/make-portraits.py <path>`: the renders' web copies.
 - `python tools/make-textures.py`: the Book's paper (a seamless 2048 px tile, Day and Night) and the 4K sky with its fade
   built in, from the game's own plates (`img/book/sky-day.jpg` is kept as the sky's source).
 - `python tools/make-share-cards.py`: the front page's link card (shared by Research, Devlog, Contact and Request a
   build) and every devlog post's, and their image tags. `make-characters.py` draws the character pages' and
-  `/shatterbound/`'s. Both draw through `tools/sharecard.py` (see Link cards below).
+  `/game/`'s. Both draw through `tools/sharecard.py` (see Link cards below).
 - `python tools/make-banner.py`: the YouTube channel banner, `img/brand/youtube-banner.png` (2560x1440), from the link
   cards' parts (`tools/share-card/banner.html`), with everything that matters in YouTube's centre 1546x423, all a phone
   shows. `--check <path.png>` also writes a copy with that area outlined, for looking at only.
@@ -128,6 +155,10 @@ with the same words as a plain-text part for mail apps that show no HTML; one li
   its title, description, canonical, link card, alt text on an image, one `<h1>` or structured data. Run it after adding
   or changing a page.
 - `python tools/stamp-assets.py`: last, after any of the above or any CSS or JS change.
+- `node tools/shoot.mjs <url> <out.png> [width]`: a full-page screenshot through Chrome's DevTools protocol, at 390
+  (a phone, the default) or 1440 (desktop). A plain headless `--screenshot` cannot make a window narrower than about
+  500 px, so it is the way to a true phone shot. `CHROME=<path>` if Chrome is not found.
+  It exits 1 and names each file that did not load (Python's simple server can refuse a burst): take that shot again.
 
 ## Search and AI search (Tooling 187)
 
@@ -167,10 +198,10 @@ the card, so a card whose words or picture change gets a new file name: chat app
 image's address and fetch a new address fresh. A card that has not changed is not redrawn. Each page carries
 `og:image` and `twitter:image` with the card's size and alt text, and its structured data names the same picture.
 
-- The front page's card: the title (his pick A) over Old Hunger, the four heroes' stickers on a taped strip.
+- The front page's card: the game's title mark over Old Hunger, the heroes' stickers on a taped strip.
 - Each hero's and boss's card: their 16:9 render, their name and role (or place) on a paper tag. A render whose body
   stands mid-picture slides right on its card (`CARD_SHIFT` in `make-characters.py`).
-- `/shatterbound/`'s card: the heroes' and bosses' painted stickers.
+- `/game/`'s card: the heroes' and bosses' painted stickers.
 - Each devlog post's card: its first picture taped in beside its title.
 
 A platform that already holds the old preview refetches it on its own after a while; to refresh one now, paste the

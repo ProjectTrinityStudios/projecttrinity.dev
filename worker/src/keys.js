@@ -21,18 +21,18 @@
 // The note each platform's key mail carries. Edit here when a player changes.
 export const PLATFORM_NOTES = {
   windows: [
-    "On Windows: download the Windows build from the page, unzip it, and run Trinity.exe.",
+    "On Windows: download the Windows build from the page, unzip it, and run Scatterheart.exe.",
     "If Windows SmartScreen stops it, choose More info, then Run anyway.",
   ],
   mac: [
     "On a Mac: the Mac build runs on Intel and Apple Silicon Macs with macOS 12 or newer.",
     "Downloaded in a browser, macOS will say the app is damaged or cannot be verified. After unzipping, run this once in Terminal:",
-    "    xattr -dr com.apple.quarantine /path/to/Trinity.app",
+    "    xattr -dr com.apple.quarantine /path/to/Scatterheart.app",
     "or open it once from System Settings, Privacy & Security, Open Anyway. The itch.io app avoids this.",
   ],
   linux: [
-    "On Linux: unpack the build and run Trinity.x86_64. If it will not start, run this once in its folder:",
-    "    chmod +x Trinity.x86_64",
+    "On Linux: unpack the build and run Scatterheart.x86_64. If it will not start, run this once in its folder:",
+    "    chmod +x Scatterheart.x86_64",
   ],
 };
 
@@ -300,8 +300,8 @@ function mailBlocks(platform, keyUrl, again) {
   return [
     { p: "Hello," },
     { p: again
-        ? "Thanks for asking to play Project Trinity: Shatterbound again. Good news: you already have a key, so here is your build again:"
-        : "Thanks for asking to play Project Trinity: Shatterbound. Here is your build:" },
+        ? "Thanks for asking to play Project Trinity: Scatterheart again. Good news: you already have a key, so here is your build again:"
+        : "Thanks for asking to play Project Trinity: Scatterheart. Here is your build:" },
     { link: keyUrl },
     { p: again
         ? "It is the same link as before and it is still yours. It opens the game's itch.io page with the Windows, Mac and Linux downloads, no itch.io account needed. Please keep it to yourself. Claiming it with an itch.io account lets the itch.io app install the game and keep it updated."
@@ -327,11 +327,11 @@ export function againMailText(platform, keyUrl) {
 }
 
 export function keyMailHtml(platform, keyUrl) {
-  return mailHtml(mailBlocks(platform, keyUrl, false), "Your Project Trinity: Shatterbound build");
+  return mailHtml(mailBlocks(platform, keyUrl, false), "Your Project Trinity: Scatterheart build");
 }
 
 export function againMailHtml(platform, keyUrl) {
-  return mailHtml(mailBlocks(platform, keyUrl, true), "You already have a Project Trinity: Shatterbound build");
+  return mailHtml(mailBlocks(platform, keyUrl, true), "You already have a Project Trinity: Scatterheart build");
 }
 
 // The HTML part wears the email list's look (the site's email/kit-template.html, Tooling 192): the Wayfarers' Book,
@@ -416,7 +416,7 @@ function mailHtml(blocks, title) {
           <td class="page" style="background:#f7ecd6; border:1px solid #ead8b6; border-top:4px solid #b8475b; border-radius:6px; padding:34px 40px 28px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr><td style="padding:0 0 4px;"><a href="https://projecttrinity.dev/" class="masthead" style="font-family:${HAND}; font-size:34px; line-height:1.1; color:#2b2452; text-decoration:none;">Project Trinity</a></td></tr>
-              <tr><td class="slip" style="font-family:${SANS}; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#625a86; padding:0 0 14px;">Shatterbound</td></tr>
+              <tr><td class="slip" style="font-family:${SANS}; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#625a86; padding:0 0 14px;">Scatterheart</td></tr>
               <tr><td style="padding:0 0 26px;"><div style="width:96px; height:4px; background:#f2b53c; border-radius:2px; line-height:4px; font-size:4px;">&nbsp;</div></td></tr>
             </table>
             <div class="letter" style="font-family:${SANS}; font-size:17px; line-height:1.6; color:#2b2452;">
@@ -443,7 +443,7 @@ async function mailKey(env, to, platform, keyUrl, idempotencyKey, again = false)
   const mail = {
     from: env.KEY_FROM || "Project Trinity <builds@projecttrinity.dev>",
     to: [to],
-    subject: again ? "You already have a Project Trinity: Shatterbound build" : "Your Project Trinity: Shatterbound build",
+    subject: again ? "You already have a Project Trinity: Scatterheart build" : "Your Project Trinity: Scatterheart build",
     text: again ? againMailText(platform, keyUrl) : keyMailText(platform, keyUrl),
     html: again ? againMailHtml(platform, keyUrl) : keyMailHtml(platform, keyUrl),
   };

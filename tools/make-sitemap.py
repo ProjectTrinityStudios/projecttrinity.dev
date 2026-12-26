@@ -26,6 +26,8 @@ def pages():
         rel = path.relative_to(ROOT)
         if rel.parts[0] in SKIP:
             continue
+        if 'http-equiv="refresh"' in path.read_text(encoding="utf-8"):
+            continue  # an old address, sending the reader on (tools/game_name.py)
         yield path, "/" + "/".join(rel.parts[:-1]) + ("/" if len(rel.parts) > 1 else "")
 
 
