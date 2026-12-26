@@ -262,9 +262,9 @@ BOSSES = [
 # not yet in the game, with no name or picture of their own yet.
 PLANNED = [
     dict(
-        id="cyberpunk-healer", name="The Cyberpunk Healer", group="healer", role="Healer", stamp="healer",
+        id="nova-meridian-healer", name="The Nova Meridian Healer", group="healer", role="Healer", stamp="healer",
         kind="A battle medic", world="Nova Meridian",
-        line="A healer from Asha's cyberpunk city: a battle medic whose fighting, or whose nanobots, keep the party standing. Pictured for now as a robot mechanic.",
+        line="A healer from Asha's world, a bright future of sleek gadgets where everyone can't wait for next year's model: a battle medic whose friendly machines mend the party mid-fight. Pictured for now as a robot mechanic.",
     ),
     dict(
         id="shield-healer", name="The Shield Healer", group="healer", role="Healer", stamp="healer",
@@ -384,7 +384,8 @@ FOOT = """
       <div class="privacy">
         <h2>Privacy</h2>
         <p>This site sets no cookies and runs no trackers or ads. The gameplay video plays from YouTube's privacy-enhanced player, and only once you press play; from then, YouTube's own privacy terms apply to it. If you request a build or send a message, it goes to the project mailbox; your email joins the list only if you ask. All of it is for people 13 or older.</p>
-        <p><a href="/privacy/">What the forms keep, and how to have it removed</a></p>
+        <p><a href="/privacy/">What the forms keep, what the game sends, and how to have it removed</a></p>
+        <p><a href="/terms/">The terms for this site and the game</a></p>
       </div>
     </div>
     <p class="colophon-foot">Disclosure: AI tools and AI-generated assets were used in making this game.</p>
