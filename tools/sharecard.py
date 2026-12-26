@@ -4,7 +4,8 @@
 Each card is tools/share-card/card.html, drawn from the site's own stylesheet, plates, fonts and mark, opened through a
 local server in headless Chrome or Edge and saved as a JPEG under img/share/. The file is named after what went into it
 (`<slug>-<hash>.jpg`): change a card's words or picture and it gets a new name, so chat apps and social sites, which
-keep a preview by its image's address, fetch the new one. A card whose inputs have not changed is not redrawn.
+keep a preview by its image's address, fetch the new one. A card whose inputs have not changed is not redrawn; of the
+stylesheet, only the rules and colours a card draws with are its inputs, so a rule for another page renames nothing.
 
 Used by tools/make-characters.py (the character pages and /game/) and tools/make-share-cards.py (the front
 page, the other pages and every devlog post). Set CHROME to the browser's path if it is not found.
@@ -49,8 +50,8 @@ def _browser():
 
 
 def _files(spec):
-    """The site files a card draws on, so a changed picture renames the card."""
-    found = {"/css/site.css"} | set(re.findall(r'/img/[\w./-]+\.(?:webp|svg|jpg|png)', TEMPLATE.read_text(encoding="utf-8")))
+    """The pictures a card draws on, so a changed picture renames the card."""
+    found = set(re.findall(r'/img/[\w./-]+\.(?:webp|svg|jpg|png)', TEMPLATE.read_text(encoding="utf-8")))
     for v in json.dumps(spec).split('"'):
         if v.startswith("/img/"):
             found.add(v)
@@ -65,8 +66,54 @@ def _bytes(path):
     return data.replace(b"\r\n", b"\n") if path.suffix in (".html", ".css", ".svg") else data
 
 
+def _rules(css):
+    """The stylesheet's rules in order, as (what stands before the brace, what is inside it)."""
+    at = 0
+    while (start := css.find("{", at)) >= 0:
+        depth, end = 1, start + 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(css[end], 0)
+            end += 1
+        yield css[at:start].strip(), css[start + 1:end - 1].strip()
+        at = end
+
+
+def _used(css, words):
+    """The rules of css that can reach a page made only of these words (its tags, classes, ids and attributes)."""
+    kept = []
+    for head, body in _rules(css):
+        if head.startswith(("@media", "@supports")):
+            body = _used(body, words)
+        elif not head.startswith("@"):
+            head = ",".join(one.strip() for one in head.split(",")
+                            if set(re.findall(r"[A-Za-z][\w-]*", re.sub(r"=\"[^\"]*\"|::?[\w-]+", " ", one))) <= words)
+        if head and body:
+            kept.append(f"{head}{{{body}}}")
+    return "\n".join(kept)
+
+
+def _style(spec):
+    """What of css/site.css this card draws with: the rules its page can match, and of the colours and sizes the ones named."""
+    page = TEMPLATE.read_text(encoding="utf-8")
+    css = re.sub(r"/\*.*?\*/", "", _bytes(ROOT / "css" / "site.css").decode("utf-8"), flags=re.S)
+    css = _used(css, set(re.findall(r"[A-Za-z][\w-]*", page)))
+    declared = re.compile(r"(--[\w-]+)\s*:\s*([^;{}]*);?")
+    values = {}
+    for name, value in declared.findall(css):
+        values.setdefault(name, []).append(value)
+    named = set(re.findall(r"--[\w-]+", page + declared.sub("", css))) | {"--" + w for w in re.findall(r"[\w-]+", json.dumps(spec))}
+    reach = list(named)
+    while reach:  # a colour can be made of another
+        for value in values.get(reach.pop(), []):
+            new = set(re.findall(r"--[\w-]+", value)) - named
+            named |= new
+            reach += new
+    return re.sub(r"\s+", "", declared.sub(lambda m: m.group(0) if m.group(1) in named else "", css))
+
+
 def _hash(spec):
     h = hashlib.sha256(_bytes(TEMPLATE))
+    h.update(_style(spec).encode())
     h.update(json.dumps(spec, sort_keys=True).encode())
     for f in _files(spec):
         h.update(_bytes(ROOT / f.lstrip("/")))
