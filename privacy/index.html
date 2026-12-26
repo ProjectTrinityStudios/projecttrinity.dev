@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy | Project Trinity</title>
-  <meta name="description" content="What projecttrinity.dev keeps when you join the email list, request a build or send a message, why, for how long, and how to have it removed.">
+  <meta name="description" content="What projecttrinity.dev keeps when you join the email list, request a build or send a message, what the game sends and what it keeps on your device, and how to have it removed.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#c3b3ea">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12163a">
@@ -15,7 +15,7 @@
   <meta name="author" content="Project Trinity Studios">
   <meta property="og:site_name" content="Project Trinity Studios">
   <meta property="og:title" content="Project Trinity: privacy">
-  <meta property="og:description" content="What the site keeps when you join the list, request a build or send a message, and how to have it removed.">
+  <meta property="og:description" content="What the site keeps, what the game sends and what it keeps on your device, and how to have it removed.">
   <meta property="og:url" content="https://projecttrinity.dev/privacy/">
   <meta property="og:image" content="https://projecttrinity.dev/img/share/site-5bfab46242.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Privacy",
-  "description": "What projecttrinity.dev keeps when you join the email list, request a build or send a message, why, for how long, and how to have it removed.",
+  "description": "What projecttrinity.dev keeps when you join the email list, request a build or send a message, what the game sends and what it keeps on your device, and how to have it removed.",
   "url": "https://projecttrinity.dev/privacy/",
   "isPartOf": {
     "@type": "WebSite",
@@ -91,12 +91,12 @@
     <div class="wrap post">
     <article class="paper post-sheet" aria-labelledby="page-title">
       <header class="post-head">
-        <p class="post-date">Last changed <time datetime="2026-12-01">December 1st, 2026</time></p>
+        <p class="post-date">Last changed <time datetime="2026-12-26">December 26th, 2026</time></p>
         <h1 id="page-title">Privacy</h1>
       </header>
 
       <div class="post-body">
-        <p>Project Trinity Studios runs this site. It sets no cookies and runs no trackers, ads or analytics scripts. Nothing you send is sold or shared beyond the services named on this page, and each of them is used only to do the one job given here.</p>
+        <p>Project Trinity Studios runs this site and makes the game. The site sets no cookies and runs no trackers, ads or analytics scripts. Nothing you send is sold or shared beyond the services named on this page, and each of them is used only to do the one job given here.</p>
 
         <h2>Reading the site</h2>
         <ul class="shard-list">
@@ -106,8 +106,15 @@
           <li>The gameplay video stays a picture until you press play. Then YouTube's privacy-enhanced player opens, and from that moment YouTube's own privacy terms apply to it.</li>
         </ul>
 
-        <h2>The game</h2>
-        <p>Project Trinity: Scatterheart sends nothing to the studio by itself. Its Report a Problem button, on the pause menu, puts a short report code on your clipboard and opens the Contact page in your browser; the code goes to the studio only if you paste it there and send the message.</p>
+        <h2 id="the-game">The game</h2>
+        <p>Project Trinity: Scatterheart sends nothing by itself, to the studio or to anyone else: not when it starts, and not while you play. There's no account, no statistics about your play or your computer, and no crash reports. Something leaves your device in these two cases only, and each one starts with you:</p>
+        <ul class="shard-list">
+          <li><strong>You play with others over a network.</strong> Your computers talk to each other directly, so each sees the other's address and gets what the game needs to play together. When you open Join a Game, your computer asks for open games on your home network, at the addresses of games you joined before and, if you use Tailscale, at the computers in your Tailscale network. While you host, anyone who looks for a game that way sees your computer's name and how many are playing. None of it goes to the studio.</li>
+          <li><strong>You send a report.</strong> Report a Problem, on the pause menu, puts a short report code on your clipboard and opens the Contact page in your browser. The code says which build you have, where in the game you were and when in the run, which heroes were in the party, how many were playing, and what was on screen. It holds nothing about you or your computer. The studio gets it only if you paste it there and send the message.</li>
+        </ul>
+        <p>These stay on your own device: your saves and settings, the photos and results of your runs, the inputs of your recent runs (which buttons did what, and when, so a run can be replayed), the addresses of games you joined, and a log of what the game did. The results and the log also hold some facts about your computer, such as its graphics card. In Settings you pick how many runs to keep; older ones are deleted, all but the photos you pinned and each place's cover photo. The rest is yours to delete whenever you like.</p>
+        <p>Builds come through itch.io, which has its own <a href="https://itch.io/docs/legal/privacy-policy">privacy policy</a>.</p>
+
         <h2>The forms</h2>
         <p>Every form is checked by Cloudflare Turnstile, which tells a person from a bot. It reads your IP address and some signals from your browser for that check; the IP address isn't stored with what you send. The forms then go to the studio's small server on Cloudflare, which keeps what is listed below in a database on the studio's Cloudflare account and mails a copy to the project mailbox (Gmail).</p>
 
