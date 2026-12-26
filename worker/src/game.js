@@ -6,8 +6,8 @@
 // shape, a size, a number a sender and a number a day, and answers with nothing but whether it took the note. Nothing here
 // reads a note back: that is tools/feedback.mjs, with the studio's own Cloudflare login.
 //
-// The sender's address is never stored. It is counted under a hash with a random salt made for that day, and the salt and the
-// counts go when the day does (sweep), so nothing left can be turned back into an address.
+// The sender's address is never stored. It is counted under a hash with a random salt made for that day; the salt and the counts
+// are deleted once the day is over (sweep). While both stand, whoever holds the database could try addresses against them.
 
 export const LIMITS = {
   words: 1000,                // characters of the player's words
@@ -16,8 +16,8 @@ export const LIMITS = {
   head: 16 * 1024,            // bytes of the first line
   piece: 1_900_000,           // characters of one piece: D1 holds at most 2,000,000 bytes a row
   pieces: 2,                  // so a replay is at most about 2.8 MB zipped, and one note stays near a free Worker's 10 ms of CPU
-  senderDay: 10,              // notes one sender may send a day
-  everyoneDay: 200,           // notes everyone together may send a day
+  senderDay: 10,              // posts one sender may make a day, good or not
+  everyoneDay: 200,           // good notes everyone together may send a day
   replaysHeld: 250_000_000,   // characters of replays held at once: a free D1 database is 500 MB
   replayDays: 90,             // how long a replay is kept
 };
@@ -40,42 +40,45 @@ export async function handleGameFeedback(request, env, mail) {
   if (!(said > 0)) return refuse(411, "length");
   if (said > BODY_MOST) return refuse(413, "size");
 
-  // Counted before the body is read, so a refused note costs a sender's turn too and a flood is cheap to turn away.
+  // Counted before the body is read, so a refused note costs its sender a turn too. A sender past their number writes nothing.
   const day = new Date().toISOString().slice(0, 10);
   if (!(await takeTurn(env, day, request.headers.get("CF-Connecting-IP") || ""))) return refuse(429, "rate");
 
   const body = await readUpTo(request, BODY_MOST);
   if (body === null) return refuse(413, "size");
-  const [head, ...pieces] = body.split("\n");
+  const [head, ...pieces] = body.text.split("\n");
   if (head.length > LIMITS.head) return refuse(413, "size");
   const note = readNote(head);
   if (typeof note === "string") return refuse(400, note);
   if (pieces.length > LIMITS.pieces || pieces.some((piece) => piece.length > LIMITS.piece)) return refuse(413, "size");
+  // As many bytes as characters: base64 is, and text that is not would take up to three times the room it is counted for.
+  const size = pieces.reduce((sum, piece) => sum + piece.length, 0);
+  if (body.bytes !== new TextEncoder().encode(head).length + size + pieces.length) return refuse(400, "replay");
   // H4sI is the first three bytes of every gzip file. The rest is kept as opaque text: reading megabytes through would take a free
   // Worker's whole CPU time, and tools/feedback.mjs, the one reader, unzips it or refuses it.
   if (pieces.length && (!pieces[0].startsWith("H4sI") || pieces.some((piece) => !piece))) return refuse(400, "replay");
 
-  // Full of replays: the words are still taken, and the game is told the replay was not.
-  const size = pieces.reduce((sum, piece) => sum + piece.length, 0);
-  let kept = pieces.length > 0;
-  if (kept) {
-    const held = await env.DB.prepare("SELECT COALESCE(SUM(size), 0) AS n FROM replay_pieces").first();
-    kept = held.n + size <= LIMITS.replaysHeld;
-  }
+  const room = await env.DB.prepare("UPDATE game_days SET n = n + 1 WHERE day = ? AND n < ? RETURNING n").bind(day, LIMITS.everyoneDay).first();
+  if (!room) return refuse(429, "rate");
 
-  // One batch is one transaction: a note is in whole or not at all. The same note sent again (the game heard no answer the first
-  // time) is the same ref, and changes nothing.
-  const writes = [
+  // One batch is one transaction: a note is in whole or not at all. The pieces go first, each only while no note has this number and
+  // there is room for all of them, so the same note sent again (the game heard no answer the first time) changes nothing. When
+  // the store is full of replays the words are still taken, and the game is told the replay was not.
+  const done = await env.DB.batch([
+    ...pieces.map((piece, at) =>
+      env.DB.prepare(
+        `INSERT INTO replay_pieces (ref, piece, size, data) SELECT ?1, ?2, ?3, ?4
+         WHERE NOT EXISTS (SELECT 1 FROM messages WHERE ref = ?1)
+           AND (SELECT COALESCE(SUM(size), 0) FROM replay_pieces WHERE ref <> ?1) + ?5 <= ?6`
+      ).bind(note.ref, at, piece.length, piece, size, LIMITS.replaysHeld)),
     env.DB.prepare(
       `INSERT INTO messages (email, message, kind, report_code, source, version, ref) VALUES ('', ?, ?, ?, 'game', ?, ?)
        ON CONFLICT DO NOTHING`
     ).bind(note.words, note.kind, note.code, note.version, note.ref),
-  ];
-  if (kept)
-    pieces.forEach((piece, at) =>
-      writes.push(env.DB.prepare("INSERT INTO replay_pieces (ref, piece, size, data) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING").bind(note.ref, at, piece.length, piece)));
-  const [row] = await env.DB.batch(writes);
-  if (row.meta.changes > 0) await mail(note, kept);
+    env.DB.prepare("SELECT COUNT(*) AS n FROM replay_pieces WHERE ref = ?").bind(note.ref),
+  ]);
+  const kept = done.at(-1).results[0].n > 0;
+  if (done.at(-2).meta.changes > 0) await mail(note, kept);
   return answer(200, { ok: true, replay: kept ? "kept" : pieces.length ? "full" : "none" });
 }
 
@@ -101,18 +104,21 @@ function readNote(head) {
   return { ref: data.ref, kind: data.kind, words, version: data.version, code: data.code };
 }
 
-// One more note from this sender today, and from everyone: false once either is past its number.
+// One more post from this sender today: false once they are past their number, or everyone is past theirs, and then nothing is written.
 async function takeTurn(env, day, address) {
-  await env.DB.prepare("INSERT INTO game_days (day, salt) VALUES (?, ?) ON CONFLICT DO NOTHING").bind(day, crypto.randomUUID()).run();
-  const { salt } = await env.DB.prepare("SELECT salt FROM game_days WHERE day = ?").bind(day).first();
-  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt} ${network(address)}`)));
+  const today = () => env.DB.prepare("SELECT salt, n FROM game_days WHERE day = ?").bind(day).first();
+  let row = await today();
+  if (!row) {
+    await env.DB.prepare("INSERT INTO game_days (day, salt) VALUES (?, ?) ON CONFLICT DO NOTHING").bind(day, crypto.randomUUID()).run();
+    row = await today();
+  }
+  if (row.n >= LIMITS.everyoneDay) return false;
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${row.salt} ${network(address)}`)));
   const sender = [...bytes.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  const mine = await env.DB.prepare(
-    "INSERT INTO game_senders (day, sender, n) VALUES (?, ?, 1) ON CONFLICT (day, sender) DO UPDATE SET n = n + 1 RETURNING n"
-  ).bind(day, sender).first();
-  if (mine.n > LIMITS.senderDay) return false;
-  const all = await env.DB.prepare("UPDATE game_days SET n = n + 1 WHERE day = ? RETURNING n").bind(day).first();
-  return all.n <= LIMITS.everyoneDay;
+  const turn = await env.DB.prepare(
+    "INSERT INTO game_senders (day, sender, n) VALUES (?1, ?2, 1) ON CONFLICT (day, sender) DO UPDATE SET n = n + 1 WHERE n < ?3 RETURNING n"
+  ).bind(day, sender, LIMITS.senderDay).first();
+  return turn !== null;
 }
 
 // An IPv6 home holds a whole /64, so its first four groups are the sender; an IPv4 address is one.
@@ -125,9 +131,9 @@ function network(address) {
   return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, "")).join(":");
 }
 
-// The body as text, or null when it is longer than it may be, whatever its length header said.
+// The body as text with its length in bytes, or null when it is longer than it may be, whatever its length header said.
 async function readUpTo(request, most) {
-  if (!request.body) return "";
+  if (!request.body) return { text: "", bytes: 0 };
   const parts = [];
   let size = 0;
   const reader = request.body.getReader();
@@ -141,7 +147,7 @@ async function readUpTo(request, most) {
     }
     parts.push(value);
   }
-  return new Blob(parts).text();
+  return { text: await new Blob(parts).text(), bytes: size };
 }
 
 // Once a day (wrangler.toml's cron): replays past their days go, and so do the counts and salts of every day before this one.

@@ -119,14 +119,14 @@ The game's own feedback page posts to `/game/feedback` (`worker/src/game.js`): a
 no email, the game's version and its own number (`ref`), and is mailed to the project mailbox as text. The run's replay, only when the
 player switches it on, is kept zipped in `replay_pieces`, at most about 2.8 MB a note and 250 MB in all (a free D1 database holds 500 MB),
 for 90 days; when that is full the words are still taken. There is no key in the game, so the route only writes: known fields,
-10 notes a sender and 200 in all a day, and nothing it answers says more than whether it took the note. A sender is counted under a hash with
-that day's random salt, never an address, and the daily cron (`wrangler.toml`) deletes the salts, the counts and the old replays.
+10 posts a sender and 200 good notes in all a day, and it answers only whether it took the note and its replay, or why not. A sender is counted under a hash with
+that day's random salt, never as an address, and the daily cron (`wrangler.toml`) deletes the salts, the counts and the old replays.
 
 - From `worker/`: `node tools/feedback.mjs list`, `replay <number> [file]` (the game's `tape-replay` plays the file back) and `delete <number>`
   when a player asks. The mail about a note is deleted by hand.
 - `node tools/test-game-feedback.mjs` runs the real Worker locally on a store of its own and checks all of the above. Run it after any change there.
-- Switching it on, in this order: `npx wrangler d1 migrations apply projecttrinity-forms --remote`, `npx wrangler deploy`, this page's
-  privacy words live, then the game's `FeedbackLine.SiteTakesNotes`.
+- Switching it on, in this order: `npx wrangler d1 migrations apply projecttrinity-forms --remote`, `npx wrangler deploy`, the privacy
+  page live, then the game's `FeedbackLine.SiteTakesNotes`.
 
 ## Build keys (Tooling 189)
 

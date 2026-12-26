@@ -67,7 +67,7 @@ try {
   const words = "<script>alert(1)</script> '); DROP TABLE messages;--\nsecond line\u001b[31m\u202e";
   assert.deepEqual(await post(note({ words })), { status: 200, text: '{"ok":true,"replay":"none"}' });
   // The same note again changes nothing and says yes again.
-  assert.equal((await post(note({ words: "other words" }))).status, 200);
+  assert.deepEqual(await post(note({ words: "other words" }), { lines: ["H4sIAAAA"] }), { status: 200, text: '{"ok":true,"replay":"full"}' });
   // A replay in two pieces comes back byte for byte.
   const tape = Buffer.from(Array.from({ length: 200000 }, (_, i) => `["d",0,0,${i},1,${Math.sin(i)}]`).join("\n"));
   const zipped = gzipSync(tape).toString("base64");
@@ -92,6 +92,7 @@ try {
   await refused(400, "words", note({ words: " \n\t " }));
   await refused(400, "size", note({ words: "a".repeat(LIMITS.words + 1) }));
   await refused(400, "replay", note({ ref: "BADTAPE234" }), { lines: ["not a gzip"] });
+  await refused(400, "replay", note({ ref: "BADTAPE234" }), { lines: ["H4sI" + "\u30de".repeat(1000)] });  // counted for less than it takes
   await refused(413, "size", note({ ref: "BADTAPE234" }), { lines: ["H4sI" + "A".repeat(LIMITS.piece)] });
   await refused(413, "size", note({ ref: "BADTAPE234" }), { lines: Array(LIMITS.pieces + 1).fill("H4sIAAAA") });
   await refused(413, "size", note(), { lines: Array(LIMITS.pieces + 1).fill("A".repeat(LIMITS.piece)) });
@@ -113,6 +114,9 @@ try {
   const kept = rows("SELECT email, name, message, source, version, kind FROM messages WHERE ref = 'ABCDEFGH23'");
   assert.deepEqual(kept, [{ email: "", name: "", message: "<script>alert(1)</script> '); DROP TABLE messages;--\nsecond line [31m", source: "game", version: "0.9.1", kind: "bug" }]);
   assert.ok(!JSON.stringify(rows("SELECT * FROM game_senders")).match(/10\.0\.|2001/), "a sender's address is stored");
+
+  // A sender past their number writes nothing more, and what was refused cost everyone nothing.
+  assert.deepEqual(rows(`SELECT MAX(n) AS most, (SELECT n FROM game_days) AS everyone FROM game_senders`), [{ most: LIMITS.senderDay, everyone: 3 + LIMITS.senderDay + 1 }]);
 
   // Everyone's day, full; and a store full of replays, which still takes the words.
   d1("execute", "projecttrinity-forms", "--command", `UPDATE game_days SET n = ${LIMITS.everyoneDay}`);
