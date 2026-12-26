@@ -91,7 +91,7 @@
     <div class="wrap post">
     <article class="paper post-sheet" aria-labelledby="page-title">
       <header class="post-head">
-        <p class="post-date">Last changed <time datetime="2026-12-25">December 25th, 2026</time></p>
+        <p class="post-date">Last changed <time datetime="2026-12-26">December 26th, 2026</time></p>
         <h1 id="page-title">Privacy</h1>
       </header>
 
@@ -107,17 +107,18 @@
         </ul>
 
         <h2 id="the-game">The game</h2>
-        <p>Project Trinity: Scatterheart sends nothing by itself, to the studio or to anyone else: not when it starts, and not while you play. There's no account, no play statistics, no crash reports, and nothing about your computer goes out. Something leaves your device in these three cases only, and each one starts with you:</p>
+        <p>Project Trinity: Scatterheart sends nothing by itself, to the studio or to anyone else: not when it starts, and not while you play. There's no account, no play statistics, no crash reports, and nothing about your computer goes out. Something leaves your device in these four cases only, and each one starts with you:</p>
         <ul class="shard-list">
           <li><strong>You play online with a code.</strong> Not every build has this. When you host or join a friend's game over the internet, it goes through Unity, the company whose engine the game is made with. Unity signs your computer in with a random player ID, with no name and no email, and its relay passes the game between the players, encrypted, so players don't see each other's address. Unity sees your IP address. It says its relay keeps your IP address and the ID for 30 days, and its sign-in service keeps the ID until it is deleted. Unity's <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">privacy policy for players</a> has the rest. If you never play online, none of this happens.</li>
           <li><strong>You play with others on your home network, or by typing a friend's address.</strong> Your computers talk to each other directly, so each sees the other's address. On a home network, the others also see your computer's name in their list of games. None of it goes to the studio.</li>
-          <li><strong>You send a report.</strong> Report a Problem, on the pause menu, puts a short report code on your clipboard and opens the Contact page in your browser. The code says which build you have, where in the game you were and when in the run, which heroes were in the party, how many were playing, and what was on screen. It holds nothing about you or your computer. The studio gets it only if you paste it there and send the message.</li>
+          <li><strong>You press Send on the game's feedback page.</strong> Not every build has this. It goes straight to the studio, and <a href="#feedback">Sending feedback from the game</a>, below, says what goes. The game never sends it by itself.</li>
+          <li><strong>You send a report.</strong> Report a Problem, on the pause menu of builds without that page, puts a short report code on your clipboard and opens the Contact page in your browser. The code says which build you have, where in the game you were and when in the run, which heroes were in the party, how many were playing, and what was on screen. It holds nothing about you or your computer. The studio gets it only if you paste it there and send the message.</li>
         </ul>
         <p>These stay on your own device: your saves and settings, the photos and results of your runs, the inputs of your recent runs (which buttons did what, and when, so a run can be replayed), and a log of what the game did, with some facts about your computer. In Settings you pick how many runs to keep; older ones are deleted, all but the photos you pinned and each place's cover photo. The rest is yours to delete whenever you like.</p>
         <p>Builds come through itch.io, which has its own <a href="https://itch.io/docs/legal/privacy-policy">privacy policy</a>.</p>
 
         <h2>The forms</h2>
-        <p>Every form is checked by Cloudflare Turnstile, which tells a person from a bot. It reads your IP address and some signals from your browser for that check; the IP address isn't stored with what you send. The forms then go to the studio's small server on Cloudflare, which keeps what is listed below in a database on the studio's Cloudflare account and mails a copy to the project mailbox (Gmail).</p>
+        <p>Every form on this site is checked by Cloudflare Turnstile, which tells a person from a bot. It reads your IP address and some signals from your browser for that check; the IP address isn't stored with what you send. The forms then go to the studio's small server on Cloudflare, which keeps what is listed below in a database on the studio's Cloudflare account and mails a copy to the project mailbox (Gmail).</p>
 
         <h2>The email list</h2>
         <ul class="shard-list">
@@ -140,11 +141,21 @@
           <li><strong>How long:</strong> while Project Trinity: Scatterheart is in testing, then deleted. Sooner if you ask.</li>
         </ul>
 
+        <h2 id="feedback">Sending feedback from the game</h2>
+        <ul class="shard-list">
+          <li><strong>What:</strong> whether it is a bug, an idea or thanks, what you write, the game's version, a report code, a number the game makes up for the note, and when it came. No name and no email go with it, so please don't write anything private in it.</li>
+          <li><strong>The replay, only if you switch it on:</strong> it is off each time the page opens. It holds what the run started from (the heroes, the place, the artifacts carried, what your party had won, heard and saved by then) and every move, look and button pressed in it, so the studio can play the same run again. In a run with friends that is their moves too. It never holds a name, an address, a session code, or anything about your computer or its folders.</li>
+          <li><strong>Why:</strong> to read it, and to see what happened in the run.</li>
+          <li><strong>How long:</strong> a replay for 90 days, then it is deleted. The words while Project Trinity: Scatterheart is in testing, then deleted. Sooner if you ask.</li>
+          <li><strong>Your IP address:</strong> Cloudflare sees it, as with any page you open. It isn't stored with your note. To stop a flood of notes, the server counts how many came from one address that day under a scrambled code that can't be turned back into the address, and deletes the count within a day of that day's end.</li>
+          <li><strong>To have it deleted:</strong> after Send, the game shows your note's number. Nothing else says a note is yours, so write the number down if you may want that.</li>
+        </ul>
+
         <h2>Where it is kept</h2>
         <p>GitHub, Cloudflare, Google, Kit, Resend and Unity are American companies, so what you send may be kept in the United States, wherever you live.</p>
 
         <h2>Having it removed</h2>
-        <p>Write to <!--email_off--><a href="mailto:hello@projecttrinity.dev">hello@projecttrinity.dev</a><!--/email_off--> from the address you used and say what you'd like removed. Your build request, your messages, the mails about them in the project mailbox and your place on the list are deleted within a month, usually much sooner, and you'll get a reply when it's done. You can also ask to see what is kept about you, or to have it put right.</p>
+        <p>Write to <!--email_off--><a href="mailto:hello@projecttrinity.dev">hello@projecttrinity.dev</a><!--/email_off--> from the address you used and say what you'd like removed. For a note sent from inside the game, say its number instead; any address will do. Your build request, your messages, the mails about them in the project mailbox and your place on the list are deleted within a month, usually much sooner, and you'll get a reply when it's done. You can also ask to see what is kept about you, or to have it put right.</p>
 
         <h2>Age</h2>
         <p>The forms and the list are for people 13 or older.</p>

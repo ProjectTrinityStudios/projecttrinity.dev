@@ -113,6 +113,21 @@ it before every pull request.
   on localhost the page uses the test site key and talks to port 8787.
 - `worker/` is not served (`_config.yml` excludes it).
 
+## Feedback from inside the game (UI 284)
+
+The game's own feedback page posts to `/game/feedback` (`worker/src/game.js`): a note is a row of `messages` with `source` `game`,
+no email, the game's version and its own number (`ref`), and is mailed to the project mailbox as text. The run's replay, only when the
+player switches it on, is kept zipped in `replay_pieces`, at most about 2.8 MB a note and 250 MB in all (a free D1 database holds 500 MB),
+for 90 days; when that is full the words are still taken. There is no key in the game, so the route only writes: known fields,
+10 notes a sender and 200 in all a day, and nothing it answers says more than whether it took the note. A sender is counted under a hash with
+that day's random salt, never an address, and the daily cron (`wrangler.toml`) deletes the salts, the counts and the old replays.
+
+- From `worker/`: `node tools/feedback.mjs list`, `replay <number> [file]` (the game's `tape-replay` plays the file back) and `delete <number>`
+  when a player asks. The mail about a note is deleted by hand.
+- `node tools/test-game-feedback.mjs` runs the real Worker locally on a store of its own and checks all of the above. Run it after any change there.
+- Switching it on, in this order: `npx wrangler d1 migrations apply projecttrinity-forms --remote`, `npx wrangler deploy`, this page's
+  privacy words live, then the game's `FeedbackLine.SiteTakesNotes`.
+
 ## Build keys (Tooling 189)
 
 A build request's mail to him carries an Approve link (`worker/src/keys.js`). Opening it shows the request and sends
