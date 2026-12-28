@@ -27,7 +27,7 @@ HEROES = [
         resource="Resolve",
         resource_about="Bastion earns Resolve for each hit he blocks and for each of his own that lands, and spends it on Vengeful Riposte.",
         line="The wall at the front. Every hit he blocks builds the Resolve he spends on Vengeful Riposte.",
-        painted_alt="Bastion's portrait: a broad-shouldered man with a red crest of hair and a hard stare, in red and black armour.",
+        painted_alt="Bastion's portrait: a broad-shouldered man with a red crest of hair and a hard stare, in red and black armor.",
         render_alt="Bastion: a broad man with a red crest of hair, arms crossed over spiked red and black plate, a tall shield at his back.",
         banner_alt="Bastion in a dark stone room, arms crossed over his red and black plate, his tall shield behind him.",
         key=["Block", "Challenger's Roar", "Clear Ground"],
@@ -85,8 +85,8 @@ HEROES = [
         resource="Mana",
         resource_about="Oracle regains Mana only by landing Glimmer and Purifying Lance.",
         line="Heals from range. Her Mana comes back only when Glimmer and Purifying Lance land, so she fights to keep healing.",
-        painted_alt="Oracle's portrait: a woman with swept-back grey hair and a high collar, against a pale blue sky.",
-        render_alt="Oracle: a woman with swept-back grey hair, hands clasped, in a navy coat with a high white and gold collar.",
+        painted_alt="Oracle's portrait: a woman with swept-back gray hair and a high collar, against a pale blue sky.",
+        render_alt="Oracle: a woman with swept-back gray hair, hands clasped, in a navy coat with a high white and gold collar.",
         banner_alt="Oracle in a dark stone room, hands clasped before her navy coat, its white and gold collar catching the light.",
         key=["Mending Bolt", "Circle of Renewal", "Aegis Chorus"],
         kit=[
@@ -168,7 +168,7 @@ BOSSES = [
         id="patchwork", name="Patchwork", place="Patchwork's Hunt",
         about="Since the crash, nobody goes past the broken gate. Something huge walks the wrecked halls in there, built of parts that do not belong together.",
         painted_alt="Patchwork's portrait: a white-bearded figure in a hood with a golden halo, stitched together from bright mismatched parts.",
-        render_alt="Patchwork: a white-bearded figure in a pointed white hood under a golden ring of orbs, one arm red with a white star, the other grey machinery.",
+        render_alt="Patchwork: a white-bearded figure in a pointed white hood under a golden ring of orbs, one arm red with a white star, the other gray machinery.",
         card_alt="Patchwork standing in a wrecked stone hall: a squat, bearded brawler built from mismatched parts, a red cartoon hammer in one hand and a ghostly warlock's shadow behind him.",
         banner_alt="Patchwork in a stone hall with a bright checkered floor: white hood, white beard, a golden ring of orbs behind his head.",
         walk="""<li><b>Cartoon Hammer</b>: “I'll stamp you out!” A chain of slams on the party. Every slam that lands earns him another.</li>
@@ -202,8 +202,8 @@ BOSSES = [
         id="old-hunger", name="Old Hunger", place="The Hungry Deep: The Feeding Pit",
         about="Something is eating its way up from below the Crossroads. The Chanters call it Old Hunger and keep it fed. It is small for now, and they mean to change that.",
         painted_alt="Old Hunger's portrait: a gaping, fleshy maw ringed with teeth.",
-        render_alt="Old Hunger: a huge armoured grub with a spiked shell and a split, toothed jaw, crouched on curled claws.",
-        card_alt="Old Hunger in his chamber: a huge armoured grub with a split, toothed jaw, lit pale against a dark floor.",
+        render_alt="Old Hunger: a huge armored grub with a spiked shell and a split, toothed jaw, crouched on curled claws.",
+        card_alt="Old Hunger in his chamber: a huge armored grub with a split, toothed jaw, lit pale against a dark floor.",
         banner_alt="Old Hunger on the tiled floor of his dark chamber, his split, toothed jaw open, his shell bristling with spikes.",
         walk="""<li><b>Imps</b> crawl out of the Tears and feed him. Every <b>Fed</b> stack makes him hit harder. When “HE'S FULL”, he <b>Retch Slam</b>s around himself and a <b>Retch Shower</b> hunts the party.</li>
 <li>The <b>Devouring Glutton</b> comes through a Tear and casts <b>Seize</b> on whoever stands farthest away, never the Tank: “THE GLUTTON HAS ONE OF US”. That hero is <b>Held</b> and can't move, cast, dodge or block. The party calls it mind control.</li>
@@ -220,9 +220,9 @@ BOSSES = [
         id="maera", name="Maera", place="The Hungry Deep: The Lightless Shoal",
         about="The lamp on the Lightless Shoal has gone dark. Its keeper, Maera, still walks the shore, but something else looks out through her eyes.",
         painted_alt="Maera's portrait: a stern face framed by long, swept-back hair, against sea green.",
-        render_alt="Maera: a grey-haired woman with a stern face, in a dark hooded cloak, a huge anchor over her shoulder.",
+        render_alt="Maera: a gray-haired woman with a stern face, in a dark hooded cloak, a huge anchor over her shoulder.",
         card_alt="Maera on her shore, lantern in hand and an anchor over her shoulder, inside a ring of pale light on dark water.",
-        banner_alt="Maera on a dark, rain-wet shore at night, a huge anchor over her shoulder, her grey hair lit cold blue.",
+        banner_alt="Maera on a dark, rain-wet shore at night, a huge anchor over her shoulder, her gray hair lit cold blue.",
         walk="""<li><b>The Lamp</b> is on your side. If it goes out, the fight is lost. It starts low and calls for healing: “THE LAMP CALLS FOR HEALING”.</li>
 <li><b>Spume Crawlers</b>, <b>Catfish</b> and <b>Rakes</b> come for the Lamp. A Spume Crawler killed near it leaves <b>Lamplight</b>, a pool that heals it.</li>
 <li><b>The Dark</b>: your damage to her is cut to a tenth.</li>

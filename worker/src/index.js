@@ -4,10 +4,12 @@
 //   POST /subscribe  the email list: checked by Turnstile, added to Kit and its form, on the list at once
 //   POST /contact    a message from the Contact page ("Tell us how it went"): checked by Turnstile, kept in D1, mailed to
 //                    the project mailbox, with its kind, the run questions' answers and the game's report code
+//   POST /game/feedback  a note from the game's own feedback page, with the run's replay when the player sends it (game.js)
 //   GET|POST /approve  his Approve link from a request mail: shows the request; its button mails the requester a build key (keys.js)
 // No cookies, nothing kept beyond the request row. Secrets (TURNSTILE_SECRET, MAILBOX, KIT_API_KEY, RESEND_API_KEY) live in
 // Cloudflare, never in this repo.
 
+import { handleGameFeedback, sweep } from "./game.js";
 import { handleApprove, heldKey, keysLeft, makeApproveLink, remindKey } from "./keys.js";
 
 const PLATFORMS = ["windows", "mac", "linux"];
@@ -28,6 +30,10 @@ export default {
     // His Approve page is opened from his mailbox, not from the site, so it skips the site's origin check;
     // the link's secret is what lets it act.
     if (new URL(request.url).pathname === "/approve") return handleApprove(request, env);
+
+    // The game is no web page: it has its own rules (game.js) in place of the site's origin check and Turnstile.
+    if (new URL(request.url).pathname === "/game/feedback")
+      return handleGameFeedback(request, env, (note, replay) => mailGameNote(env, note, replay));
 
     const origin = request.headers.get("Origin") || "";
     const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -160,6 +166,11 @@ export default {
 
     return reply(404, { ok: false, error: "path" });
   },
+
+  // Once a day (wrangler.toml).
+  async scheduled(event, env) {
+    await sweep(env);
+  },
 };
 
 async function checkTurnstile(env, token, ip) {
@@ -277,6 +288,31 @@ async function mailMessage(env, email, name, message, fb) {
       subject: `${kind || "Message"}: ${name ? name + ", " : ""}${email}`,
       text,
     });
+  } catch (err) {
+    console.log("mail failed", err && err.message);
+  }
+}
+
+// A note from the game, to the same mailbox, as plain text. The row is already in D1, so a failed mail loses nothing.
+async function mailGameNote(env, note, replay) {
+  const text = [
+    "A note from inside the game",
+    "",
+    `Kind:    ${SAID.kind[note.kind]}`,
+    `Version: ${note.version}`,
+    `Number:  ${note.ref}`,
+    `Replay:  ${replay ? `yes: node tools/feedback.mjs replay ${note.ref}` : "no"}`,
+    "",
+    "What they wrote:",
+    note.words,
+    "",
+    "Report code:",
+    note.code || "(none)",
+    "",
+    "It came with no name and no address, so there is nobody to write back to.",
+  ].join("\n");
+  try {
+    await env.NOTIFY.send({ to: env.MAILBOX, from: env.MAIL_FROM, subject: `From the game: ${SAID.kind[note.kind]}, ${note.ref}`, text });
   } catch (err) {
     console.log("mail failed", err && err.message);
   }

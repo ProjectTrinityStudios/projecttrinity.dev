@@ -8,6 +8,10 @@ workers_dev = false
 
 routes = [{ pattern = "api.projecttrinity.dev", custom_domain = true }]
 
+# Once a day: replays older than 90 days are deleted, with the counts of who sent how much before today (src/game.js, sweep).
+[triggers]
+crons = ["17 4 * * *"]
+
 [vars]
 ALLOWED_ORIGINS = "https://projecttrinity.dev,https://www.projecttrinity.dev,http://127.0.0.1:8176,http://localhost:8176"
 MAIL_FROM = "forms@projecttrinity.dev"
