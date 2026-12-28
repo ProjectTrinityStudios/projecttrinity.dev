@@ -262,7 +262,7 @@ BOSSES = [
 # not yet in the game, with no name or picture of their own yet.
 PLANNED = [
     dict(
-        id="nova-meridian-healer", name="The Nova Meridian Healer", group="healer", role="Healer", stamp="healer",
+        id="nova-meridian-healer", was="cyberpunk-healer", name="The Nova Meridian Healer", group="healer", role="Healer", stamp="healer",
         kind="A battle medic", world="Nova Meridian",
         line="A healer from Asha's world, a bright future of sleek gadgets where everyone can't wait for next year's model: a battle medic whose friendly machines mend the party mid-fight.",
     ),
@@ -531,7 +531,7 @@ def planned_scroll(p):
     """A hero in construction: the question-mark sticker with its role's stamp, a scroll that opens on who they are."""
     return f"""          <li class="hero-slot is-planned">
             <details class="scroll" id="{p['id']}">
-              <summary>
+              <summary>{f'<span id="{p["was"]}"></span>' if p.get("was") else ""}
                 <span class="sticker sticker-unknown" role="img" aria-label="No picture yet: {e(p['name'])} is in construction"><span aria-hidden="true">?</span>{stamp_img(p['stamp'])}</span>
                 <span class="scroll-tab">
                   <span class="scroll-name">{e(p['name'])}</span>

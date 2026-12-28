@@ -129,7 +129,8 @@
   function openFromHash() {
     var id = window.location.hash.slice(1);
     var target = id && document.getElementById(id);
-    if (target && target.matches("details.scroll")) target.open = true;
+    var scroll = target && target.closest("details.scroll");  // an old id is a mark inside the scroll it named
+    if (scroll) scroll.open = true;
   }
   openFromHash();
   window.addEventListener("hashchange", openFromHash);
