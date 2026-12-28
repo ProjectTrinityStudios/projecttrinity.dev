@@ -9,6 +9,6 @@
 <circle cx="-25.5" cy="0" r="8.6" fill="#7fc4ff"/>
 <g transform="translate(-25.5 0) scale(8.17)" fill="#f7ecd6"><rect x="-0.16" y="-0.58" width="0.32" height="1.16"/><rect x="-0.58" y="-0.16" width="1.16" height="0.32"/></g>
 <circle cx="19.45" cy="19.45" r="8.6" fill="#ff46b8"/>
-<g transform="translate(19.45 19.45) rotate(315) scale(8.17)" fill="#f7ecd6"><path d="M0 -0.62 L0.50 0.30 L0 0.06 L-0.50 0.30 Z"/></g>
+<g transform="translate(19.45 19.45) rotate(315) scale(8.17)" fill="#f7ecd6"><path d="M-0.72 0.28 Q-0.52 -0.44 0 -0.44 Q0.52 -0.44 0.72 0.28 L0.55 0.32 Q0.38 -0.21 0 -0.21 Q-0.38 -0.21 -0.55 0.32 Z"/><rect x="-0.63" y="0.21" width="1.26" height="0.10"/><rect x="-0.065" y="-0.52" width="0.13" height="1.16"/><path d="M0 -0.78 L0.23 -0.42 L-0.23 -0.42 Z"/></g>
 </g>
 </svg>

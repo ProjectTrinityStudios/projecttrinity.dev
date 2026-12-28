@@ -31,6 +31,7 @@ Add `?theme=dark` or `?theme=light` to force a mode. A visitor's own Day or Nigh
 | `email/` | The email list's mail (Tooling 192): Kit's HTML template in the Book look, the welcome email's words, and the sender steps (Kit's domain verification on Cloudflare DNS, DMARC, the hello@ forward). Not served (`_config.yml` excludes it); `python tools/preview-email.py` renders it for a look. |
 | `contact/` | "Tell us how it went" (Site 9): the feedback and message form (the Worker's `/contact`). It asks what kind it is (a bug, an idea, thanks, something else), then a few optional run questions (did it run, what was played, how bad) and a field for the game's report code (`report_code`: plain text, one line, at most 1,000 characters; the game's Report a problem button puts it on the clipboard, UI 136). The build key mail points testers here. |
 | `privacy/` | What the game sends and keeps on the player's device, and what the list and the forms keep, why, for how long, and how to have it removed, with Kit's, Cloudflare's, GitHub's, Resend's and YouTube's parts named. Linked from every footer. Keep it true when a form, the Worker's tables, a service or what the game sends changes. |
+| `terms/` | The terms for the site and every build of the game, in plain words. Linked from every footer beside Privacy. |
 | `faq/` | Frequently asked questions, in three sheets (how it plays, playing with others, getting it). Each answer is written twice, on the page and in the `FAQPage` block in its head: change both. `img/faq/auto-switches.webp` is the Party page of the game's Settings with the three Auto switches (`auto-switches-phone.webp` is the same still cut close to them, for a phone). |
 | `press/` | The press kit: the fact sheet, the video, screenshots (open each for its full size), the heroes, the studio's and the game's marks (`img/press/`, SVG and 1024 px PNG, copied from the game repository's `art/brand/mark/`), and contact. |
 | `404.html` | The page GitHub Pages shows for any address it doesn't have, in the Book look (not indexed). |
@@ -111,6 +112,21 @@ it before every pull request.
   `npx wrangler d1 execute projecttrinity-forms --local --file=./schema.sql`, then `npx wrangler d1 migrations apply projecttrinity-forms --local` (the `migrations/` folder), `npx wrangler dev --local --port 8787 --ip 127.0.0.1`;
   on localhost the page uses the test site key and talks to port 8787.
 - `worker/` is not served (`_config.yml` excludes it).
+
+## Feedback from inside the game (UI 284)
+
+The game's own feedback page posts to `/game/feedback` (`worker/src/game.js`): a note is a row of `messages` with `source` `game`,
+no email, the game's version and its own number (`ref`), and is mailed to the project mailbox as text. The run's replay, only when the
+player switches it on, is kept zipped in `replay_pieces`, at most about 2.8 MB a note and 250 MB in all (a free D1 database holds 500 MB),
+for 90 days; when that is full the words are still taken. There is no key in the game, so the route only writes: known fields,
+10 posts a sender and 200 good notes in all a day, and it answers only whether it took the note and its replay, or why not. A sender is counted under a hash with
+that day's random salt, never as an address, and the daily cron (`wrangler.toml`) deletes the salts, the counts and the old replays.
+
+- From `worker/`: `node tools/feedback.mjs list`, `replay <number> [file]` (the game's `tape-replay` plays the file back) and `delete <number>`
+  when a player asks. The mail about a note is deleted by hand.
+- `node tools/test-game-feedback.mjs` runs the real Worker locally on a store of its own and checks all of the above. Run it after any change there.
+- Switching it on, in this order: `npx wrangler d1 migrations apply projecttrinity-forms --remote`, `npx wrangler deploy`, the privacy
+  page live, then the game's `FeedbackLine.SiteTakesNotes`.
 
 ## Build keys (Tooling 189)
 

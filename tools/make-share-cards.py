@@ -22,11 +22,11 @@ SITE_CARD = dict(
     heading="Swap heroes mid-fight", line="A dungeon crawler built like an MMO raid.")
 TITLE_ALT = (f"The title {FULL} in cream and gold lettering, its first letters drifting apart," if TITLE_MARK else
              f"The title Project Trinity, with {GAME} on a name slip beneath it,")
-SITE_ALT = (f"{TITLE_ALT} over Old Hunger, a huge armoured grub "
+SITE_ALT = (f"{TITLE_ALT} over Old Hunger, a huge armored grub "
             "on a dark dungeon floor. A paper strip below shows the five heroes' stickers and reads Swap heroes mid-fight: "
             "a dungeon crawler built like an MMO raid.")
 SITE_PAGES = ["index.html", "research/index.html", "devlog/index.html", "contact/index.html", "request/index.html",
-              "privacy/index.html", "press/index.html", "faq/index.html", "404.html"]
+              "privacy/index.html", "terms/index.html", "press/index.html", "faq/index.html", "404.html"]
 
 MONTH = re.compile(r"^((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}): (.+)$")
 TAPED = " Taped in beside the post's title: "

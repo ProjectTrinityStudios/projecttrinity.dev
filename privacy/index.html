@@ -17,13 +17,13 @@
   <meta property="og:title" content="Project Trinity: privacy">
   <meta property="og:description" content="What the site keeps, what the game sends and what it keeps on your device, and how to have it removed.">
   <meta property="og:url" content="https://projecttrinity.dev/privacy/">
-  <meta property="og:image" content="https://projecttrinity.dev/img/share/site-5bfab46242.jpg">
+  <meta property="og:image" content="https://projecttrinity.dev/img/share/site-adc42d1a46.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The title Project Trinity: Scatterheart in cream and gold lettering, its first letters drifting apart, over Old Hunger, a huge armoured grub on a dark dungeon floor. A paper strip below shows the five heroes&#x27; stickers and reads Swap heroes mid-fight: a dungeon crawler built like an MMO raid.">
+  <meta property="og:image:alt" content="The title Project Trinity: Scatterheart in cream and gold lettering, its first letters drifting apart, over Old Hunger, a huge armored grub on a dark dungeon floor. A paper strip below shows the five heroes&#x27; stickers and reads Swap heroes mid-fight: a dungeon crawler built like an MMO raid.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://projecttrinity.dev/img/share/site-5bfab46242.jpg">
-  <meta name="twitter:image:alt" content="The title Project Trinity: Scatterheart in cream and gold lettering, its first letters drifting apart, over Old Hunger, a huge armoured grub on a dark dungeon floor. A paper strip below shows the five heroes&#x27; stickers and reads Swap heroes mid-fight: a dungeon crawler built like an MMO raid.">
+  <meta name="twitter:image" content="https://projecttrinity.dev/img/share/site-adc42d1a46.jpg">
+  <meta name="twitter:image:alt" content="The title Project Trinity: Scatterheart in cream and gold lettering, its first letters drifting apart, over Old Hunger, a huge armored grub on a dark dungeon floor. A paper strip below shows the five heroes&#x27; stickers and reads Swap heroes mid-fight: a dungeon crawler built like an MMO raid.">
 
   <script type="application/ld+json">
 {
@@ -50,7 +50,7 @@
   <link rel="preload" href="/fonts/CaveatBrush-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <script>/* Day or Night as this visitor last picked it (kept in this browser only); else the system's */try{var t=localStorage.getItem("pt-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="/css/site.css?v=1cd7f4d1">
-  <script src="/js/site.js?v=4794b273" defer></script>
+  <script src="/js/site.js?v=ba0a72b1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the page</a>
@@ -91,7 +91,7 @@
     <div class="wrap post">
     <article class="paper post-sheet" aria-labelledby="page-title">
       <header class="post-head">
-        <p class="post-date">Last changed <time datetime="2026-12-26">December 26th, 2026</time></p>
+        <p class="post-date">Last changed <time datetime="2026-12-28">December 28th, 2026</time></p>
         <h1 id="page-title">Privacy</h1>
       </header>
 
@@ -107,17 +107,18 @@
         </ul>
 
         <h2 id="the-game">The game</h2>
-        <p>Project Trinity: Scatterheart itself sends nothing unless you ask it to: not when it starts, and not while you play. There's no account, and the game sends no statistics about your play or your computer, and no crash reports. It sends something in these two cases only, and each one starts with you:</p>
+        <p>Project Trinity: Scatterheart itself sends nothing unless you ask it to: not when it starts, and not while you play. There's no account, and the game sends no statistics about your play or your computer, and no crash reports. It sends something in these three cases only, and each one starts with you:</p>
         <ul class="shard-list">
           <li><strong>You play with others over a network.</strong> Your computers talk to each other directly, so each sees the other's address and gets what the game needs to play together. When you open Join a Game, your computer asks for open games on the network it is on, at the addresses of games you joined before and, if you use Tailscale, at the computers in your Tailscale network. While you host, anyone who looks for a game that way sees your computer's name and how many are playing. None of it goes to the studio.</li>
-          <li><strong>You send a report.</strong> Report a Problem, on the pause menu, puts a short report code on your clipboard and opens the Contact page in your browser. The code says which build you have, where in the game you were and when in the run, which heroes were in the party, how many were playing, and what was on screen. It holds nothing about you or your computer. The studio gets it only if you paste it there and send the message.</li>
+          <li><strong>You press Send on the game's feedback page.</strong> Not every build has this. It goes straight to the studio, and <a href="#feedback">Sending feedback from the game</a>, below, says what goes. The game never sends it by itself.</li>
+          <li><strong>You send a report.</strong> Report a Problem, on the pause menu of builds without that page, puts a short report code on your clipboard and opens the Contact page in your browser. The code says which build you have, where in the game you were and when in the run, which heroes were in the party, how many were playing, and what was on screen. It holds nothing about you or your computer. The studio gets it only if you paste it there and send the message.</li>
         </ul>
         <p>If your computer has an NVIDIA graphics card, NVIDIA's own updater may go online for a few seconds when the game starts, to look for a new version of DLSS. That's NVIDIA's software, not the game, and the studio gets nothing from it. NVIDIA has its own <a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">privacy policy</a>.</p>
         <p>These stay on your own device: your saves and settings, the photos and results of your runs, the inputs of your recent runs (which buttons did what, and when, so a run can be replayed), the addresses of games you joined, and a log of what the game did. The results and the log also hold some facts about your computer, such as its graphics card. In Settings you pick how many runs to keep; older ones are deleted, all but the photos you pinned and each place's cover photo. The rest is yours to delete whenever you like.</p>
         <p>Builds come through itch.io, which has its own <a href="https://itch.io/docs/legal/privacy-policy">privacy policy</a>.</p>
 
         <h2>The forms</h2>
-        <p>Every form is checked by Cloudflare Turnstile, which tells a person from a bot. It reads your IP address and some signals from your browser for that check; the IP address isn't stored with what you send. The forms then go to the studio's small server on Cloudflare. A build request or a message is kept, as listed below, in a database on the studio's Cloudflare account, and a copy is mailed to the project mailbox (Gmail). If you join the email list, by its own form or by ticking the box on a build request, the server passes your email address to Kit (see The email list). What you send with the list's own form isn't kept in that database or mailed to the mailbox.</p>
+        <p>Every form on this site is checked by Cloudflare Turnstile, which tells a person from a bot. It reads your IP address and some signals from your browser for that check; the IP address isn't stored with what you send. The forms then go to the studio's small server on Cloudflare. A build request or a message is kept, as listed below, in a database on the studio's Cloudflare account, and a copy is mailed to the project mailbox (Gmail). If you join the email list, by its own form or by ticking the box on a build request, the server passes your email address to Kit (see The email list). What you send with the list's own form isn't kept in that database or mailed to the mailbox.</p>
 
         <h2>The email list</h2>
         <ul class="shard-list">
@@ -140,8 +141,23 @@
           <li><strong>How long:</strong> while Project Trinity: Scatterheart is in testing, then deleted. Sooner if you ask.</li>
         </ul>
 
+        <h2 id="feedback">Sending feedback from the game</h2>
+        <ul class="shard-list">
+          <li><strong>What:</strong> whether it is a bug, an idea or thanks, what you write, the game's version, a report code, a number the game makes up for the note, and when it came. No name and no email go with it, so please don't write anything private in it.</li>
+          <li><strong>The replay, only if you switch it on:</strong> it is off each time the page opens. It holds what the run started from (the heroes, the place, the artifacts carried, what your party had won, heard and saved by then) and every move, look and button pressed in it, so the studio can play the same run again. In a run with friends that is their moves too. It never holds a name, an address, a session code, or anything about your computer or its folders.</li>
+          <li><strong>Where:</strong> in the database on the studio's Cloudflare account. A copy of the words and the report code, without the replay, is mailed to the project mailbox (Gmail).</li>
+          <li><strong>If it can't go:</strong> your words stay in the game. A button there copies them and the report code and opens the <a href="/contact/">Contact</a> page, where nothing is sent unless you send it.</li>
+          <li><strong>Why:</strong> to read it, and to see what happened in the run.</li>
+          <li><strong>How long:</strong> a replay for 90 days, then it is deleted. The words while Project Trinity: Scatterheart is in testing, then deleted. Sooner if you ask. Cloudflare's own backups of the database can hold what was deleted, the count below included, for up to 30 days more.</li>
+          <li><strong>Your IP address:</strong> Cloudflare sees it, as with any page you open. It isn't stored with your note. To stop a flood of notes, the server counts how many came from one address that day under a code made from it, and deletes the count and the code within a day of that day's end.</li>
+          <li><strong>To have it deleted:</strong> after Send, the game shows your note's number. Nothing else says a note is yours, so write the number down if you may want that.</li>
+        </ul>
+
+        <h2>Where it is kept</h2>
+        <p>GitHub, Cloudflare, Google, Kit and Resend are American companies, so what you send may be kept in the United States, wherever you live.</p>
+
         <h2>Having it removed</h2>
-        <p>Write to <!--email_off--><a href="mailto:hello@projecttrinity.dev">hello@projecttrinity.dev</a><!--/email_off--> from the address you used and say what you'd like removed. Your build request, your messages, the mails about them in the project mailbox and your place on the list are deleted within a month, usually much sooner, and you'll get a reply when it's done. You can also ask to see what is kept about you.</p>
+        <p>Write to <!--email_off--><a href="mailto:hello@projecttrinity.dev">hello@projecttrinity.dev</a><!--/email_off--> from the address you used and say what you'd like removed. For a note sent from inside the game, say its number instead; any address will do. Your build request, your messages, the mails about them in the project mailbox and your place on the list are deleted within a month, usually much sooner, and you'll get a reply when it's done. You can also ask to see what is kept about you, or to have it put right.</p>
 
         <h2>Age</h2>
         <p>The forms and the list are for people 13 or older.</p>
@@ -182,7 +198,8 @@
       <div class="privacy">
         <h2>Privacy</h2>
         <p>This site sets no cookies and runs no trackers or ads. The gameplay video plays from YouTube's privacy-enhanced player, and only once you press play; from then, YouTube's own privacy terms apply to it. If you request a build or send a message, it goes to the project mailbox; your email joins the list only if you ask. All of it is for people 13 or older.</p>
-        <p><a href="/privacy/">What the forms keep, and how to have it removed</a></p>
+        <p><a href="/privacy/">What the forms keep, what the game sends, and how to have it removed</a></p>
+        <p><a href="/terms/">The terms for this site and the game</a></p>
       </div>
     </div>
     <p class="colophon-foot">Disclosure: AI tools and AI-generated assets were used in making this game.</p>
